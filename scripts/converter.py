@@ -2,6 +2,8 @@ import os
 import re
 import json
 import shutil
+import subprocess
+import sys
 
 import yaml
 
@@ -2319,3 +2321,19 @@ if __name__ == "__main__":
         f"{counts[aid]} {cfg['name']}" for aid, cfg in AGENT_CONFIG.items()
     )
     print(f"Generated {parts} = {total} total files.")
+
+    # Regenerate the tracked CLI-scaffolded template tree (.arckit/templates/)
+    # from the plugin sources so the documented `python scripts/converter.py`
+    # pre-step leaves a clean checkout self-sufficient for the test suite
+    # (tests/plugin/test_template_consistency.py) and for
+    # `arckit init --ai opencode/copilot` (non-Codex template source).
+    print()
+    print("Syncing CLI template tree (.arckit/templates/ from plugins/*/templates/)...")
+    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    rc = subprocess.run(
+        [sys.executable, os.path.join(repo_root, "scripts", "sync-cli-templates.py")],
+        cwd=repo_root,
+    ).returncode
+    if rc != 0:
+        print(f"ERROR: sync-cli-templates.py failed (exit {rc})", file=sys.stderr)
+        sys.exit(rc)

@@ -354,8 +354,13 @@ def _copy_templates(
     Codex targets (``--ai codex`` or ``--all-ai``) receive the generated,
     interview-aware set at ``extensions/arckit-codex/templates`` (merged by
     ``scripts/converter.py`` from every ``plugins/*/templates/``); other
-    assistants keep the legacy shared tree at ``.arckit/templates``. A full
-    copytree (not just top-level ``*.md``) so ``_partials/`` ships too.
+    assistants keep the shared tree at ``.arckit/templates`` (tracked in
+    git; kept in sync with the plugin sources by
+    ``scripts/sync-cli-templates.py``). If that legacy tree is missing from
+    the installed layout, the merged converter tree is used as a fallback
+    so a clean source checkout never ends up with an empty templates copy.
+    A full copytree (not just top-level ``*.md``) so ``_partials/`` ships
+    too.
     """
     console.print("[cyan]Setting up templates...[/cyan]")
 
@@ -370,6 +375,18 @@ def _copy_templates(
                 "run `python scripts/converter.py` first; "
                 "falling back to legacy .arckit/templates[/yellow]"
             )
+    elif not templates_src.exists():
+        # Non-Codex: the legacy shared tree is missing from this layout
+        # (e.g. a source checkout where the generated extension is present).
+        # Fall back to the converter-merged tree so the project still gets
+        # every governance template.
+        codex_templates_src = data_paths.get("codex_templates")
+        if codex_templates_src and codex_templates_src.exists():
+            console.print(
+                "[yellow].arckit/templates/ not found - falling back to the "
+                "merged extensions/arckit-codex/templates tree[/yellow]"
+            )
+            templates_src = codex_templates_src
 
     console.print(f"[dim]Debug: Resolved template source: {templates_src}[/dim]")
 
