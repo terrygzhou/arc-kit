@@ -41,7 +41,11 @@ jobs:
       - name: Check CLI template tree drift
         run: python scripts/sync-cli-templates.py --check
 
+      # Non-blocking: on fork PRs the read-only GITHUB_TOKEN cannot reach the
+      # private sibling, and tests/plugin skips the MCP parity checks cleanly
+      # when the sibling is absent — the rest of the suite still gates.
       - name: Checkout sibling arckit-mcp (MCP parity tests)
+        continue-on-error: true
         run: |
           git clone "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/terrygzhou/arckit-mcp.git" \
             "$(dirname "${{ github.workspace }}")/arckit-mcp"
