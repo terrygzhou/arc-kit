@@ -99,7 +99,7 @@ plugins/
 ### Composition Model
 
 ```
-arckit (core — 75 commands)
+arckit (core — 78 commands)
 ├── arckit-togaf-adm (community overlay — 9 commands, depends: arckit)
 │   └── recipe: togaf-adm-full (composes core commands + ADM commands)
 ├── arckit-agent-architecture (community overlay — 6 commands, depends: arckit)
