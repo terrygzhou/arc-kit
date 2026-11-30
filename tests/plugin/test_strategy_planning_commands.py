@@ -138,3 +138,56 @@ def test_strategy_chain_links():
     strategy_fm, _ = parse_command(COMMANDS_DIR / "strategy.md")
     strategy_handoffs = {h["command"] for h in strategy_fm.get("handoffs", [])}
     assert "roadmap" in strategy_handoffs
+
+
+# ── Strategy-plan umbrella command ────────────────────────────────────────────
+
+def test_strategy_plan_frontmatter():
+    path = COMMANDS_DIR / "strategy-plan.md"
+    assert path.exists(), "strategy-plan.md missing"
+    fm, body = parse_command(path)
+    assert fm.get("description", "").strip()
+    assert fm.get("effort") in VALID_EFFORT
+    assert "$ARGUMENTS" in body
+
+
+def test_strategy_plan_handoffs_reference_existing_commands():
+    fm, _ = parse_command(COMMANDS_DIR / "strategy-plan.md")
+    existing = existing_commands()
+    handoffs = fm.get("handoffs") or []
+    assert isinstance(handoffs, list) and handoffs
+    for h in handoffs:
+        assert h.get("command") in existing
+        assert h.get("description", "").strip()
+
+
+def test_strategy_plan_chain_matches_readme():
+    """The umbrella's stage chain (intake → maturity → Wardley → roadmap → strategy)
+    matches the README's documented Phase 7 umbrella path."""
+    fm, body = parse_command(COMMANDS_DIR / "strategy-plan.md")
+    handoff_cmds = [h["command"] for h in fm.get("handoffs", [])]
+    # Order matters: maturity → wardley → roadmap → strategy
+    assert handoff_cmds == ["maturity-model", "wardley", "roadmap", "strategy"]
+
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    assert "/arckit:strategy-plan" in readme
+    # README documents the same stage order
+    idx_intake = readme.index("Stage 0: Intake")
+    idx_maturity = readme.index("`/arckit:maturity-model`", idx_intake)
+    idx_wardley = readme.index("`/arckit:wardley`", idx_maturity)
+    idx_roadmap = readme.index("`/arckit:roadmap`", idx_wardley)
+    idx_strategy = readme.index("`/arckit:strategy`", idx_roadmap)
+    assert idx_intake < idx_maturity < idx_wardley < idx_roadmap < idx_strategy
+
+    # Body references each stage in the same order
+    for stage in ["maturity-model", "wardley", "roadmap", "strategy"]:
+        assert f"/arckit:{stage}" in body
+    # Stage headings appear in chain order
+    idx = [body.index(f"## Step {i}:") for i in range(4)]
+    assert idx == sorted(idx)
+
+
+def test_strategy_plan_is_workflow_command():
+    """Umbrella is a workflow command: no artifact of its own."""
+    fm, body = parse_command(COMMANDS_DIR / "strategy-plan.md")
+    assert "workflow command" in body.lower() or "does not render an artefact" in body.lower()
