@@ -1,6 +1,6 @@
 # ArcKit Plugin for Claude Code
 
-The Enterprise Architecture Governance Harness — a Claude Code plugin providing 84 slash commands across strategy, architecture, delivery, assurance, and interoperability.
+The Enterprise Architecture Governance Harness — a Claude Code plugin providing 85 slash commands across strategy, architecture, delivery, assurance, and interoperability.
 
 ## Installation
 
@@ -94,7 +94,7 @@ After installing the plugin:
 
 | Component | Count | Description |
 |-----------|-------|-------------|
-| Commands | 75 | Slash commands for architecture artifacts and OKF interoperability |
+| Commands | 85 | Slash commands for architecture artifacts and OKF interoperability |
 | Skills | 1 | Conversational Wardley Mapping with interactive guidance |
 | Agents | 20 | Autonomous research agents and subagent definitions |
 | Templates | 68 | Document templates with UK Government compliance |
