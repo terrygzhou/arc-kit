@@ -42,7 +42,7 @@ Our roadmap is intentionally **different from upstream** and is where our ongoin
 
 Three ways to run ArcKit - pick the one that fits your workflow:
 
-1. **Claude Code plugin** - the premier experience: 75 core commands, 18 marketplace plugins, autonomous research agents, automation hooks, bundled MCP servers, automatic updates.
+1. **Claude Code plugin** - the premier experience: 78 core commands, 18 marketplace plugins, autonomous research agents, automation hooks, bundled MCP servers, automatic updates.
 2. **Codex CLI** - scaffold a project with `arckit init --ai codex`, then drive ArcKit skills inside Codex.
 3. **Bring Your Own LLM** - run `arckit build` recipes against any local or remote OpenAI-compatible endpoint.
 
@@ -78,7 +78,7 @@ Then in Claude Code, add the ArcKit marketplace:
 The marketplace ships **18 plugins** - install the core plus only the overlays you need:
 
 ```bash
-# Core (75 commands - UK Government civilian + generic enterprise)
+# Core (78 commands - UK Government civilian + generic enterprise)
 claude plugin install arckit@arc-kit
 
 # Core + UAE federal
@@ -266,7 +266,7 @@ ArcKit provides:
 
 ## TOGAF ADM Overlay (`arckit-togaf-adm`) [COMMUNITY]
 
-Enterprise Architecture Development Method — 9 commands covering the full ADM cycle.
+Enterprise Architecture Development Method — 12 commands covering the full ADM cycle.
 
 | Command | Doc Type | Phase | Description |
 |---------|----------|-------|-------------|
@@ -562,7 +562,7 @@ Claude Code is the **primary development platform** for ArcKit and provides capa
 
 | Feature | Claude Code | Copilot | Codex / OpenCode |
 |---------|:-----------:|:-------:|:----------------:|
-| 75 cross-AI slash commands | ✅ | ✅ | ✅ |
+| 78 cross-AI slash commands | ✅ | ✅ | ✅ |
 | `/arckit:build` parallel build harness (Claude-only — depends on parallel `Agent` dispatch) | ✅ | — | — |
 | Templates & scripts | ✅ | ✅ | ✅ |
 | Bundled MCP servers (AWS, Azure, GCP, DataCommons, govreposcrape, uk-tenders) | ✅ | — | Manual setup |
@@ -581,7 +581,7 @@ Claude Code is the **primary development platform** for ArcKit and provides capa
 
 **Hooks** provide automated governance: filenames are auto-corrected to ArcKit conventions, project context is injected into every prompt so commands know what artifacts exist, MCP tools are auto-approved, and generated outputs like Wardley Maps are validated for mathematical consistency before being finalized.
 
-GitHub Copilot provides all 75 official commands as prompt files and 10 custom agents but lacks hooks and MCP servers. Codex CLI and OpenCode CLI provide core command functionality but require manual setup and `arckit init` scaffolding.
+GitHub Copilot provides all 78 official commands as prompt files and 10 custom agents but lacks hooks and MCP servers. Codex CLI and OpenCode CLI provide core command functionality but require manual setup and `arckit init` scaffolding.
 
 ### Why Commands, Not Skills
 

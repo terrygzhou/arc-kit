@@ -12,7 +12,7 @@
     {
       "name": "arckit",
       "source": "./plugins/arckit-claude",
-      "description": "74 slash commands across strategy, architecture, delivery, and assurance — including UK Government compliance",
+      "description": "78 slash commands across strategy, architecture, delivery, and assurance — including UK Government compliance",
       "version": "6.12.0",
       "author": {
         "name": "TerryZhou"
@@ -323,7 +323,7 @@
     {
       "name": "arckit-togaf-adm",
       "source": "./plugins/arckit-togaf-adm",
-      "description": "TOGAF ADM — Enterprise Architecture Development Method. 9 commands covering all ADM phases (Preliminary through H) plus Architecture Repository. [COMMUNITY]",
+      "description": "TOGAF ADM — Enterprise Architecture Development Method. 12 commands covering all ADM phases (Preliminary through H) plus Architecture Repository. [COMMUNITY]",
       "version": "6.12.0",
       "author": {
         "name": "ArcKit Contributors"
