@@ -385,6 +385,25 @@ def _copy_templates(
             f"[yellow]Warning: Templates not found at {templates_src}[/yellow]"
         )
 
+    # The repo-audit template lives in the standalone arckit-repo plugin, which
+    # is deliberately excluded from the non-Claude extension merge (see
+    # scripts/converter.py PLUGIN_SOURCES). It is still a governance template
+    # and must ship in the CLI scaffold tree so `.arckit/templates/` stays the
+    # union of every plugin's templates (see tests/plugin/test_template_consistency.py).
+    source_root = Path(__file__).parent.parent.parent
+    repo_templates_src = source_root / "plugins" / "arckit-repo" / "templates"
+    if repo_templates_src.is_dir() and templates_dst != repo_templates_src:
+        for entry in os.listdir(repo_templates_src):
+            src_path = repo_templates_src / entry
+            dst_path = templates_dst / entry
+            if src_path.is_file():
+                shutil.copy2(src_path, dst_path)
+            elif src_path.is_dir():
+                if dst_path.is_dir():
+                    shutil.rmtree(dst_path)
+                shutil.copytree(src_path, dst_path)
+        console.print("[green]✓[/green] Copied arckit-repo templates")
+
 
 @app.command()
 def init(
@@ -762,13 +781,15 @@ def init(
 
     # Copy VERSION and CHANGELOG.md (always, not gated by --minimal)
     version_src = data_paths["version"]
-    if version_src.exists():
-        shutil.copy2(version_src, project_path / "VERSION")
+    version_dst = project_path / "VERSION"
+    if version_src.exists() and version_src.resolve() != version_dst.resolve():
+        shutil.copy2(version_src, version_dst)
         console.print(f"[green]✓[/green] Copied VERSION")
 
     changelog_src = data_paths["changelog"]
-    if changelog_src.exists():
-        shutil.copy2(changelog_src, project_path / "CHANGELOG.md")
+    changelog_dst = project_path / "CHANGELOG.md"
+    if changelog_src.exists() and changelog_src.resolve() != changelog_dst.resolve():
+        shutil.copy2(changelog_src, changelog_dst)
         console.print(f"[green]✓[/green] Copied CHANGELOG.md")
 
     # Determine command prefix based on AI assistant
