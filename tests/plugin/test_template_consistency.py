@@ -30,6 +30,8 @@ PLUGIN_SOURCES = [
     "plugins/arckit-uk-finance",
     "plugins/arckit-uk-nhs",
     "plugins/arckit-togaf-adm",
+    "plugins/arckit-oaa",
+    "plugins/arckit-it4it",
     "plugins/arckit-agent-architecture",
     "plugins/arckit-repo",
 ]

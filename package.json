@@ -8,5 +8,11 @@
   },
   "overrides": {
     "postcss": "^8.5.18"
+  },
+  "scripts": {
+    "test": "bash scripts/test.sh",
+    "test:codex": "bash scripts/test.sh tests/codex/test_codex_extension.py tests/kimi/",
+    "lint": "npx markdownlint-cli2 \"**/*.md\"",
+    "lint:local": "./scripts/ci-local.sh"
   }
 }
