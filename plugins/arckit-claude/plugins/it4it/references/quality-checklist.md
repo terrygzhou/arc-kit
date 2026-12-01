@@ -52,4 +52,3 @@ Run before writing any `arckit-it4it` artefact. Fix failures before writing.
 - Mermaid dependency flowchart (no <br/> in edge labels)
 - Success metrics and KPIs with baseline and targets by year
 - Traceability to STRAT / ROAD / PRIN / STKE / BMM / SOBC / WARD / RISK
-

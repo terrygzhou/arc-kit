@@ -120,4 +120,3 @@ All artifacts must pass these 10 checks:
 - Mermaid dependency flowchart (no <br/> in edge labels)
 - Success metrics and KPIs with baseline and targets by year
 - Traceability to STRAT / ROAD / PRIN / STKE / BMM / SOBC / WARD / RISK
-
