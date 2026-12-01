@@ -32,6 +32,10 @@ PLUGIN_SOURCES = [
     "plugins/arckit-togaf-adm",
     "plugins/arckit-agent-architecture",
     "plugins/arckit-repo",
+    "plugins/arckit-it4it",
+    "plugins/arckit-oaa",
+    "plugins/arckit-fde",
+    "plugins/arckit-uk-gcloud",
 ]
 # arckit-fde is absent by design: a tooling plugin with no governance templates
 # to mirror into .arckit/templates/. arckit-repo was in that category until
