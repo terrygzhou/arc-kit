@@ -342,7 +342,10 @@ AGENT_CONFIG = {
         "copy_commands_to_extension": False,
         "copy_agents_to_extension": False,
         "copy_scripts_to_extension": False,
-        "clean_output_dir": True,
+        # Paperclip's output dir is extensions/arckit-paperclip/src/data/,
+        # which contains the tracked .gitkeep file. Don't wipe the whole
+        # dir — just overwrite commands.json.
+        "clean_output_dir": False,
         "has_context_hook": False,
         "has_sync_guides_hook": False,
     },
