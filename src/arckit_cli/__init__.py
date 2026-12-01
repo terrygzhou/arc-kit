@@ -1150,6 +1150,147 @@ def check():
     console.print("\n[bold green]ArcKit CLI is ready to use![/bold green]")
 
 
+# ── TOGAF ADM phase-gate validator ────────────────────────────────────────────
+#
+# Maps each TOGAF ADM phase to the artefacts it requires (and recommends).
+# Gates are checked against a project's projects/<NNN-*>/ directory (and
+# projects/000-global/ for the global PRIN/STRAT artefacts). The validator is
+# read-only: it never writes artefacts, it only reports pass/fail/missing.
+
+ADM_PHASES = [
+    # (phase label, required artefact types, recommended artefact types)
+    ("Preliminary", ["ADMP"], ["PRIN", "STRAT"]),
+    ("A — Architecture Vision", ["ADMP"], []),
+    ("B — Business Architecture", ["BPCM"], ["APP"]),
+    ("C — Data Architecture", ["DATA"], []),
+    ("D — Technology Architecture", ["TECH"], []),
+    ("E — Opportunities & Solutions", ["APPR", "GAPA"], []),
+    ("F — Migration Planning", ["TRANS"], []),
+    ("G — Implementation Governance", ["BORD"], []),
+    ("H — Architecture Change Mgmt", [], ["ACHG"]),
+    ("Repository", [], ["REPO"]),
+]
+
+# Artefact types that live in projects/000-global/ rather than the project dir.
+GLOBAL_TYPES = {"PRIN", "STRAT", "REPO"}
+
+
+def _find_artefact(project_dir: Path, artefact_type: str) -> Path | None:
+    """Find an ARC-*-{TYPE}-*.md artefact in a directory (or 000-global)."""
+    if not project_dir.is_dir():
+        return None
+    for f in sorted(project_dir.glob(f"ARC-*-{artefact_type}-*.md")):
+        return f
+    return None
+
+
+def _artefact_valid(path: Path) -> tuple[bool, str]:
+    """Check an artefact has the Document Control section and a non-empty body."""
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError as e:
+        return False, f"unreadable: {e}"
+    if "Document Control" not in text:
+        return False, "missing Document Control section"
+    if len(text.strip()) < 200:
+        return False, "body too short (<200 chars)"
+    return True, "ok"
+
+
+@app.command(name="check-adm")
+def check_adm(
+    project: str = typer.Argument(
+        ".", help="Project ID or path (e.g. '001', '.', or directory path)"
+    ),
+    strict: bool = typer.Option(
+        False, "--strict", help="Fail on recommended-missing artefacts too"
+    ),
+):
+    """Validate TOGAF ADM phase gates for a project (read-only)."""
+    from rich.table import Table
+
+    project_root = resolve_project_path(project)
+    projects_dir = project_root / "projects"
+
+    # Resolve the target project directory: explicit arg, else the only project.
+    target_dir = None
+    if project_root.is_dir() and project_root.name != "projects":
+        # project arg is a project dir itself (e.g. projects/001-foo)
+        if (project_root / ".arckit").exists() or project_root.parent.name == "projects":
+            target_dir = project_root
+    if target_dir is None and projects_dir.is_dir():
+        candidates = [d for d in sorted(projects_dir.iterdir()) if d.is_dir() and d.name != "000-global"]
+        if len(candidates) == 1:
+            target_dir = candidates[0]
+        elif len(candidates) > 1:
+            console.print(
+                "[yellow]Multiple projects found — pass a project ID or path.[/yellow]"
+            )
+            for d in candidates:
+                console.print(f"  {d.name}")
+            raise typer.Exit(code=2)
+    if target_dir is None:
+        console.print("[red]No project found.[/red] Pass a project ID or path.")
+        raise typer.Exit(code=2)
+
+    pid = target_dir.name.split("-", 1)[0]
+    global_dir = projects_dir / "000-global"
+
+    console.print()
+    console.print("[bold cyan]ArcKit ADM Gate Check[/bold cyan]")
+    console.print(f"  Project: [green]{target_dir.name}[/green]  (ID {pid})")
+    console.print()
+
+    table = Table(title="TOGAF ADM Phase Gates", show_lines=False)
+    table.add_column("Phase", style="bold")
+    table.add_column("Artefact")
+    table.add_column("Status")
+    table.add_column("Detail")
+
+    failures = 0
+    recommended_missing = 0
+
+    for phase_label, required, recommended in ADM_PHASES:
+        for artefact_type in required + recommended:
+            is_required = artefact_type in required
+            search_dir = global_dir if artefact_type in GLOBAL_TYPES else target_dir
+            path = _find_artefact(search_dir, artefact_type)
+            if path is None:
+                if is_required:
+                    failures += 1
+                    table.add_row(phase_label, artefact_type, "[red]MISSING[/red]", "artefact not found")
+                else:
+                    recommended_missing += 1
+                    table.add_row(phase_label, artefact_type, "[yellow]RECOMMENDED[/yellow]", "not found")
+                continue
+            ok, detail = _artefact_valid(path)
+            if ok:
+                table.add_row(phase_label, artefact_type, "[green]PASS[/green]", str(path.name))
+            else:
+                if is_required:
+                    failures += 1
+                    table.add_row(phase_label, artefact_type, "[red]FAIL[/red]", detail)
+                else:
+                    recommended_missing += 1
+                    table.add_row(phase_label, artefact_type, "[yellow]FAIL[/yellow]", detail)
+
+    console.print(table)
+    console.print()
+
+    if failures:
+        console.print(f"[bold red]{failures} required gate(s) failed.[/bold red]")
+    elif strict and recommended_missing:
+        console.print(f"[bold yellow]{recommended_missing} recommended artefact(s) missing (strict mode).[/bold yellow]")
+        raise typer.Exit(code=1)
+    elif recommended_missing:
+        console.print(f"[yellow]{recommended_missing} recommended artefact(s) missing (non-blocking).[/yellow]")
+    else:
+        console.print("[bold green]All ADM gates pass.[/bold green]")
+
+    if failures:
+        raise typer.Exit(code=1)
+
+
 @app.callback()
 def callback(ctx: typer.Context):
     """Show banner when no subcommand is provided."""

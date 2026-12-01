@@ -25,7 +25,33 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  cli-smoke-test:
+    name: CLI smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the CLI
+        run: python -m pip install -e .
+
+      - name: arckit --help
+        run: arckit --help
+
+      - name: arckit build --help
+        run: arckit build --help
+
+      - name: arckit check-adm --help
+        run: arckit check-adm --help
+
+      - name: arckit version
+        run: arckit version
+
   release:
+    needs: cli-smoke-test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
