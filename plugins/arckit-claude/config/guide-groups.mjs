@@ -97,6 +97,7 @@ add(GUIDE_SECTIONS.CORE, 'Planning', 'beta', [
   'strategy',
   'strategy-roadmap',
   'strategy-plan',
+  'strategy-reconcile',
 ]);
 add(GUIDE_SECTIONS.CORE, 'Planning', 'experimental', ['migration']);
 add(GUIDE_SECTIONS.CORE, 'Architecture', 'live', [
@@ -107,6 +108,7 @@ add(GUIDE_SECTIONS.CORE, 'Architecture', 'live', [
 add(GUIDE_SECTIONS.CORE, 'Architecture', 'beta', [
   'adr',
   'adr-lifecycle',
+  'adm-phase-map',
   'c4-layout-science',
   'design-review',
   'dld-review',

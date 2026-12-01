@@ -12,7 +12,7 @@ point that fails silently when missed gets a guard here.
   - quality-checklist.md copies carry the SROAD section
   - docs/guides/strategy-roadmap.md (+ plugin-tree copy, site link, llms.txt,
     OAA pointer)
-  - 81 .md files in plugins/arckit-claude/commands/
+  - 83 .md files in plugins/arckit-claude/commands/
 """
 
 import glob
@@ -260,4 +260,4 @@ def test_oaa_mapping_pointer_mentions_sroad():
 
 def test_commands_directory_has_81_md_files():
     count = len(list(COMMANDS_DIR.glob("*.md")))
-    assert count == 81, f"expected 81 command files, found {count}"
+    assert count == 83, f"expected 83 command files, found {count}"

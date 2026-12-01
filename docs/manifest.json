@@ -137,6 +137,11 @@
           "path": "docs/guides/principles.md",
           "title": "Architecture Principles Guide",
           "category": "Architecture"
+        },
+        {
+          "path": "docs/guides/adm-phase-map.md",
+          "title": "ADM Phase Map Guide",
+          "category": "Architecture"
         }
       ]
     },
@@ -247,7 +252,7 @@
         },
         {
           "path": "docs/guides/ca-ocap.md",
-          "title": "Canada First Nations OCAP® Sovereignty Playbook",
+          "title": "Canada First Nations OCAP\u00ae Sovereignty Playbook",
           "category": "Canada Federal Overlay"
         },
         {
@@ -375,7 +380,7 @@
         },
         {
           "path": "docs/guides/fr-irn.md",
-          "title": "IRN — Indice de Résilience Numérique Playbook",
+          "title": "IRN \u2014 Indice de R\u00e9silience Num\u00e9rique Playbook",
           "category": "Community overlays - France"
         },
         {
@@ -416,7 +421,7 @@
         },
         {
           "path": "docs/guides/codes-of-practice.md",
-          "title": "UK Government Codes of Practice — ArcKit Reference Guide",
+          "title": "UK Government Codes of Practice \u2014 ArcKit Reference Guide",
           "category": "Compliance"
         },
         {
@@ -426,7 +431,7 @@
         },
         {
           "path": "docs/guides/govs-007-security.md",
-          "title": "GovS 007: Security — ArcKit Reference Guide",
+          "title": "GovS 007: Security \u2014 ArcKit Reference Guide",
           "category": "Compliance"
         },
         {
@@ -441,7 +446,7 @@
         },
         {
           "path": "docs/guides/national-data-strategy.md",
-          "title": "UK National Data Strategy — ArcKit Reference Guide",
+          "title": "UK National Data Strategy \u2014 ArcKit Reference Guide",
           "category": "Compliance"
         },
         {
@@ -560,12 +565,12 @@
         },
         {
           "path": "docs/guides/data-quality-framework.md",
-          "title": "UK Government Data Quality Framework — ArcKit Reference Guide",
+          "title": "UK Government Data Quality Framework \u2014 ArcKit Reference Guide",
           "category": "Governance"
         },
         {
           "path": "docs/guides/graph-report.md",
-          "title": "/arckit:graph-report` — governance metrics dashboard",
+          "title": "/arckit:graph-report` \u2014 governance metrics dashboard",
           "category": "Governance"
         },
         {
@@ -590,7 +595,7 @@
         },
         {
           "path": "docs/guides/navigator.md",
-          "title": "/arckit:navigator` — what should I do next?",
+          "title": "/arckit:navigator` \u2014 what should I do next?",
           "category": "Governance"
         },
         {
@@ -734,7 +739,7 @@
         },
         {
           "path": "docs/guides/us-federal-overlay.md",
-          "title": "USA Federal Civilian Overlay — Maintenance & Citation Register",
+          "title": "USA Federal Civilian Overlay \u2014 Maintenance & Citation Register",
           "category": "Other"
         }
       ]
@@ -776,6 +781,21 @@
         {
           "path": "docs/guides/strategy.md",
           "title": "Architecture Strategy Playbook",
+          "category": "Planning"
+        },
+        {
+          "path": "docs/guides/strategy-reconcile.md",
+          "title": "Strategy Reconciliation Guide",
+          "category": "Planning"
+        },
+        {
+          "path": "docs/guides/strategy-plan.md",
+          "title": "Strategy Plan Guide",
+          "category": "Planning"
+        },
+        {
+          "path": "docs/guides/strategy-roadmap.md",
+          "title": "Strategy Roadmap Guide",
           "category": "Planning"
         }
       ]
@@ -960,92 +980,92 @@
         },
         {
           "path": "docs/guides/roles/business-analyst.md",
-          "title": "Business Analyst — ArcKit Command Guide",
+          "title": "Business Analyst \u2014 ArcKit Command Guide",
           "category": "Roles"
         },
         {
           "path": "docs/guides/roles/business-architect.md",
-          "title": "Business Architect — ArcKit Command Guide",
+          "title": "Business Architect \u2014 ArcKit Command Guide",
           "category": "Roles"
         },
         {
           "path": "docs/guides/roles/cdo.md",
-          "title": "CDO (Chief Data Officer) — ArcKit Command Guide",
+          "title": "CDO (Chief Data Officer) \u2014 ArcKit Command Guide",
           "category": "Roles"
         },
         {
           "path": "docs/guides/roles/ciso.md",
-          "title": "CISO (Chief Information Security Officer) — ArcKit Command Guide",
+          "title": "CISO (Chief Information Security Officer) \u2014 ArcKit Command Guide",
           "category": "Roles"
         },
         {
           "path": "docs/guides/roles/cto-cdio.md",
-          "title": "CTO / CDIO — ArcKit Command Guide",
+          "title": "CTO / CDIO \u2014 ArcKit Command Guide",
           "category": "Roles"
         },
         {
           "path": "docs/guides/roles/data-architect.md",
-          "title": "Data Architect — ArcKit Command Guide",
+          "title": "Data Architect \u2014 ArcKit Command Guide",
           "category": "Roles"
         },
         {
           "path": "docs/guides/roles/data-governance-manager.md",
-          "title": "Data Governance Manager — ArcKit Command Guide",
+          "title": "Data Governance Manager \u2014 ArcKit Command Guide",
           "category": "Roles"
         },
         {
           "path": "docs/guides/roles/delivery-manager.md",
-          "title": "Delivery Manager — ArcKit Command Guide",
+          "title": "Delivery Manager \u2014 ArcKit Command Guide",
           "category": "Roles"
         },
         {
           "path": "docs/guides/roles/devops-engineer.md",
-          "title": "DevOps Engineer — ArcKit Command Guide",
+          "title": "DevOps Engineer \u2014 ArcKit Command Guide",
           "category": "Roles"
         },
         {
           "path": "docs/guides/roles/enterprise-architect.md",
-          "title": "Enterprise Architect — ArcKit Command Guide",
+          "title": "Enterprise Architect \u2014 ArcKit Command Guide",
           "category": "Roles"
         },
         {
           "path": "docs/guides/roles/it-service-manager.md",
-          "title": "IT Service Manager — ArcKit Command Guide",
+          "title": "IT Service Manager \u2014 ArcKit Command Guide",
           "category": "Roles"
         },
         {
           "path": "docs/guides/roles/network-architect.md",
-          "title": "Network Architect — ArcKit Command Guide",
+          "title": "Network Architect \u2014 ArcKit Command Guide",
           "category": "Roles"
         },
         {
           "path": "docs/guides/roles/performance-analyst.md",
-          "title": "Performance Analyst — ArcKit Command Guide",
+          "title": "Performance Analyst \u2014 ArcKit Command Guide",
           "category": "Roles"
         },
         {
           "path": "docs/guides/roles/product-manager.md",
-          "title": "Product Manager — ArcKit Command Guide",
+          "title": "Product Manager \u2014 ArcKit Command Guide",
           "category": "Roles"
         },
         {
           "path": "docs/guides/roles/security-architect.md",
-          "title": "Security Architect — ArcKit Command Guide",
+          "title": "Security Architect \u2014 ArcKit Command Guide",
           "category": "Roles"
         },
         {
           "path": "docs/guides/roles/service-owner.md",
-          "title": "Service Owner — ArcKit Command Guide",
+          "title": "Service Owner \u2014 ArcKit Command Guide",
           "category": "Roles"
         },
         {
           "path": "docs/guides/roles/solution-architect.md",
-          "title": "Solution Architect — ArcKit Command Guide",
+          "title": "Solution Architect \u2014 ArcKit Command Guide",
           "category": "Roles"
         },
         {
           "path": "docs/guides/roles/technical-architect.md",
-          "title": "Technical Architect — ArcKit Command Guide",
+          "title": "Technical Architect \u2014 ArcKit Command Guide",
           "category": "Roles"
         }
       ]
@@ -1625,7 +1645,7 @@
         },
         {
           "path": ".arckit/templates/ca-ocap-template.md",
-          "title": "Canada First Nations OCAP® Sovereignty Assessment",
+          "title": "Canada First Nations OCAP\u00ae Sovereignty Assessment",
           "category": "Templates"
         },
         {
@@ -1680,7 +1700,7 @@
         },
         {
           "path": ".arckit/templates/data-source-profile-template.md",
-          "title": "Data Source Profile: {PROVIDER} — {SOURCE_NAME}",
+          "title": "Data Source Profile: {PROVIDER} \u2014 {SOURCE_NAME}",
           "category": "Templates"
         },
         {
@@ -1790,12 +1810,12 @@
         },
         {
           "path": ".arckit/templates/fr-ebios-template.md",
-          "title": "EBIOS Risk Manager — Risk Analysis Study",
+          "title": "EBIOS Risk Manager \u2014 Risk Analysis Study",
           "category": "Templates"
         },
         {
           "path": ".arckit/templates/fr-irn-template.md",
-          "title": "IRN — Indice de Résilience Numérique — Self-Assessment",
+          "title": "IRN \u2014 Indice de R\u00e9silience Num\u00e9rique \u2014 Self-Assessment",
           "category": "Templates"
         },
         {
@@ -1905,7 +1925,7 @@
         },
         {
           "path": ".arckit/templates/presentation-template.md",
-          "title": "[PROJECT_NAME] — Architecture Presentation",
+          "title": "[PROJECT_NAME] \u2014 Architecture Presentation",
           "category": "Templates"
         },
         {
@@ -2110,47 +2130,47 @@
         },
         {
           "path": ".arckit/templates/uk-mdr-classification-template.md",
-          "title": "UK MDR + EU MDR Software-as-Medical-Device Classification —",
+          "title": "UK MDR + EU MDR Software-as-Medical-Device Classification \u2014",
           "category": "Templates"
         },
         {
           "path": ".arckit/templates/uk-nhs-dcb0129-case-template.md",
-          "title": "Clinical Safety Case Report —",
+          "title": "Clinical Safety Case Report \u2014",
           "category": "Templates"
         },
         {
           "path": ".arckit/templates/uk-nhs-dcb0129-hazard-template.md",
-          "title": "Hazard Log —",
+          "title": "Hazard Log \u2014",
           "category": "Templates"
         },
         {
           "path": ".arckit/templates/uk-nhs-dcb0129-safety-template.md",
-          "title": "Clinical Safety —",
+          "title": "Clinical Safety \u2014",
           "category": "Templates"
         },
         {
           "path": ".arckit/templates/uk-nhs-dcb0129-template.md",
-          "title": "NHS DCB0129 Clinical Safety Case — Wrapper Template",
+          "title": "NHS DCB0129 Clinical Safety Case \u2014 Wrapper Template",
           "category": "Templates"
         },
         {
           "path": ".arckit/templates/uk-nhs-dcb0160-deployment-case-template.md",
-          "title": "Deployment Clinical Safety Case Report —",
+          "title": "Deployment Clinical Safety Case Report \u2014",
           "category": "Templates"
         },
         {
           "path": ".arckit/templates/uk-nhs-dcb0160-deployment-hazard-template.md",
-          "title": "Deployment Hazard Log —",
+          "title": "Deployment Hazard Log \u2014",
           "category": "Templates"
         },
         {
           "path": ".arckit/templates/uk-nhs-dcb0160-deployment-safety-template.md",
-          "title": "Deployment Clinical Safety —",
+          "title": "Deployment Clinical Safety \u2014",
           "category": "Templates"
         },
         {
           "path": ".arckit/templates/uk-nhs-dcb0160-template.md",
-          "title": "NHS DCB0160 Deployment Clinical Safety Case — Wrapper Template",
+          "title": "NHS DCB0160 Deployment Clinical Safety Case \u2014 Wrapper Template",
           "category": "Templates"
         },
         {
@@ -2276,7 +2296,7 @@
         },
         {
           "path": "docs/articles/2026-03-12-document-map-medium.md",
-          "title": "Your Architecture Documents Are Connected — Now You Can See How",
+          "title": "Your Architecture Documents Are Connected \u2014 Now You Can See How",
           "category": "Marketing"
         },
         {
@@ -2336,7 +2356,7 @@
         },
         {
           "path": "docs/articles/2026-04-27-mckinsey-decks-from-arckit.md",
-          "title": "From ArcKit to McKinsey-Style Infographics in an Afternoon: AntV Infographic and the End of the £200k Wrap",
+          "title": "From ArcKit to McKinsey-Style Infographics in an Afternoon: AntV Infographic and the End of the \u00a3200k Wrap",
           "category": "Marketing"
         },
         {
@@ -2376,7 +2396,7 @@
         },
         {
           "path": "docs/articles/2026-05-03-build-harness-parallel-architecture-generation.md",
-          "title": "ArcKit v4.13.0: The Build Harness — Building a full architecture in one Claude Code session. AKA The GDS Harness",
+          "title": "ArcKit v4.13.0: The Build Harness \u2014 Building a full architecture in one Claude Code session. AKA The GDS Harness",
           "category": "Marketing"
         },
         {
@@ -2386,7 +2406,7 @@
         },
         {
           "path": "docs/articles/2026-05-03-how-open-source-saved-uk-economy-12bn.md",
-          "title": "I have saved the UK economy £24 billion. ArcKit is the third time.",
+          "title": "I have saved the UK economy \u00a324 billion. ArcKit is the third time.",
           "category": "Marketing"
         },
         {

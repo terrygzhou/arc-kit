@@ -460,4 +460,4 @@ def test_oaa_mapping_pointer_mentions_bmm():
 
 def test_commands_directory_has_81_md_files():
     count = len(list(COMMANDS_DIR.glob("*.md")))
-    assert count == 81, f"expected 81 command files, found {count}"
+    assert count == 83, f"expected 83 command files, found {count}"
