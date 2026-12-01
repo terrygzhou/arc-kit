@@ -25,7 +25,13 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 # arckit-mcp is now a sibling repo; its generated modules are the parity target.
-sys.path.insert(0, str(REPO_ROOT.parent / "arckit-mcp"))
+_MCP_ROOT = REPO_ROOT.parent / "arckit-mcp"
+if not (_MCP_ROOT / "arckit_mcp").is_dir():
+    pytest.skip(
+        "arckit-mcp sibling repo not present — skipping parity checks",
+        allow_module_level=True,
+    )
+sys.path.insert(0, str(_MCP_ROOT))
 
 from arckit_mcp.handoffs import HANDOFFS  # noqa: E402
 
