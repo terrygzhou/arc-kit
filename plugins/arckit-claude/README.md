@@ -230,6 +230,7 @@ The plugin includes conversational skills that activate automatically when you a
 - `/arckit:operationalize` - Operational readiness
 - `/arckit:backlog` - Product backlog generation
 - `/arckit:roadmap` - Architecture roadmap
+- `/arckit:strategy-roadmap` - Strategy roadmap (synthesis of strategy + roadmap)
 
 See the full command list with `/help arckit`.
 

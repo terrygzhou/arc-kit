@@ -110,3 +110,14 @@ All artifacts must pass these 10 checks:
 - G4 view conformance: pinned include line `!include <archimate/Archimate>`; ≤ 12 elements per layer; split-never-drop; realization concrete → abstract; single-tier stereotyping; legend for any custom notation (stereotypes, legend-defined edges)
 - G5 sequence continuity: BMM-emitted views take the next free `ARCH` number; existing `ARCH` documents are never renumbered or rewritten
 - Views are projections of the [A1] model — a diagram never substitutes for the model
+
+### SROAD -- Strategy Roadmap
+
+- Strategic vision and investment envelope defined (single figure + CAPEX/OPEX split)
+- Strategic themes (3-5) each with objective, investment, initiatives, success criteria, principles alignment
+- Capability maturity progression table (baseline -> interim -> target by year)
+- Mermaid Gantt timeline with phases and governance gates (no <br/> in task names)
+- Mermaid dependency flowchart (no <br/> in edge labels)
+- Success metrics and KPIs with baseline and targets by year
+- Traceability to STRAT / ROAD / PRIN / STKE / BMM / SOBC / WARD / RISK
+

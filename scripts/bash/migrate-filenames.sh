@@ -39,6 +39,7 @@ declare -A FILE_MAPPING=(
     # Strategy & Operations
     ["project-plan.md"]="PLAN"
     ["roadmap.md"]="ROAD"
+    ["strategy-roadmap.md"]="SROAD"
     ["devops-strategy.md"]="DEVOPS"
     ["mlops-strategy.md"]="MLOPS"
     ["finops-strategy.md"]="FINOPS"

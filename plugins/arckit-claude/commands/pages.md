@@ -206,6 +206,7 @@ Only include these known artifact types. Match by type code pattern `ARC-{PID}-{
 | | PLAN | `ARC-*-PLAN-*.md` | Project Plan |
 | | ROAD | `ARC-*-ROAD-*.md` | Roadmap |
 | | STRAT | `ARC-*-STRAT-*.md` | Architecture Strategy |
+| | SROAD | `ARC-*-SROAD-*.md` | Strategy Roadmap |
 | | BKLG | `ARC-*-BKLG-*.md` | Product Backlog |
 | | BMM | `ARC-*-BMM-*.md` | Business Motivation Model |
 | **Planning (Community-contributed — OAA Overlay)** | | | |

@@ -42,3 +42,14 @@ Run before writing any `arckit-it4it` artefact. Fix failures before writing.
 - [ ] State machines (e.g. proposal states) are explicit.
 - [ ] Quality gates (Develop & Test) name entry/exit criteria per gate.
 - [ ] Runbooks (Operate & Assure) name their remediation boundary.
+
+### SROAD -- Strategy Roadmap
+
+- Strategic vision and investment envelope defined (single figure + CAPEX/OPEX split)
+- Strategic themes (3-5) each with objective, investment, initiatives, success criteria, principles alignment
+- Capability maturity progression table (baseline -> interim -> target by year)
+- Mermaid Gantt timeline with phases and governance gates (no <br/> in task names)
+- Mermaid dependency flowchart (no <br/> in edge labels)
+- Success metrics and KPIs with baseline and targets by year
+- Traceability to STRAT / ROAD / PRIN / STKE / BMM / SOBC / WARD / RISK
+

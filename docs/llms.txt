@@ -47,6 +47,7 @@ Every command reads a template from `.arckit/templates/`, creates or reuses a nu
 - [Business case (SOBC)](https://arckit.org/guides/business-case.md): `/arckit:sobc` HM Treasury Green Book.
 - [Architecture strategy](https://arckit.org/guides/strategy.md): `/arckit:strategy`.
 - [Roadmap](https://arckit.org/guides/roadmap.md): `/arckit:roadmap`.
+- [Strategy Roadmap](https://arckit.org/guides/strategy-roadmap.md): `/arckit:strategy-roadmap`.
 - [Product backlog](https://arckit.org/guides/backlog.md): `/arckit:backlog` user stories and epics.
 
 ### Architecture design

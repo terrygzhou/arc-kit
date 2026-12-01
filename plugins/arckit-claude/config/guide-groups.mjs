@@ -95,6 +95,7 @@ add(GUIDE_SECTIONS.CORE, 'Planning', 'beta', [
   'bmm',
   'roadmap',
   'strategy',
+  'strategy-roadmap',
 ]);
 add(GUIDE_SECTIONS.CORE, 'Planning', 'experimental', ['migration']);
 add(GUIDE_SECTIONS.CORE, 'Architecture', 'live', [

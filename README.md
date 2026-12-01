@@ -457,6 +457,8 @@ ArcKit guides you through the enterprise architecture lifecycle in gated phases.
 
 **`/arckit:strategy`** → Synthesise strategic artifacts into an executive-level Architecture Strategy: vision, drivers, current/target state, technology evolution, strategic themes, investment and risk summary, KPIs, and full driver → goal → outcome → theme → KPI traceability. The only ArcKit command with two mandatory inputs (principles AND stakeholders).
 
+**`/arckit:strategy-roadmap`** → Synthesise the Architecture Strategy and Architecture Roadmap into a single executive artifact: vision, themes, timeline, investment, and traceability in one document. For executive audiences who need both strategy and roadmap in one view.
+
 ### Phase 7.7: Architecture Decision Records
 
 **`/arckit:adr`** → Document decisions in MADR v4.0 format enhanced for UK Government.
@@ -775,6 +777,7 @@ Core ArcKit commands with maturity status.
 |  `/arckit:wardley.climate`  |  Assess 32 climatic patterns affecting mapped components  |  🟣 Experimental  |
 |  `/arckit:strategy`  |  Synthesise strategic artifacts into executive-level Architecture Strategy document  |  🔵 Beta  |
 |  `/arckit:roadmap`  |  Create strategic architecture roadmap with multi-year timeline, capability evolution, and governance  |  🔵 Beta  |
+|  `/arckit:strategy-roadmap`  |  Synthesise strategy and roadmap into a single executive artifact  |  🔵 Beta  |
 |  `/arckit:framework`  |  Transform architecture artifacts into a structured, reusable framework with principles, patterns, and implementation guidance  |  🔵 Beta  |
 |  `/arckit:adr`  |  Document architectural decisions with options analysis and traceability  |  🔵 Beta  |
 
