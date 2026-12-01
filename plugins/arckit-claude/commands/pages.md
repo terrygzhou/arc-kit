@@ -134,6 +134,7 @@ projects/
 │   ├── ARC-001-PLAN-v1.0.md     # Project Plan
 │   ├── ARC-001-ROAD-v1.0.md     # Roadmap
 │   ├── ARC-001-STRAT-v1.0.md    # Architecture Strategy
+│   ├── ARC-001-SPLN-v1.0.md     # Strategy Plan
 │   ├── ARC-001-DPIA-v1.0.md     # DPIA
 │   ├── ARC-001-SNOW-v1.0.md     # ServiceNow Design
 │   ├── ARC-001-DEVOPS-v1.0.md   # DevOps Strategy
@@ -207,6 +208,7 @@ Only include these known artifact types. Match by type code pattern `ARC-{PID}-{
 | | ROAD | `ARC-*-ROAD-*.md` | Roadmap |
 | | STRAT | `ARC-*-STRAT-*.md` | Architecture Strategy |
 | | SROAD | `ARC-*-SROAD-*.md` | Strategy Roadmap |
+| | SPLN | `ARC-*-SPLN-*.md` | Strategy Plan |
 | | BKLG | `ARC-*-BKLG-*.md` | Product Backlog |
 | | BMM | `ARC-*-BMM-*.md` | Business Motivation Model |
 | **Planning (Community-contributed — OAA Overlay)** | | | |
