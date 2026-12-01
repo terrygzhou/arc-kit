@@ -52,3 +52,13 @@ Run before writing any `arckit-it4it` artefact. Fix failures before writing.
 - Mermaid dependency flowchart (no <br/> in edge labels)
 - Success metrics and KPIs with baseline and targets by year
 - Traceability to STRAT / ROAD / PRIN / STKE / BMM / SOBC / WARD / RISK
+
+### SPLN -- Strategy Plan
+
+- Vision and mission are explicit and traceable to stakeholder goals
+- Strategic pillars / objectives are defined with measurable outcomes
+- Portfolio alignment: each pillar maps to a product or capability
+- Prioritization: pillars/objectives carry priority and rationale
+- Roadmap linkage: each pillar traces to a roadmap phase or milestone
+- Risks and dependencies called out with mitigation
+- Governance: owner, review cadence, and decision rights defined

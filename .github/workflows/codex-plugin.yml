@@ -8,6 +8,10 @@ on:
       - "scripts/converter.py"
       - "src/arckit_cli/**"
       - "tests/codex/**"
+      - "tests/plugin/test_strategy_plan_conformance.py"
+      - "tests/plugin/test_adr_lifecycle_conformance.py"
+      - "tests/plugin/test_archimate_conformance.py"
+      - "tests/plugin/test_archimate_demanded.py"
       - "pyproject.toml"
   workflow_dispatch:
 
@@ -65,6 +69,9 @@ jobs:
 
       - name: Test Kimi extension
         run: python -m pytest tests/kimi/
+
+      - name: Run strategy-plan / ADR lifecycle / ArchiMate conformance tests
+        run: python -m pytest tests/plugin/test_strategy_plan_conformance.py tests/plugin/test_adr_lifecycle_conformance.py tests/plugin/test_archimate_conformance.py tests/plugin/test_archimate_demanded.py -v
 
       # MCP parity tests require the sibling arckit-mcp repo. Install it if
       # present (e.g. local dev checkout); otherwise the tests skip gracefully
