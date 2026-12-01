@@ -30,7 +30,9 @@ All artifacts must pass these 10 checks:
 
 ### ADR -- Architecture Decision Record
 
-- Decision status is set (Proposed, Accepted, Deprecated, Superseded)
+- Decision status is set (Proposed, Accepted, Deprecated, Superseded) and matches the lifecycle state
+- Lifecycle transitions are recorded (Proposed -> Accepted -> Superseded/Deprecated) with dates and rationale
+- Superseding ADRs link back to the ADR they supersede; superseded ADRs remain in place with updated status
 - Context, Decision, and Consequences sections are all present and substantive
 - Alternatives considered with pros/cons for each option
 - Links to related ADRs included if superseding or related
@@ -186,6 +188,16 @@ All artifacts must pass these 10 checks:
 - Current state and target state architecture defined
 - Gap analysis between current and target states
 - Recommended approach with rationale and alternatives considered
+
+### SPLN -- Strategy Plan
+
+- Vision and mission are explicit and traceable to stakeholder goals
+- Strategic pillars / objectives are defined with measurable outcomes
+- Portfolio alignment: each pillar maps to a product or capability
+- Prioritization: pillars/objectives carry priority and rationale
+- Roadmap linkage: each pillar traces to a roadmap phase or milestone
+- Risks and dependencies called out with mitigation
+- Governance: owner, review cadence, and decision rights defined
 
 ### DPIA -- Data Protection Impact Assessment
 

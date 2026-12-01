@@ -774,9 +774,11 @@ Core ArcKit commands with maturity status.
 |  `/arckit:wardley.gameplay`  |  Analyze strategic plays from 60+ gameplay patterns  |  🟣 Experimental  |
 |  `/arckit:wardley.climate`  |  Assess 32 climatic patterns affecting mapped components  |  🟣 Experimental  |
 |  `/arckit:strategy`  |  Synthesise strategic artifacts into executive-level Architecture Strategy document  |  🔵 Beta  |
+|  `/arckit:strategy-plan`  |  Create a Strategy Plan artifact — vision, pillars, portfolio alignment, prioritization, roadmap linkage, risks, governance  |  🔵 Beta  |
 |  `/arckit:roadmap`  |  Create strategic architecture roadmap with multi-year timeline, capability evolution, and governance  |  🔵 Beta  |
 |  `/arckit:framework`  |  Transform architecture artifacts into a structured, reusable framework with principles, patterns, and implementation guidance  |  🔵 Beta  |
 |  `/arckit:adr`  |  Document architectural decisions with options analysis and traceability  |  🔵 Beta  |
+|  `/arckit:adr-lifecycle`  |  Manage ADR lifecycle — create, transition, supersede, deprecate, list, and check lifecycle integrity  |  🔵 Beta  |
 
 ### Cloud Research (MCP)
 
