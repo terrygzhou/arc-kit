@@ -100,6 +100,9 @@ jobs:
       - name: Guide site-link check (every guide reachable, no dead links)
         run: python3 scripts/check-guide-site-links.py
 
+      - name: O-AA axiom guard (hard gate)
+        run: python3 scripts/check_oaa_axioms.py
+
       - uses: actions/setup-node@v4
         with:
           node-version: "20"

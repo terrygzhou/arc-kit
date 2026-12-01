@@ -421,3 +421,79 @@ async def test_call_llm_sends_fitted_max_tokens():
     assert sent < 128000
     prompt_tokens = _estimate_prompt_tokens(messages, [])
     assert prompt_tokens + sent + 1024 <= 128000
+
+
+# ---------------------------------------------------------------------------
+# Real-socket smoke test — full request path against a local HTTP server
+# ---------------------------------------------------------------------------
+
+def test_call_llm_against_real_local_server():
+    """End-to-end smoke test: call_llm against a real local HTTP server.
+
+    Proves the full request path (URL construction, headers, JSON body,
+    response parsing) works over a real socket — not just against a mock.
+    Uses a stdlib http.server on an ephemeral port; no external endpoint.
+    """
+    import threading
+    import json as _json
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+    received = {}
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            length = int(self.headers.get("Content-Length", 0))
+            body = self.rfile.read(length)
+            received["path"] = self.path
+            received["headers"] = dict(self.headers)
+            received["body"] = _json.loads(body)
+            payload = {
+                "id": "chatcmpl-smoke",
+                "object": "chat.completion",
+                "created": 0,
+                "model": received["body"].get("model", "smoke-model"),
+                "choices": [{
+                    "index": 0,
+                    "message": {"role": "assistant", "content": "smoke-ok"},
+                    "finish_reason": "stop",
+                }],
+                "usage": {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2},
+            }
+            data = _json.dumps(payload).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+
+        def log_message(self, *args):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        cfg = LLMConfig(
+            provider="openai-compatible",
+            base_url=f"http://127.0.0.1:{port}",
+            model="smoke-model",
+            api_key="",
+        )
+        import asyncio
+
+        async def _run():
+            return await call_llm(
+                messages=[{"role": "user", "content": "ping"}],
+                tools=[],
+                config=cfg,
+            )
+
+        result = asyncio.run(_run())
+        assert result["choices"][0]["message"]["content"] == "smoke-ok"
+        assert received["path"].endswith("/chat/completions")
+        assert received["body"]["model"] == "smoke-model"
+        assert received["body"]["messages"][0]["content"] == "ping"
+    finally:
+        server.shutdown()
+        thread.join(timeout=5)
