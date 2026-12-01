@@ -61,11 +61,8 @@ export const DOC_TYPES = {
   'PLAN':      { name: 'Project Plan',                     category: 'Planning' },
   'ROAD':      { name: 'Roadmap',                          category: 'Planning' },
   'STRAT':     { name: 'Architecture Strategy',            category: 'Planning' },
-<<<<<<< HEAD
   'SROAD':     { name: 'Strategy Roadmap',                  category: 'Planning' },
-=======
   'SPLN':      { name: 'Strategy Plan',                     category: 'Planning' },
->>>>>>> origin/main
   'BKLG':      { name: 'Product Backlog',                  category: 'Planning' },
   'BMM':       { name: 'Business Motivation Model',        category: 'Planning' },
   // Architecture
