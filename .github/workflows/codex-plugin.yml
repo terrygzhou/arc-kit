@@ -65,3 +65,17 @@ jobs:
 
       - name: Test Kimi extension
         run: python -m pytest tests/kimi/
+
+      # MCP parity tests require the sibling arckit-mcp repo. Install it if
+      # present (e.g. local dev checkout); otherwise the tests skip gracefully
+      # via pytest.importorskip.
+      - name: Install arckit-mcp (if sibling repo present)
+        run: |
+          if [ -d "../arckit-mcp" ]; then
+            python -m pip install -e "../arckit-mcp"
+          else
+            echo "arckit-mcp sibling repo absent — MCP parity tests will skip"
+          fi
+
+      - name: Run MCP parity tests
+        run: python -m pytest tests/plugin/test_mcp_command_registry.py tests/plugin/test_mcp_handoffs_parity.py -v
