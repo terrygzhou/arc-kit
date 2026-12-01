@@ -17,6 +17,7 @@ $ARGUMENTS
 ## Arguments
 
 **ACTION** (required): One of:
+
 - `create` — create a new ADR (default status: Proposed)
 - `transition` — change an existing ADR's status
 - `supersede` — mark an ADR as superseded by a new ADR
@@ -36,7 +37,7 @@ $ARGUMENTS
 
 ## Lifecycle States
 
-```
+```text
 Proposed ──► Accepted ──► Superseded (replaced by new ADR)
    │            │
    │            └──────► Deprecated (no longer recommended, not replaced)
@@ -52,6 +53,7 @@ Proposed ──► Accepted ──► Superseded (replaced by new ADR)
 ## Process
 
 ### create
+
 1. Read the project's existing ADRs to avoid duplicates.
 2. Create a new ADR from `templates/adr-template.md`.
 3. Set status to `Proposed` (or as user specified).
@@ -60,6 +62,7 @@ Proposed ──► Accepted ──► Superseded (replaced by new ADR)
 6. Update `docs/manifest.json`.
 
 ### transition
+
 1. Read the target ADR.
 2. Validate the transition is legal (e.g. Proposed → Accepted, Accepted → Superseded, Accepted → Deprecated). Reject illegal transitions (e.g. Superseded → Accepted).
 3. Update the status field and add a revision-history entry with date and rationale.
@@ -68,6 +71,7 @@ Proposed ──► Accepted ──► Superseded (replaced by new ADR)
 6. Update `docs/manifest.json`.
 
 ### supersede
+
 1. Read the target ADR and the superseding ADR.
 2. Validate the superseding ADR exists and is Accepted (or Proposed with user confirmation).
 3. Update the target ADR: status → Superseded, add link to superseding ADR, add revision-history entry.
@@ -75,17 +79,20 @@ Proposed ──► Accepted ──► Superseded (replaced by new ADR)
 5. Update `docs/manifest.json`.
 
 ### deprecate
+
 1. Read the target ADR.
 2. Validate the ADR is not already Superseded.
 3. Update status → Deprecated, add rationale and revision-history entry.
 4. Update `docs/manifest.json`.
 
 ### list
+
 1. Scan `projects/<id>/decisions/` for all ADR files.
 2. Extract status from each.
 3. Print a table: ID | Title | Status | Date | Superseded By.
 
 ### check
+
 1. Scan all ADRs in the project.
 2. Validate:
    - No ADR is Superseded without a `--superseded-by` link
