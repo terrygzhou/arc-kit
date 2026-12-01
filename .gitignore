@@ -55,11 +55,14 @@ data/
 # (see #494 close: these belong in .gitignore, not ${CLAUDE_PLUGIN_DATA})
 .arckit/memory/
 
-# .arckit/ project-local state (memory logs, template copies, scripts,
-# references, schemas) is generated when ArcKit runs on its own repo; the
-# canonical sources live in plugins/ and src/arckit_cli/. Local overrides,
-# if ever needed here, belong in .arckit/templates-custom/.
-.arckit/templates/
+# .arckit/ project-local state (memory logs, scripts, references, schemas) is
+# generated when ArcKit runs on its own repo; the canonical sources live in
+# plugins/ and src/arckit_cli/. Local overrides, if ever needed here, belong
+# in .arckit/templates-custom/.
+# .arckit/templates/ IS tracked: it is the CLI-scaffolded copy that
+# tests/plugin/test_template_consistency.py expects to be in sync with
+# plugins/*/templates/, and the source the CLI's _copy_templates() copies
+# for non-Codex assistants.
 .arckit/scripts/
 .arckit/references/
 .arckit/schemas/
