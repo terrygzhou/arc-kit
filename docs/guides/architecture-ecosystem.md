@@ -56,12 +56,12 @@ flowchart TB
 
 ## Component Inventory
 
-### Plugins (15 total, 25 commands)
+### Plugins (15 total)
 
 | Plugin | Commands | Recipes | Templates |
 |--------|----------|---------|-----------|
 | `arckit-claude` | 78 | 4 | — |
-| `arckit-togaf-adm` | 9 | 2 | 9 |
+| `arckit-togaf-adm` | 12 | 2 | 12 |
 | `arckit-au` | 4 | 1 | — |
 | `arckit-au-energy` | 6 | 1 | — |
 | `arckit-ca` | 4 | 1 | — |

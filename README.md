@@ -270,9 +270,12 @@ Enterprise Architecture Development Method — 12 commands covering the full ADM
 
 | Command | Doc Type | Phase | Description |
 |---------|----------|-------|-------------|
+| `/arckit:discovery` | DISC | Preliminary | Current-state baseline: strategy, capabilities, applications, data, technology, constraints |
 | `/arckit:adm-preliminary` | ADMP | Preliminary | Architecture vision, scope, drivers, constraints |
 | `/arckit:business-capability-map` | BPCM | Phase A | Business capability hierarchy, value streams, maturity |
 | `/arckit:application-inventory` | APP | Phase C | Application catalog with strategic fit scoring |
+| `/arckit:data-architecture` | DATA | Phase C.2 | Data entities, governance framework, master/reference data |
+| `/arckit:technology-architecture` | TECH | Phase D | Infrastructure, platform, network, deployment |
 | `/arckit:application-rationalization` | APPR | Phase C | Keep/merge/replace/retire decisions |
 | `/arckit:gap-analysis` | GAPA | Phase E | Capability gap matrix, workstream mapping |
 | `/arckit:transition-architecture` | TRANS | Phase F | Work packages, migration waves, acceptance criteria |
