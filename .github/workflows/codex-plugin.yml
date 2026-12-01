@@ -78,4 +78,15 @@ jobs:
           fi
 
       - name: Run MCP parity tests
-        run: python -m pytest tests/plugin/test_mcp_command_registry.py tests/plugin/test_mcp_handoffs_parity.py -v
+        # Exit code 5 = no tests collected (all skipped because the sibling
+        # arckit-mcp repo is absent). That is the expected outcome in CI —
+        # the tests skip gracefully via pytest.importorskip.
+        run: |
+          python -m pytest tests/plugin/test_mcp_command_registry.py tests/plugin/test_mcp_handoffs_parity.py -v || {
+            code=$?
+            if [ "$code" -eq 5 ]; then
+              echo "MCP parity tests skipped (arckit-mcp sibling repo absent) — OK"
+              exit 0
+            fi
+            exit $code
+          }
