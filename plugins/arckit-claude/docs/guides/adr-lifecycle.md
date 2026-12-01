@@ -4,13 +4,13 @@ The ADR Lifecycle Manager (`/arckit:adr-lifecycle`) manages the full lifecycle o
 
 ## Lifecycle States
 
-```text
+```
 Proposed ──► Accepted ──► Superseded (replaced by new ADR)
    │            │
    │            └──────► Deprecated (no longer recommended, not replaced)
    │
    └──► Deprecated (rejected before acceptance)
-```text
+```
 
 - **Proposed** — under review, not yet accepted. Default for new ADRs.
 - **Accepted** — approved and in force.
@@ -37,7 +37,7 @@ Proposed ──► Accepted ──► Superseded (replaced by new ADR)
 /arckit:adr-lifecycle deprecate ADR-001 --rationale "No longer applicable"
 /arckit:adr-lifecycle list
 /arckit:adr-lifecycle check
-```text
+```
 
 ## Rules
 
