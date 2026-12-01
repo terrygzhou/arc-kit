@@ -60,7 +60,7 @@ flowchart TB
 
 | Plugin | Commands | Recipes | Templates |
 |--------|----------|---------|-----------|
-| `arckit-claude` | 75 | 4 | — |
+| `arckit-claude` | 83 | 4 | — |
 | `arckit-togaf-adm` | 9 | 2 | 9 |
 | `arckit-au` | 4 | 1 | — |
 | `arckit-au-energy` | 6 | 1 | — |

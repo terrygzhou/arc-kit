@@ -42,7 +42,7 @@ Our roadmap is intentionally **different from upstream** and is where our ongoin
 
 Three ways to run ArcKit - pick the one that fits your workflow:
 
-1. **Claude Code plugin** - the premier experience: 75 core commands, 18 marketplace plugins, autonomous research agents, automation hooks, bundled MCP servers, automatic updates.
+1. **Claude Code plugin** - the premier experience: 83 core commands, 18 marketplace plugins, autonomous research agents, automation hooks, bundled MCP servers, automatic updates.
 2. **Codex CLI** - scaffold a project with `arckit init --ai codex`, then drive ArcKit skills inside Codex.
 3. **Bring Your Own LLM** - run `arckit build` recipes against any local or remote OpenAI-compatible endpoint.
 
@@ -78,7 +78,7 @@ Then in Claude Code, add the ArcKit marketplace:
 The marketplace ships **18 plugins** - install the core plus only the overlays you need:
 
 ```bash
-# Core (75 commands - UK Government civilian + generic enterprise)
+# Core (83 commands - UK Government civilian + generic enterprise)
 claude plugin install arckit@arc-kit
 
 # Core + UAE federal
@@ -457,6 +457,8 @@ ArcKit guides you through the enterprise architecture lifecycle in gated phases.
 
 **`/arckit:strategy`** → Synthesise strategic artifacts into an executive-level Architecture Strategy: vision, drivers, current/target state, technology evolution, strategic themes, investment and risk summary, KPIs, and full driver → goal → outcome → theme → KPI traceability. The only ArcKit command with two mandatory inputs (principles AND stakeholders).
 
+**`/arckit:strategy-roadmap`** → Synthesise the Architecture Strategy and Architecture Roadmap into a single executive artifact: vision, themes, timeline, investment, and traceability in one document. For executive audiences who need both strategy and roadmap in one view.
+
 ### Phase 7.7: Architecture Decision Records
 
 **`/arckit:adr`** → Document decisions in MADR v4.0 format enhanced for UK Government.
@@ -562,7 +564,7 @@ Claude Code is the **primary development platform** for ArcKit and provides capa
 
 | Feature | Claude Code | Copilot | Codex / OpenCode |
 |---------|:-----------:|:-------:|:----------------:|
-| 75 cross-AI slash commands | ✅ | ✅ | ✅ |
+| 83 cross-AI slash commands | ✅ | ✅ | ✅ |
 | `/arckit:build` parallel build harness (Claude-only — depends on parallel `Agent` dispatch) | ✅ | — | — |
 | Templates & scripts | ✅ | ✅ | ✅ |
 | Bundled MCP servers (AWS, Azure, GCP, DataCommons, govreposcrape, uk-tenders) | ✅ | — | Manual setup |
@@ -581,7 +583,7 @@ Claude Code is the **primary development platform** for ArcKit and provides capa
 
 **Hooks** provide automated governance: filenames are auto-corrected to ArcKit conventions, project context is injected into every prompt so commands know what artifacts exist, MCP tools are auto-approved, and generated outputs like Wardley Maps are validated for mathematical consistency before being finalized.
 
-GitHub Copilot provides all 75 official commands as prompt files and 10 custom agents but lacks hooks and MCP servers. Codex CLI and OpenCode CLI provide core command functionality but require manual setup and `arckit init` scaffolding.
+GitHub Copilot provides all 83 official commands as prompt files and 10 custom agents but lacks hooks and MCP servers. Codex CLI and OpenCode CLI provide core command functionality but require manual setup and `arckit init` scaffolding.
 
 ### Why Commands, Not Skills
 
@@ -776,6 +778,7 @@ Core ArcKit commands with maturity status.
 |  `/arckit:strategy`  |  Synthesise strategic artifacts into executive-level Architecture Strategy document  |  🔵 Beta  |
 |  `/arckit:strategy-plan`  |  Create a Strategy Plan artifact — vision, pillars, portfolio alignment, prioritization, roadmap linkage, risks, governance  |  🔵 Beta  |
 |  `/arckit:roadmap`  |  Create strategic architecture roadmap with multi-year timeline, capability evolution, and governance  |  🔵 Beta  |
+|  `/arckit:strategy-roadmap`  |  Synthesise strategy and roadmap into a single executive artifact  |  🔵 Beta  |
 |  `/arckit:framework`  |  Transform architecture artifacts into a structured, reusable framework with principles, patterns, and implementation guidance  |  🔵 Beta  |
 |  `/arckit:adr`  |  Document architectural decisions with options analysis and traceability  |  🔵 Beta  |
 |  `/arckit:adr-lifecycle`  |  Manage ADR lifecycle — create, transition, supersede, deprecate, list, and check lifecycle integrity  |  🔵 Beta  |

@@ -2,6 +2,16 @@
   "dependencies": {
     "@antv/infographic": "^0.2.16"
   },
+  "scripts": {
+    "test": ".venv/bin/python -m pytest tests/ -q",
+    "test:plugin": ".venv/bin/python -m pytest tests/plugin/ -q",
+    "test:codex": ".venv/bin/python -m pytest tests/codex/ -q",
+    "test:mjs": "node --test tests/plugin/*.test.mjs tests/plugin/test_hook_utils.mjs",
+    "lint": "./scripts/ci-local.sh",
+    "lint:offline": "SKIP_NETWORK=1 ./scripts/ci-local.sh",
+    "lint:markdown": "npx markdownlint-cli2 \"**/*.md\"",
+    "converter": "python3 scripts/converter.py"
+  },
   "devDependencies": {
     "@mermaid-js/mermaid-cli": "^11.14.0",
     "mermaid": "11.15.0"

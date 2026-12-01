@@ -183,6 +183,16 @@ All artifacts must pass these 10 checks:
 - Dependencies between roadmap items shown
 - Success criteria defined for each phase or milestone
 
+### SROAD -- Strategy Roadmap
+
+- Strategic vision and investment envelope defined (single figure + CAPEX/OPEX split)
+- Strategic themes (3-5) each with objective, investment, initiatives, success criteria, principles alignment
+- Capability maturity progression table (baseline -> interim -> target by year)
+- Mermaid Gantt timeline with phases and governance gates (no <br/> in task names)
+- Mermaid dependency flowchart (no <br/> in edge labels)
+- Success metrics and KPIs with baseline and targets by year
+- Traceability to STRAT / ROAD / PRIN / STKE / BMM / SOBC / WARD / RISK
+
 ### STRAT -- Architecture Strategy
 
 - Current state and target state architecture defined

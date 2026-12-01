@@ -278,6 +278,7 @@ AGENT_CONFIG = {
         "copy_commands_to_extension": True,
         "copy_agents_to_extension": True,
         "project_template_overrides": True,
+        "clean_output_dir": True,
         "has_context_hook": False,
         "has_sync_guides_hook": True,
     },
@@ -298,6 +299,7 @@ AGENT_CONFIG = {
         "path_prefix": ".arckit",
         "extension_dir": "extensions/arckit-opencode",
         "copy_agents_to_extension": True,
+        "clean_output_dir": True,
         "has_context_hook": False,
         "has_sync_guides_hook": False,
     },
@@ -311,6 +313,7 @@ AGENT_CONFIG = {
         "extension_dir": "extensions/arckit-gemini",
         "prepend_block": EXTENSION_FILE_ACCESS_BLOCK,
         "rewrite_read_instructions": True,
+        "clean_output_dir": True,
         "has_context_hook": True,
         "has_sync_guides_hook": False,
     },
@@ -324,6 +327,7 @@ AGENT_CONFIG = {
         "extension_dir": "extensions/arckit-copilot",
         "copy_commands_to_extension": False,
         "copy_agents_to_extension": False,
+        "clean_output_dir": True,
         "has_context_hook": False,
         "has_sync_guides_hook": False,
     },
@@ -338,6 +342,10 @@ AGENT_CONFIG = {
         "copy_commands_to_extension": False,
         "copy_agents_to_extension": False,
         "copy_scripts_to_extension": False,
+        # Paperclip's output dir is extensions/arckit-paperclip/src/data/,
+        # which contains the tracked .gitkeep file. Don't wipe the whole
+        # dir — just overwrite commands.json.
+        "clean_output_dir": False,
         "has_context_hook": False,
         "has_sync_guides_hook": False,
     },
@@ -2165,6 +2173,12 @@ if __name__ == "__main__":
 
         if config.get("copy_commands_to_extension"):
             ext_commands_dir = os.path.join(ext_dir, "commands")
+            # Clean the extension commands dir before copying so stale
+            # files from a previous generation (e.g. a removed command)
+            # do not linger. Without this, the extension tree drifts from
+            # the source plugin tree.
+            if os.path.isdir(ext_commands_dir):
+                shutil.rmtree(ext_commands_dir)
             os.makedirs(ext_commands_dir, exist_ok=True)
             src_dir = config["output_dir"]
             if os.path.isdir(src_dir):
