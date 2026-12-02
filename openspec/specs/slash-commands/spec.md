@@ -1,20 +1,20 @@
 # slash-commands Specification
 
 ## Purpose
-The ArcKit Claude Code plugin exposes 76 slash commands named `/arckit:<name>` from `plugins/arckit-claude/commands/*.md`. This spec captures the command frontmatter contract, doc-type declaration rule, lifecycle status, execution contract, artifact naming, and artifact-stamping conventions that govern how a command runs and what it produces.
+The ArcKit Claude Code plugin exposes 85 slash commands named `/arckit:<name>` from `plugins/arckit-claude/commands/*.md`. This spec captures the command frontmatter contract, doc-type declaration rule, lifecycle status, execution contract, artifact naming, and artifact-stamping conventions that govern how a command runs and what it produces.
 
 ## Requirements
 
 ### Requirement: Commands Are Exposed From Markdown Files
 The system SHALL expose every file in `plugins/arckit-claude/commands/` as a slash command `/arckit:<name>` where `<name>` is the filename stem, and the YAML frontmatter at the top of the file SHALL be the source of truth for command metadata.
 
-#### Scenario: 75 commands ship
+#### Scenario: 85 commands ship
 - **WHEN** the `arckit` plugin loads from `plugins/arckit-claude/`
-- **THEN** all 75 files in `commands/` are available as `/arckit:<name>` commands
+- **THEN** all 85 files in `commands/` are available as `/arckit:<name>` commands
 
 #### Scenario: command set is stable
 - **WHEN** the baseline is counted
-- **THEN** 75 `.md` command files exist in `plugins/arckit-claude/commands/`, each carrying the `description` and `doc-type` fields
+- **THEN** 85 `.md` command files exist in `plugins/arckit-claude/commands/`, each carrying the `description` and `doc-type` fields
 
 #### Scenario: frontmatter is authoritative
 - **WHEN** a command body and its frontmatter disagree about a field
@@ -28,12 +28,12 @@ The system SHALL interpret the following frontmatter fields on command files: `d
 - **THEN** the command violates the documented contract (`description` and `doc-type` are both required)
 
 #### Scenario: effort override
-- **WHEN** a command declares `effort: max` (18 commands, e.g. `/arckit:sobc`, `/arckit:research`, `/arckit:framework`, the `wardley.*` family)
+- **WHEN** a command declares `effort: max` (21 commands, e.g. `/arckit:sobc`, `/arckit:research`, `/arckit:framework`, the `wardley.*` family)
 - **THEN** the session runs that command at `max` effort on models that support it; on models without `xhigh`/`max` support, the highest supported level at or below the declared level applies
 
 #### Scenario: field usage distributions
 - **WHEN** the shipped command set is inspected
-- **THEN** `description` and `doc-type` appear on every one of the 75 commands; `effort` is declared on 66 (43 `high`, 18 `max`, 3 `low`, 2 `medium`); `keep-coding-instructions: true` on 14; `handoffs:` on 33; and no command currently uses `disallowed-tools`
+- **THEN** `description` and `doc-type` appear on every one of the 85 commands; `effort` is declared on 71 (45 `high`, 21 `max`, 3 `low`, 2 `medium`); `keep-coding-instructions: true` on 9; `handoffs:` on 42; and no command currently uses `disallowed-tools`
 
 #### Scenario: keep-coding-instructions
 - **WHEN** a long-running command (e.g. `/arckit:requirements`, `/arckit:sobc`, `/arckit:framework`, `/arckit:datascout`) declares `keep-coding-instructions: true`
