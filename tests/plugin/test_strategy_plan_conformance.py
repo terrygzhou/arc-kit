@@ -134,4 +134,4 @@ def test_quality_checklist_has_spLn_section():
 
 def test_commands_directory_count():
     count = len(list(COMMANDS_DIR.glob("*.md")))
-    assert count == 83, f"expected 83 command files, found {count}"
+    assert count == 84, f"expected 84 command files, found {count}"

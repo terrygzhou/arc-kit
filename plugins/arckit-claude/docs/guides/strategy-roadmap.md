@@ -4,6 +4,8 @@
 
 `/arckit:strategy-roadmap` synthesises the Architecture Strategy (STRAT) and the Architecture Roadmap (ROAD) into a single executive artifact: `projects/<id>/ARC-<id>-SROAD-v1.0.md`. It answers **what is the strategic direction, what will we build, when will we build it, and how will we know it is working?**
 
+> **New to the strategy chain?** Run `/arckit:strategy-umbrella` first — it guides you through intake interview → strategy → roadmap → backlog → traceability, with traceability across every step.
+
 ---
 
 ## Purpose

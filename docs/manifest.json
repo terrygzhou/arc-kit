@@ -797,6 +797,11 @@
           "path": "docs/guides/strategy-roadmap.md",
           "title": "Strategy Roadmap Guide",
           "category": "Planning"
+        },
+        {
+          "path": "docs/guides/strategy-umbrella.md",
+          "title": "Strategy Umbrella Guide",
+          "category": "Planning"
         }
       ]
     },

@@ -50,6 +50,7 @@ See the [full articles index](articles.html) for all ArcKit release notes, analy
 - [Architecture Strategy](guides/strategy.md) - `/arckit:strategy`
 - [Architecture Roadmap](guides/roadmap.md) - `/arckit:roadmap`
 - [Strategy Roadmap](guides/strategy-roadmap.md) - `/arckit:strategy-roadmap`
+- [Strategy Umbrella](guides/strategy-umbrella.md) - `/arckit:strategy-umbrella`
 - [Product Backlog](guides/backlog.md) - `/arckit:backlog`
 - [File Migration](guides/migration.md) - Migrate files to new naming convention
 
@@ -263,6 +264,7 @@ See the [full index](guides/roles/README.md) for details.
 | `/arckit:wardley.climate` | [wardley-climate.md](guides/wardley-climate.md) | ✅ Complete |
 | `/arckit:roadmap` | [roadmap.md](guides/roadmap.md) | ✅ Complete |
 | `/arckit:strategy-roadmap` | [strategy-roadmap.md](guides/strategy-roadmap.md) | ✅ Complete |
+| `/arckit:strategy-umbrella` | [strategy-umbrella.md](guides/strategy-umbrella.md) | ✅ Complete |
 | `/arckit:strategy` | [strategy.md](guides/strategy.md) | ✅ Complete |
 | `/arckit:adr` | [adr.md](guides/adr.md) | ✅ Complete |
 | `/arckit:diagram` | [diagram.md](guides/diagram.md) | ✅ Complete |
