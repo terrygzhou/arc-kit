@@ -9,5 +9,6 @@ These ADRs record the deliberate divergences of this fork (`terrygzhou/arc-kit`)
 | [ADR-003](ADR-003-byo-llm.md) | BYO-LLM — any OpenAI-compatible endpoint |
 | [ADR-004](ADR-004-archimate-alongside-mermaid.md) | ArchiMate alongside Mermaid |
 | [ADR-005](ADR-005-strategy-planner-orchestrator.md) | Strategy-planner orchestrator — thin `doc-type: none` command |
+| [ADR-006](ADR-006-archimate-vs-mermaid.md) | ArchiMate vs Mermaid — when to use which |
 
 Format: MADR-inspired. Status: Accepted.

@@ -110,7 +110,7 @@ Read `${CLAUDE_PLUGIN_ROOT}/skills/mermaid-syntax/references/gantt.md` and `${CL
 5. **Timeline** — Mermaid Gantt chart showing the horizon, phases (Foundation, Migration, Transformation, Optimization), governance gates as milestones, financial-year notation
 6. **Dependencies & Sequencing** — Mermaid flowchart showing initiative dependencies (no `<br/>` in edge labels)
 7. **Investment & Resource Planning** — CAPEX/OPEX by year, resource requirements, investment by theme, cost savings & benefits realization
-8. **Governance & Decision Gates** — ARB, Programme Board, Steering Committee, review cadence, decision gates at phase transitions
+8. **Governance & Decision Gates** — ARB, Programme Board, Steering Committee, review cadence, decision gates at phase transitions, plus a **Stage Gates & Backlog Traceability** table mapping each phase to its stage gate (Alpha/Beta/Live), its backlog items (BKLG), and its traceability chain (REQ → design → implementation → tests)
 9. **Success Metrics & KPIs** — strategic KPIs with baseline and targets by year, capability maturity metrics, technical metrics, business outcome metrics
 10. **Risks, Assumptions & Constraints** — top risks (link to RISK register), critical assumptions, constraints
 11. **Traceability** — links to STRAT / ROAD / PRIN / STKE / BMM / SOBC / WARD / RISK + external references; Driver → Goal → Outcome → Theme → KPI chain
@@ -174,6 +174,12 @@ After writing the file, show a concise summary (NOT the full document):
 - **Alpha Assessment**: FY [YEAR] Q[N]
 - **Beta Assessment**: FY [YEAR] Q[N]
 - **Live Assessment**: FY [YEAR] Q[N]
+
+### Stage Gates & Backlog Traceability
+- **Foundation → Alpha**: [Backlog items] → [REQ → design → impl → tests]
+- **Migration → Beta**: [Backlog items] → [REQ → design → impl → tests]
+- **Transformation → Live**: [Backlog items] → [REQ → design → impl → tests]
+- **Optimization → [Gate]**: [Backlog items] → [REQ → design → impl → tests]
 
 ### Synthesised From
 - ✅ Architecture Strategy: ARC-[PID]-STRAT-v[N].md
