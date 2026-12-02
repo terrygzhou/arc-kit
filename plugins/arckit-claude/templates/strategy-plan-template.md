@@ -68,9 +68,3 @@
 | **Review Cadence** | [Monthly / Quarterly / Annual] |
 | **Decision Rights** | [Who decides what] |
 | **Review Date** | [YYYY-MM-DD] |
-
-## Revision History
-
-| Version | Date | Author | Changes | Approved By | Approval Date |
-|---------|------|--------|---------|-------------|---------------|
-| [VERSION] | [DATE] | ArcKit AI | Initial creation | [PENDING] | [PENDING] |

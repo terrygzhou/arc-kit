@@ -10,7 +10,7 @@ You are managing the **lifecycle of Architecture Decision Records (ADRs)** — c
 
 ## User Input
 
-```text
+```
 $ARGUMENTS
 ```
 
@@ -41,7 +41,7 @@ $ARGUMENTS
 
 ## Lifecycle States
 
-```text
+```
 Proposed ──► Accepted ──► Superseded (replaced by new ADR)
    │            │
    │            └──────► Deprecated (no longer recommended, not replaced)

@@ -44,7 +44,7 @@ $ARGUMENTS
    - Risks & Dependencies (impact, mitigation, owner)
    - Governance (owner, review cadence, decision rights, review date)
 3. **Validate** — run the SPLN quality checklist (see `references/quality-checklist.md`). Do not mark complete until every checklist item passes.
-4. **Write** — save to `projects/<id>/strategy-plan/ARC-<ID>-SPLN-v<VERSION>.md`.
+4. **Write** — save to `projects/<id>/ARC-<ID>-SPLN-v<VERSION>.md`.
 5. **Register** — update `docs/manifest.json` with the new SPLN document.
 6. **Report** — print the artifact path and a one-line summary.
 
