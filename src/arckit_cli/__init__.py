@@ -793,6 +793,7 @@ Once you start your AI assistant, you'll have access to these commands:
 
 #### Project Planning
 - `{p}plan` - Create project plan with timeline, phases, and gates
+- `{p}strategy-planner` - Guided umbrella: intake interview → strategy → phased roadmap → backlog items, with traceability
 
 #### Core Workflow
 - `{p}principles` - Create or update architecture principles

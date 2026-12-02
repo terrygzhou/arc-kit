@@ -797,6 +797,11 @@
           "path": "docs/guides/strategy-roadmap.md",
           "title": "Strategy Roadmap Guide",
           "category": "Planning"
+        },
+        {
+          "path": "docs/guides/strategy-planner.md",
+          "title": "Strategy Planner Guide",
+          "category": "Planning"
         }
       ]
     },
