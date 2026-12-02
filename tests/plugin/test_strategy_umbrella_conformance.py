@@ -7,7 +7,7 @@ every point that fails silently when missed gets a guard here.
     handoffs strategy/roadmap/backlog/traceability) + single-call intake
   - docs/guides/strategy-umbrella.md (+ plugin-tree copy, site link, llms.txt,
     OAA pointer)
-  - 84 .md files in plugins/arckit-claude/commands/
+  - 85 .md files in plugins/arckit-claude/commands/
   - CLI `arckit strategy` command registered and surfaced in --help
 """
 
@@ -125,9 +125,9 @@ def test_readme_lists_umbrella():
 # --- command count ----------------------------------------------------------------
 
 
-def test_commands_directory_has_84_md_files():
+def test_commands_directory_has_85_md_files():
     count = len(list(COMMANDS_DIR.glob("*.md")))
-    assert count == 84, f"expected 84 command files, found {count}"
+    assert count == 85, f"expected 85 command files, found {count}"
 
 
 # --- CLI surfacing ----------------------------------------------------------------
