@@ -266,7 +266,7 @@ ArcKit provides:
 
 ## TOGAF ADM Overlay (`arckit-togaf-adm`) [COMMUNITY]
 
-Enterprise Architecture Development Method — 9 commands covering the full ADM cycle.
+Enterprise Architecture Development Method — 12 commands covering the full ADM cycle.
 
 | Command | Doc Type | Phase | Description |
 |---------|----------|-------|-------------|
@@ -279,6 +279,9 @@ Enterprise Architecture Development Method — 9 commands covering the full ADM 
 | `/arckit:architecture-board` | BORD | Phase G | Board charter, compliance scorecard, governance |
 | `/arckit:architecture-change` | ACHG | Phase H | Change requests, ADM cycle re-entry |
 | `/arckit:architecture-repository` | REPO | Repository | Patterns, standards, reference architectures |
+| `/arckit:discovery` | DISC | Preliminary | Current-state baseline across strategy, capabilities, applications, data, technology |
+| `/arckit:data-architecture` | DATA | Phase C.2 | Data entities, governance framework, data management strategy |
+| `/arckit:technology-architecture` | TECH | Phase D | Infrastructure, platform, network, deployment, integration architecture |
 
 **Install:** `claude plugin install arckit arckit-togaf-adm`
 **Recipe:** `togaf-adm-full` — full ADM cycle via build recipe
