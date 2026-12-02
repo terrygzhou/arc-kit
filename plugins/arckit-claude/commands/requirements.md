@@ -37,7 +37,9 @@ $ARGUMENTS
      5. Also create `projects/{NNN}-{slug}/external/README.md` with a note to place external reference documents here
      6. Set `PROJECT_ID` = the 3-digit number, `PROJECT_PATH` = the new directory path
 
-2. **Read existing artifacts** from the project context:
+2. **Read the Strategy Plan (SPLN)** if present — extract the pillar ID list (`P-1`, `P-2`, ...) and the pillar → requirement mapping. Every requirement you create must declare its pillar (`**Pillar**: P-x`); if no SPLN exists, warn the user and suggest `/arckit:strategy-plan` first.
+
+3. **Read existing artifacts** from the project context:
 
    **MANDATORY** (warn if missing):
    - **STKE** (Stakeholder Analysis) — Extract: goals, priorities, drivers, conflict analysis, RACI matrix

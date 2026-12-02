@@ -10,7 +10,8 @@
 
 | Artefact | Used for |
 |----------|----------|
-| Requirements (`ARC-<id>-REQ-v1.0.md`) | Source requirements with IDs |
+| Strategy Plan (`ARC-<id>-SPLN-vX.Y.md`) | Source pillar IDs (P-1, P-2, ...) and pillar → requirement mapping |
+| Requirements (`ARC-<id>-REQ-v1.0.md`) | Source requirements with IDs and their declared pillar |
 | Design reviews, diagrams | Map requirement → component |
 | Backlog/test evidence | Link to implementation and verification |
 | Service design / ops docs | Close the loop to run and monitor |
@@ -30,6 +31,10 @@ Output: `projects/<id>/ARC-<id>-TRAC-v1.0.md` (traceability matrix with coverage
 > **Auto-versioning**: Re-running this command when a document already exists automatically increments the version (minor for refreshed content, major for changed scope) instead of overwriting.
 
 ---
+
+## Pillar Anchoring
+
+The matrix is anchored on the Strategy Plan's pillar IDs. Every row carries a **Pillar** column (`P-1`, `P-2`, ...); the Pillar Coverage table (§2.3 of the template) reports per-pillar coverage. Gap rules: orphan pillar (0 requirements), orphan requirement (no pillar), pillar mismatch (FR pillar ≠ parent BR pillar), pillar below target coverage (100% BR/FR, 95%+ NFR). See `docs/guides/pillar-traceability.md` for the full chain.
 
 ## Matrix Snapshot
 

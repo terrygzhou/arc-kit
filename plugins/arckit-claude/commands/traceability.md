@@ -51,7 +51,9 @@ $ARGUMENTS
    - If no external docs found but they would improve traceability coverage, ask the user
    - **Citation traceability**: When referencing content from external documents, follow the citation instructions in `${CLAUDE_PLUGIN_ROOT}/references/citation-instructions.md`. Place inline citation markers (e.g., `[PP-C1]`) next to findings informed by source documents and populate the "External References" section in the template.
 
-4. **Build the traceability matrix**:
+4. **Read the Strategy Plan (SPLN)** — extract pillar IDs (`P-1`, `P-2`, ...) and the pillar → requirement mapping. Every row in the matrix carries a **Pillar** column; the Pillar Coverage table (§2.3 of the template) reports per-pillar coverage. Flag orphan pillars (0 requirements), orphan requirements (no pillar), pillar mismatch (FR pillar ≠ parent BR pillar), and pillars below target coverage (100% BR/FR, 95%+ NFR).
+
+5. **Build the traceability matrix**:
 
    ### Forward Traceability (Requirements → Design → Implementation → Tests)
 
@@ -101,7 +103,7 @@ $ARGUMENTS
    - **Orphan Tests**: Tests not linked to requirements (what are they testing?)
    - **Coverage Gaps**: Requirements without adequate test coverage
 
-5. **Analyze coverage metrics**:
+6. **Analyze coverage metrics**:
 
    Use the hook's **COVERAGE SUMMARY** table directly — it already provides:
    - Overall coverage (covered / total / percentage)
@@ -117,7 +119,7 @@ $ARGUMENTS
    - SHOULD requirements: Should be > 80% covered
    - MAY requirements: Can be < 50% covered
 
-6. **Risk Assessment**:
+7. **Risk Assessment**:
 
    Flag high-risk gaps:
    - **CRITICAL**: MUST requirements not covered
@@ -125,7 +127,7 @@ $ARGUMENTS
    - **MEDIUM**: Performance requirements without validation
    - **LOW**: Optional features not implemented
 
-7. **Generate Traceability Report**:
+8. **Generate Traceability Report**:
 
    Create comprehensive report with:
 
@@ -158,7 +160,7 @@ $ARGUMENTS
 
 Before writing the file, read `${CLAUDE_PLUGIN_ROOT}/references/quality-checklist.md` and verify all **Common Checks** plus the **TRAC** per-type checks pass. Fix any failures before proceeding.
 
-8. **Write output**:
+9. **Write output**:
    - `projects/{project-dir}/ARC-{PROJECT_ID}-TRAC-v${VERSION}.md` - Full traceability matrix including coverage metrics and gap analysis (all in one document)
 
    **CRITICAL - Show Summary Only**:

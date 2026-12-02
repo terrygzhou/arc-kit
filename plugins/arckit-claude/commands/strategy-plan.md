@@ -37,7 +37,8 @@ $ARGUMENTS
 1. **Read context** — read the project's STRAT, ROAD, and SOBC artifacts if present. Do not re-derive strategy that already exists; link to it.
 2. **Draft the plan** — use `templates/strategy-plan-template.md`. Fill every section:
    - Vision & Mission (explicit, stakeholder-aligned)
-   - Strategic Pillars / Objectives (measurable outcomes, MoSCoW priority, rationale)
+   - Strategic Pillars / Objectives (measurable outcomes, MoSCoW priority, rationale) — each pillar carries a stable ID (`P-1`, `P-2`, ...)
+   - Requirements Traceability (pillar → requirement IDs, coverage target)
    - Portfolio Alignment (pillar → product/capability → owner)
    - Prioritization (pillar → priority → rationale → dependencies)
    - Roadmap Linkage (pillar → phase/milestone → target date)
@@ -55,6 +56,7 @@ $ARGUMENTS
 - [ ] Portfolio alignment: each pillar maps to a product or capability
 - [ ] Prioritization: pillars carry priority and rationale
 - [ ] Roadmap linkage: each pillar traces to a roadmap phase or milestone
+- [ ] Requirements traceability: each pillar maps to at least one requirement ID; every requirement declares its pillar
 - [ ] Risks and dependencies called out with mitigation
 - [ ] Governance: owner, review cadence, and decision rights defined
 
