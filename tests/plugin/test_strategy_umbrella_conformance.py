@@ -127,7 +127,7 @@ def test_readme_lists_umbrella():
 
 def test_commands_directory_has_84_md_files():
     count = len(list(COMMANDS_DIR.glob("*.md")))
-    assert count == 84, f"expected 84 command files, found {count}"
+    assert count == 85, f"expected 85 command files, found {count}"
 
 
 # --- CLI surfacing ----------------------------------------------------------------
