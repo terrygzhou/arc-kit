@@ -266,13 +266,16 @@ ArcKit provides:
 
 ## TOGAF ADM Overlay (`arckit-togaf-adm`) [COMMUNITY]
 
-Enterprise Architecture Development Method — 9 commands covering the full ADM cycle.
+Enterprise Architecture Development Method — 12 commands covering the full ADM cycle.
 
 | Command | Doc Type | Phase | Description |
 |---------|----------|-------|-------------|
 | `/arckit:adm-preliminary` | ADMP | Preliminary | Architecture vision, scope, drivers, constraints |
 | `/arckit:business-capability-map` | BPCM | Phase A | Business capability hierarchy, value streams, maturity |
 | `/arckit:application-inventory` | APP | Phase C | Application catalog with strategic fit scoring |
+| `/arckit:data-architecture` | DATA | Phase C.2 | Data entities, governance framework, data management strategy |
+| `/arckit:technology-architecture` | TECH | Phase D | Infrastructure, platform, network, deployment, integration |
+| `/arckit:discovery` | DISC | Preliminary | Current-state baseline across strategy, capabilities, applications, data, technology |
 | `/arckit:application-rationalization` | APPR | Phase C | Keep/merge/replace/retire decisions |
 | `/arckit:gap-analysis` | GAPA | Phase E | Capability gap matrix, workstream mapping |
 | `/arckit:transition-architecture` | TRANS | Phase F | Work packages, migration waves, acceptance criteria |
