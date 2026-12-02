@@ -2,7 +2,7 @@
 
 > **Guide Origin**: Official | **ArcKit Version**: [VERSION]
 
-`/arckit:traceability` produces a forward/backward traceability matrix linking requirements to design, implementation, tests, and operational artefacts.
+`/arckit:traceability` produces a forward/backward traceability matrix linking requirements to design, implementation, tests, and operational artefacts. The matrix is anchored to the Strategy Plan: every requirement carries its pillar ID (`P-1`, `P-2`, ...) and every pillar carries a coverage row — see `pillar-traceability.md`.
 
 ---
 
@@ -10,7 +10,8 @@
 
 | Artefact | Used for |
 |----------|----------|
-| Requirements (`ARC-<id>-REQ-v1.0.md`) | Source requirements with IDs |
+| Strategy Plan (`ARC-<id>-SPLN-v1.0.md`) | Pillar IDs (`P-1`, `P-2`, ...) and pillar → requirement mapping |
+| Requirements (`ARC-<id>-REQ-v1.0.md`) | Source requirements with IDs and pillar declarations |
 | Design reviews, diagrams | Map requirement → component |
 | Backlog/test evidence | Link to implementation and verification |
 | Service design / ops docs | Close the loop to run and monitor |

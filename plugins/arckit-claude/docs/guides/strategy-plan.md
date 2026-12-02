@@ -11,7 +11,8 @@ The Strategy Plan (SPLN) is the strategic-level artifact that defines vision, pi
 ## What It Contains
 
 - Vision & Mission (explicit, stakeholder-aligned)
-- Strategic Pillars / Objectives (measurable outcomes, MoSCoW priority, rationale)
+- Strategic Pillars / Objectives (measurable outcomes, MoSCoW priority, rationale) — each pillar carries a stable ID (`P-1`, `P-2`, ...)
+- Requirements Traceability (pillar ID → requirement IDs) — see `pillar-traceability.md`
 - Portfolio Alignment (pillar → product/capability → owner)
 - Prioritization (pillar → priority → rationale → dependencies)
 - Roadmap Linkage (pillar → phase/milestone → target date)
@@ -36,7 +37,8 @@ The Strategy Plan (SPLN) is the strategic-level artifact that defines vision, pi
 ## Quality Checklist
 
 - [ ] Vision and mission are explicit and traceable to stakeholder goals
-- [ ] Strategic pillars/objectives are defined with measurable outcomes
+- [ ] Strategic pillars/objectives are defined with measurable outcomes and stable pillar IDs (P-1, P-2, ...)
+- [ ] Every pillar traces to at least one requirement; every requirement traces to at least one pillar
 - [ ] Portfolio alignment: each pillar maps to a product or capability
 - [ ] Prioritization: pillars carry priority and rationale
 - [ ] Roadmap linkage: each pillar traces to a roadmap phase or milestone

@@ -30,11 +30,13 @@
 
 ## Strategic Pillars / Objectives
 
-| # | Pillar / Objective | Measurable Outcome | Priority | Rationale |
-|---|--------------------|--------------------|----------|-----------|
-| 1 | [Pillar] | [Outcome] | [MoSCoW] | [Why] |
-| 2 | [Pillar] | [Outcome] | [MoSCoW] | [Why] |
-| 3 | [Pillar] | [Outcome] | [MoSCoW] | [Why] |
+| ID | Pillar / Objective | Measurable Outcome | Priority | Rationale |
+|----|--------------------|--------------------|----------|-----------|
+| P-1 | [Pillar] | [Outcome] | [MoSCoW] | [Why] |
+| P-2 | [Pillar] | [Outcome] | [MoSCoW] | [Why] |
+| P-3 | [Pillar] | [Outcome] | [MoSCoW] | [Why] |
+
+> **Pillar ID convention**: each pillar carries a stable ID (`P-1`, `P-2`, ...). Requirement IDs (`BR-###`, `FR-###`, ...) reference pillars via this ID — see `docs/guides/pillar-traceability.md`.
 
 ## Portfolio Alignment
 
@@ -53,6 +55,16 @@
 | Pillar | Roadmap Phase / Milestone | Target Date |
 |--------|--------------------------|-------------|
 | [Pillar] | [Phase / milestone] | [Date] |
+
+## Requirements Traceability
+
+| Pillar ID | Requirement IDs (BR/FR/NFR/INT/DR) | Notes |
+|-----------|--------------------------------------|-------|
+| P-1 | [BR-001, FR-001, ...] | [How the pillar is delivered] |
+| P-2 | [BR-002, FR-003, ...] | [How the pillar is delivered] |
+| P-3 | [BR-003, FR-005, ...] | [How the pillar is delivered] |
+
+> Every pillar must trace to at least one requirement; every requirement must trace to at least one pillar. Gaps are flagged by `/arckit:traceability`.
 
 ## Risks & Dependencies
 

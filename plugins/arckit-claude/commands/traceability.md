@@ -17,6 +17,8 @@ $ARGUMENTS
 > **Note**: The ArcKit Project Context hook has already detected all projects, artifacts, external documents, and global policies. Use that context below — no need to scan directories manually.
 
 1. **Identify the project**: The user should specify a project name or number
+
+   **Pillar traceability**: read the Strategy Plan (`ARC-<id>-SPLN-vX.Y.md`) for pillar IDs and the pillar → requirement mapping. Every requirement in the matrix must carry its pillar ID; every pillar must appear in the matrix with a coverage row. See `docs/guides/pillar-traceability.md`.
    - Example: "Generate traceability matrix for payment gateway project"
    - Example: "Update traceability for project 001"
 

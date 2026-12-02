@@ -622,6 +622,11 @@
           "path": "docs/guides/traceability.md",
           "title": "Traceability Guide",
           "category": "Governance"
+        },
+        {
+          "path": "docs/guides/pillar-traceability.md",
+          "title": "Pillar Traceability Guide",
+          "category": "Governance"
         }
       ]
     },

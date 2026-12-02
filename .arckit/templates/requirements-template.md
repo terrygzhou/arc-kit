@@ -88,6 +88,8 @@
 
 **Stakeholder**: [Who requested/owns this requirement]
 
+**Pillar**: [P-1 | P-2 | ...] (strategic pillar from the Strategy Plan this requirement serves — see `docs/guides/pillar-traceability.md`)
+
 ---
 
 ### BR-002: [Business Requirement Name]
@@ -163,6 +165,8 @@
 
 **Relates To**: [BR-001, UC-1] (link to business requirements and use cases)
 
+**Pillar**: [P-1 | P-2 | ...] (strategic pillar from the Strategy Plan — must match the pillar of the parent BR)
+
 **Acceptance Criteria**:
 
 - [ ] Given [context], when [action], then [expected result]
@@ -192,6 +196,8 @@
 ---
 
 ## Non-Functional Requirements (NFRs)
+
+> **Pillar traceability**: every NFR must declare the strategic pillar(s) it serves (`P-1`, `P-2`, ...). Add a `**Pillar**: [P-x]` line under each NFR's Priority field.
 
 ### Performance Requirements
 

@@ -36,20 +36,25 @@ This matrix traces:
 
 ```mermaid
 flowchart TD
-    BR[Business Requirements<br/>BR] --> FR[Functional Requirements<br/>FR]
+    P[Strategic Pillars<br/>P-1, P-2, ...] --> BR[Business Requirements<br/>BR]
+    BR --> FR[Functional Requirements<br/>FR]
     FR --> SC[System Components<br/>Design]
     SC --> TC[Test Cases<br/>TC]
 
+    style P fill:#FCE4EC
     style BR fill:#E3F2FD
     style FR fill:#FFF3E0
     style SC fill:#E8F5E9
     style TC fill:#F3E5F5
 ```
 
+> **Pillar traceability**: the Strategy Plan (`ARC-<id>-SPLN-vX.Y.md`) is the top of the chain. Each pillar carries a stable ID (`P-1`, `P-2`, ...); every requirement declares the pillar(s) it serves. See `docs/guides/pillar-traceability.md`.
+
 ### 1.3 Document References
 
 | Document | Version | Date | Link |
 |----------|---------|------|------|
+| Strategy Plan (SPLN) | [VERSION] | [DATE] | [LINK] |
 | Requirements Document | [VERSION] | [DATE] | [LINK] |
 | High-Level Design (HLD) | [VERSION] | [DATE] | [LINK] |
 | Detailed Design (DLD) | [VERSION] | [DATE] | [LINK] |
@@ -61,13 +66,13 @@ flowchart TD
 
 ### 2.1 Forward Traceability: Requirements → Design → Tests
 
-| BR ID | FR ID | Functional Requirement | Design Component | HLD Section | DLD Section | Test Case ID(s) | Status | Comments |
-|-------|-------|------------------------|------------------|-------------|-------------|-----------------|--------|----------|
-| BR-001 | FR-001 | [Requirement description] | [Service/Component] | [Section] | [Section] | TC-001, TC-002 | [✅ Covered \| ⚠️ Partial \| ❌ Gap] | |
-| BR-001 | FR-002 | [Requirement description] | [Service/Component] | [Section] | [Section] | TC-003 | [✅ \| ⚠️ \| ❌] | |
-| BR-002 | FR-003 | [Requirement description] | [Service/Component] | [Section] | [Section] | TC-004, TC-005 | [✅ \| ⚠️ \| ❌] | |
-| BR-002 | FR-004 | [Requirement description] | [Service/Component] | [Section] | [Section] | - | [❌ Gap] | Test cases missing |
-| BR-003 | FR-005 | [Requirement description] | Not yet designed | - | - | - | [❌ Gap] | Design not started |
+| Pillar ID | BR ID | FR ID | Functional Requirement | Design Component | HLD Section | DLD Section | Test Case ID(s) | Status | Comments |
+|-----------|--------|--------|------------------------|------------------|-------------|-------------|-----------------|--------|----------|
+| P-1 | BR-001 | FR-001 | [Requirement description] | [Service/Component] | [Section] | [Section] | TC-001, TC-002 | [✅ Covered \| ⚠️ Partial \| ❌ Gap] | |
+| P-1 | BR-001 | FR-002 | [Requirement description] | [Service/Component] | [Section] | [Section] | TC-003 | [✅ \| ⚠️ \| ❌] | |
+| P-2 | BR-002 | FR-003 | [Requirement description] | [Service/Component] | [Section] | [Section] | TC-004, TC-005 | [✅ \| ⚠️ \| ❌] | |
+| P-2 | BR-002 | FR-004 | [Requirement description] | [Service/Component] | [Section] | [Section] | - | [❌ Gap] | Test cases missing |
+| P-3 | BR-003 | FR-005 | [Requirement description] | Not yet designed | - | - | - | [❌ Gap] | Design not started |
 
 **Legend**:
 
@@ -103,6 +108,16 @@ This ensures no "orphan" design elements or tests that don't trace to requiremen
 **Target Coverage**: 100% of BR and FR, 95%+ of NFR
 
 **Current Status**: [ON TRACK | AT RISK | BEHIND]
+
+### 3.1a Pillar Coverage
+
+| Pillar ID | Pillar | Requirements (BR/FR/NFR/INT/DR) | Covered | Partial | Gap | % Coverage |
+|-----------|--------|----------------------------------|---------|---------|-----|------------|
+| P-1 | [Pillar name] | [Count] | [Y] | [Z] | [N] | [Y/X × 100%] |
+| P-2 | [Pillar name] | [Count] | [Y] | [Z] | [N] | [Y/X × 100%] |
+| P-3 | [Pillar name] | [Count] | [Y] | [Z] | [N] | [Y/X × 100%] |
+
+> **Pillar gap rule**: any pillar with 0 requirements, or any requirement with no pillar, is a traceability gap and must be flagged.
 
 ---
 

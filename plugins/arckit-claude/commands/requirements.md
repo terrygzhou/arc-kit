@@ -37,7 +37,9 @@ $ARGUMENTS
      5. Also create `projects/{NNN}-{slug}/external/README.md` with a note to place external reference documents here
      6. Set `PROJECT_ID` = the 3-digit number, `PROJECT_PATH` = the new directory path
 
-2. **Read existing artifacts** from the project context:
+2. **Read the Strategy Plan** (if present) to extract pillar IDs (`P-1`, `P-2`, ...) and the pillar → requirement mapping. Every requirement you generate must declare its pillar — see `docs/guides/pillar-traceability.md`. If no SPLN exists, warn the user and proceed with `P-TBD` placeholders.
+
+3. **Read existing artifacts** from the project context:
 
    **MANDATORY** (warn if missing):
    - **STKE** (Stakeholder Analysis) — Extract: goals, priorities, drivers, conflict analysis, RACI matrix
@@ -52,7 +54,7 @@ $ARGUMENTS
    **OPTIONAL** (read if available, skip silently):
    - **PLAN** (Project Plan) — Extract: timeline constraints, phasing for requirement prioritization
 
-3. **Read external documents and policies**:
+4. **Read external documents and policies**:
    - Read any **external documents** listed in the project context (`external/` files) — extract requirements, constraints, scope definitions, acceptance criteria, legacy system interfaces
    - Read any **global policies** listed in the project context (`000-global/policies/`) — extract mandatory compliance requirements, technology constraints, security standards
    - Read any **enterprise standards** in `projects/000-global/external/` — extract cross-project requirements patterns
@@ -63,7 +65,7 @@ $ARGUMENTS
 
    - Run the intake interview per `${CLAUDE_PLUGIN_ROOT}/references/intake-instructions.md` — derive required inputs from the effective template and MANDATORY prerequisites, prefill from existing sources, put **every** intake question to the user one at a time (**ask-always, answer-optional** — the interview must ask; each answer is optional and may be skipped, rendering as a `TBD` marker when skipped), and persist the answers. A previously saved or prefilled answer never waives the interview — on a re-run, a saved `.arckit/intake/` file only prefills the questions, so every question is still put to the user, one at a time, to confirm, override, or skip. Never collapse the interview into a single batch-confirmation question: each question is its own turn, even when fully prefilled; if no structured question tool is available, ask each question in plain text.
 
-4. **Read the template** (with user override support):
+5. **Read the template** (with user override support):
    - **First**, check if `.arckit/templates/requirements-template.md` exists in the project root
    - **If found**: Read the user's customized template (user override takes precedence)
    - **If not found**: Read `${CLAUDE_PLUGIN_ROOT}/templates/requirements-template.md` (default)
@@ -71,7 +73,7 @@ $ARGUMENTS
 
    > **Tip**: Users can customize templates with `/arckit:customize requirements`
 
-5. **Generate comprehensive requirements** based on user input:
+6. **Generate comprehensive requirements** based on user input:
 
    **Business Requirements (BR-xxx)**:
    - Business objectives and success criteria
@@ -104,14 +106,15 @@ $ARGUMENTS
    - Data privacy and classification
    - Migration requirements
 
-6. **Ensure traceability**: Each requirement MUST have:
+7. **Ensure traceability**: Each requirement MUST have:
    - Unique ID (BR-001, FR-001, NFR-P-001, etc.)
    - Clear requirement statement
    - Acceptance criteria (testable)
    - Priority (MUST/SHOULD/MAY)
    - Rationale
+   - Pillar ID (P-1, P-2, ...) — the strategic pillar from the Strategy Plan this requirement serves
 
-7. **Align with stakeholder goals and architecture principles**:
+8. **Align with stakeholder goals and architecture principles**:
    - If stakeholder analysis exists, trace requirements back to stakeholder goals:
      - Example: "BR-001 addresses CFO's goal G-1: Reduce infrastructure costs 40% by end of Year 1"
      - Example: "NFR-P-001 supports Operations Director's outcome O-3: Maintain 99.95% uptime"
@@ -120,7 +123,7 @@ $ARGUMENTS
    - Ensure high-priority stakeholder drivers get MUST requirements
    - Document which stakeholder benefits from each requirement
 
-8. **Identify and resolve conflicting requirements**:
+9. **Identify and resolve conflicting requirements**:
    - Review stakeholder analysis `conflict analysis` section for known competing drivers
    - Identify requirement conflicts that arise from stakeholder conflicts:
      - **Speed vs Quality**: CFO wants fast delivery vs Operations wants thorough testing
@@ -144,7 +147,7 @@ $ARGUMENTS
      - How losing stakeholder will be managed (communication, future consideration)
    - **Transparency**: Be explicit about trade-offs - don't hide conflicts or pretend both can be satisfied
 
-9. **Write the output**:
+10. **Write the output**:
 
    Before writing the file, read `${CLAUDE_PLUGIN_ROOT}/references/quality-checklist.md` and verify all **Common Checks** plus the **REQ** per-type checks pass. Fix any failures before proceeding.
 
