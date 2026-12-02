@@ -1,4 +1,5 @@
 ---
+doc-type: none
 description: Guided umbrella — intake interview → strategy → phased roadmap → backlog items, with traceability and a chain-status report
 argument-hint: "<project ID or scope, e.g. '001', 'all'>"
 tags: [strategy, planning, orchestrator, roadmap, adr, governance]
