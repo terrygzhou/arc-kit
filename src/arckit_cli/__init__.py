@@ -1206,7 +1206,7 @@ def strategy(
     console.print(f"[bold]Goal[/bold]: {goal}")
     console.print()
 
-    console.print("[bold]Step 1 — Intake interview[/bold]")
+    console.print("[bold]Step 0 — Intake interview[/bold]")
     console.print("  Run the intake interview (per intake-instructions.md) to gather:")
     console.print("  project identity, current stage, horizon, primary goal, traceability requirement")
     console.print()
@@ -1228,7 +1228,8 @@ def strategy(
         console.print()
 
     console.print("[bold]Traceability chain[/bold]")
-    chain = ["PRIN + STKE"] + [s.upper() for s in steps]
+    code_map = {"strategy": "STRAT", "roadmap": "ROAD", "backlog": "BKLG", "traceability": "TRAC"}
+    chain = ["PRIN + STKE"] + [code_map[s] for s in steps]
     console.print("  " + " → ".join(chain))
     console.print()
 

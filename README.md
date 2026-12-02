@@ -459,6 +459,8 @@ ArcKit guides you through the enterprise architecture lifecycle in gated phases.
 
 **`/arckit:strategy-roadmap`** → Synthesise the Architecture Strategy and Architecture Roadmap into a single executive artifact: vision, themes, timeline, investment, and traceability in one document. For executive audiences who need both strategy and roadmap in one view.
 
+**`/arckit:strategy-umbrella`** → Guided umbrella: intake interview → strategy → phased roadmap → backlog → traceability, with traceability across every step. CLI: `arckit strategy 001 --goal traceability`.
+
 ### Phase 7.7: Architecture Decision Records
 
 **`/arckit:adr`** → Document decisions in MADR v4.0 format enhanced for UK Government.
