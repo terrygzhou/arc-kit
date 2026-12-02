@@ -1,6 +1,6 @@
 # ArcKit Plugin for Claude Code
 
-The Enterprise Architecture Governance Harness — a Claude Code plugin providing 76 slash commands across strategy, architecture, delivery, assurance, and interoperability.
+The Enterprise Architecture Governance Harness — a Claude Code plugin providing 84 slash commands across strategy, architecture, delivery, assurance, and interoperability.
 
 ## Installation
 
@@ -231,6 +231,7 @@ The plugin includes conversational skills that activate automatically when you a
 - `/arckit:backlog` - Product backlog generation
 - `/arckit:roadmap` - Architecture roadmap
 - `/arckit:strategy-roadmap` - Strategy roadmap (synthesis of strategy + roadmap)
+- `/arckit:strategy-umbrella` - Guided strategy umbrella (intake → strategy → roadmap → backlog → traceability)
 
 See the full command list with `/help arckit`.
 

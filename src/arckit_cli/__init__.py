@@ -1162,6 +1162,87 @@ def version():
     console.print(f"arckit {version}")
 
 
+@app.command()
+def strategy(
+    project: str = typer.Argument(
+        ".",
+        help="Project ID or path (e.g. '001', '.', or directory path)",
+    ),
+    horizon: str = typer.Option(
+        "3-year",
+        "--horizon",
+        help="Planning horizon: 2-year, 3-year (default), or 5-year",
+    ),
+    goal: str = typer.Option(
+        "traceability",
+        "--goal",
+        help="Primary goal: strategy, roadmap, backlog, or traceability (default: traceability)",
+    ),
+    plan: bool = typer.Option(
+        False,
+        "--plan",
+        help="Print the guided plan only (do not run anything)",
+    ),
+):
+    """Guided strategy umbrella — intake interview → strategy → roadmap → backlog → traceability.
+
+    Prints the guided plan for the strategy chain. The plan is the same one the
+    /arckit:strategy-umbrella plugin command presents; the CLI surfaces it so
+    the umbrella is discoverable from the terminal.
+    """
+    show_banner()
+    console.print("[bold]Strategy Umbrella[/bold] — guided chain: intake → strategy → roadmap → backlog → traceability\n")
+
+    horizon_days = {"2-year": 2, "3-year": 3, "5-year": 5}.get(horizon, 3)
+    goal_map = {
+        "strategy": ["strategy"],
+        "roadmap": ["strategy", "roadmap"],
+        "backlog": ["strategy", "roadmap", "backlog"],
+        "traceability": ["strategy", "roadmap", "backlog", "traceability"],
+    }
+    steps = goal_map.get(goal, goal_map["traceability"])
+
+    console.print(f"[bold]Project[/bold]: {project}")
+    console.print(f"[bold]Horizon[/bold]: {horizon} ({horizon_days} years)")
+    console.print(f"[bold]Goal[/bold]: {goal}")
+    console.print()
+
+    console.print("[bold]Step 0 — Intake interview[/bold]")
+    console.print("  Run the intake interview (per intake-instructions.md) to gather:")
+    console.print("  project identity, current stage, horizon, primary goal, traceability requirement")
+    console.print()
+
+    step_num = 0
+    for step in steps:
+        step_num += 1
+        step_info = {
+            "strategy": ("Strategy (STRAT)", "/arckit:strategy", "ARC-{P}-STRAT-v1.0.md", "PRIN + STKE (mandatory)"),
+            "roadmap": ("Phased Roadmap (ROAD)", "/arckit:roadmap", "ARC-{P}-ROAD-v1.0.md", "PRIN + STKE + STRAT (recommended)"),
+            "backlog": ("Backlog Items (BKLG)", "/arckit:backlog", "ARC-{P}-BKLG-v1.0.md", "ROAD + STRAT (recommended)"),
+            "traceability": ("Traceability Matrix (TRAC)", "/arckit:traceability", "ARC-{P}-TRAC-v1.0.md", "STRAT + ROAD + backlog (recommended)"),
+        }[step]
+        name, cmd, output, prereqs = step_info
+        console.print(f"[bold]Step {step_num} — {name}[/bold]")
+        console.print(f"  Command:   {cmd} <project ID>")
+        console.print(f"  Output:    {output}")
+        console.print(f"  Prereqs:   {prereqs}")
+        console.print()
+
+    console.print("[bold]Traceability chain[/bold]")
+    code_map = {"strategy": "STRAT", "roadmap": "ROAD", "backlog": "BKLG", "traceability": "TRAC"}
+    chain = ["PRIN + STKE"] + [code_map[s] for s in steps]
+    console.print("  " + " → ".join(chain))
+    console.print()
+
+    console.print("[bold]How to run[/bold]")
+    console.print("  1. Run the intake interview (the /arckit:strategy-umbrella plugin command)")
+    console.print("  2. Execute each step in order:")
+    for i, step in enumerate(steps, 1):
+        console.print(f"     {i}. /arckit:{step} <project ID>")
+    console.print()
+    console.print("[dim]The umbrella does not generate artifacts itself — it chains the existing commands.[/dim]")
+
+
 # ---------------------------------------------------------------------------
 # Config helpers
 # ---------------------------------------------------------------------------

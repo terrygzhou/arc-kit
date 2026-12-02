@@ -799,6 +799,11 @@
           "category": "Planning"
         },
         {
+          "path": "docs/guides/strategy-umbrella.md",
+          "title": "Strategy Umbrella Guide",
+          "category": "Planning"
+        },
+        {
           "path": "docs/guides/strategy-planner.md",
           "title": "Strategy Planner Guide",
           "category": "Planning"
