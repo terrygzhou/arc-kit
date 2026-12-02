@@ -39,6 +39,7 @@ run "shared-asset drift check"   python3 scripts/sync-shared-assets.py --check
 run "guide-tree parity check"    python3 scripts/check-guide-parity.py --check
 run "multi-instance parity"      python3 scripts/check-multi-instance-parity.py
 run "doc-type registry refs"     python3 scripts/check-doc-type-registry.py
+run "divergence-ADR check"      python3 scripts/check-divergence-adrs.py
 run "guide site-link check"      python3 scripts/check-guide-site-links.py
 run "colon notation check"       python3 scripts/standardise-colon.py --check
 run "OAA axiom guard"            python3 scripts/check_oaa_axioms.py
