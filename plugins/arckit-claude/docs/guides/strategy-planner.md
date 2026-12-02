@@ -4,7 +4,7 @@
 > **Status:** Beta
 > **Command:** `/arckit:strategy-planner`
 
-The Strategy Planner is the single guided path that chains the full strategy-planner flow: **intake → STRAT → SPLN → roadmap → ADR lifecycle**. It does not create its own artifact — it walks the user through the chain, checks what already exists, and points at the right command for each step.
+The Strategy Planner is the single guided path that walks a user through: **intake interview → strategy → phased roadmap → backlog items, with traceability**. It does not create its own artifact — it walks the user through the chain, checks what already exists, and points at the right command for each step.
 
 ## When to use it
 
@@ -28,7 +28,10 @@ The Strategy Planner is the single guided path that chains the full strategy-pla
 | 1. Architecture Strategy | `/arckit:strategy` | STRAT |
 | 2. Strategy Plan | `/arckit:strategy-plan` | SPLN |
 | 3. Architecture Roadmap | `/arckit:roadmap` | ROAD |
-| 4. ADR Lifecycle | `/arckit:adr-lifecycle` | ADR |
+| 4. Strategy Roadmap | `/arckit:strategy-roadmap` | SROAD |
+| 5. Backlog | `/arckit:backlog` | BKLG |
+| 6. Traceability | `/arckit:traceability` | TRAC |
+| 7. ADR Lifecycle | `/arckit:adr-lifecycle` | ADR |
 
 ## How it works
 
@@ -42,6 +45,9 @@ The Strategy Planner is the single guided path that chains the full strategy-pla
 - **To `/arckit:strategy`** — if STRAT is missing, create or update it.
 - **To `/arckit:strategy-plan`** — if SPLN is missing, create or update it.
 - **To `/arckit:roadmap`** — if ROAD is missing, create or update it.
+- **To `/arckit:strategy-roadmap`** — if SROAD is missing, synthesise STRAT + ROAD into a single Strategy Roadmap.
+- **To `/arckit:backlog`** — if BKLG is missing, generate prioritised backlog from the Strategy Roadmap.
+- **To `/arckit:traceability`** — if TRAC is missing, build the traceability matrix (REQ → design → impl → tests).
 - **To `/arckit:adr-lifecycle`** — if ADRs are missing, create or transition them.
 - **To `/arckit:strategy-reconcile`** — after the chain is complete, reconcile strategy, roadmap, and backlog.
 - **To `/arckit:pages`** — regenerate the dashboard to surface the new artefacts.
@@ -51,7 +57,8 @@ The Strategy Planner is the single guided path that chains the full strategy-pla
 - `/arckit:strategy` — Architecture Strategy (STRAT)
 - `/arckit:strategy-plan` — Strategy Plan (SPLN)
 - `/arckit:roadmap` — Architecture Roadmap (ROAD)
+- `/arckit:strategy-roadmap` — Strategy Roadmap (SROAD)
+- `/arckit:backlog` — Product Backlog (BKLG)
+- `/arckit:traceability` — Traceability Matrix (TRAC)
 - `/arckit:adr-lifecycle` — ADR lifecycle management
 - `/arckit:strategy-reconcile` — reconcile strategy, roadmap, and backlog
-- `/arckit:strategy-roadmap` — Strategy Roadmap (SROAD)
-- `/arckit:strategy-plan` — Strategy Plan (SPLN)
