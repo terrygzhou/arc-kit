@@ -15,6 +15,8 @@ on:
       - "scripts/check-guide-parity.py"
       - "scripts/check-multi-instance-parity.py"
       - "scripts/check-doc-type-registry.py"
+      - "scripts/check-divergence-adr.py"
+      - "docs/adr/**"
       - "package.json"
       - "package-lock.json"
       - "scripts/check-guide-site-links.py"
@@ -43,6 +45,8 @@ on:
       - "scripts/check-guide-parity.py"
       - "scripts/check-multi-instance-parity.py"
       - "scripts/check-doc-type-registry.py"
+      - "scripts/check-divergence-adr.py"
+      - "docs/adr/**"
       - "package.json"
       - "package-lock.json"
       - "scripts/check-guide-site-links.py"
@@ -96,6 +100,9 @@ jobs:
 
       - name: Doc-type registry references (recipes, commands, pages.md)
         run: python3 scripts/check-doc-type-registry.py
+
+      - name: Divergence-ADR check (every ADR indexed, every referenced command exists)
+        run: python3 scripts/check-divergence-adr.py
 
       - name: Guide site-link check (every guide reachable, no dead links)
         run: python3 scripts/check-guide-site-links.py

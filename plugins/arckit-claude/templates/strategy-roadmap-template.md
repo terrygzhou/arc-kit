@@ -201,6 +201,25 @@ flowchart TD
 | Beta Assessment | FY [YEAR] Q[N] | [Criteria] |
 | Live Assessment | FY [YEAR] Q[N] | [Criteria] |
 
+### Stage Gates & Backlog Traceability
+
+Each roadmap phase maps to a stage gate and to the backlog items that deliver it. This is the chain: **strategy pillar → roadmap phase → stage gate → backlog item → traceability**.
+
+| Phase | Stage Gate | Backlog Items (BKLG) | Traceability (REQ → design → impl → tests) |
+|-------|------------|---------------------|--------------------------------------------|
+| Foundation | Alpha Assessment | [BKLG-NNN] | [REQ-NNN → HLD → code → tests] |
+| Migration | Beta Assessment | [BKLG-NNN] | [REQ-NNN → HLD → code → tests] |
+| Transformation | Live Assessment | [BKLG-NNN] | [REQ-NNN → HLD → code → tests] |
+| Optimization | [Gate] | [BKLG-NNN] | [REQ-NNN → HLD → code → tests] |
+
+**Stage gate criteria** (Alpha / Beta / Live):
+
+- **Alpha**: Foundation complete — architecture baseline, security framework, and first capability delivered. Criteria: [criteria].
+- **Beta**: Migration complete — legacy systems analysed and first wave migrated. Criteria: [criteria].
+- **Live**: Transformation complete — cloud-native platform launched, API platform live. Criteria: [criteria].
+
+**Backlog traceability**: each backlog item (BKLG) must link to the roadmap phase it delivers and to the requirements (REQ) it satisfies. Use `/arckit:backlog` to generate the backlog from this Strategy Roadmap, then `/arckit:traceability` to build the full traceability matrix.
+
 ---
 
 ## Success Metrics & KPIs

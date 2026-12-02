@@ -51,6 +51,7 @@ Every command reads a template from `.arckit/templates/`, creates or reuses a nu
 - [Strategy Umbrella](https://arckit.org/guides/strategy-umbrella.md): `/arckit:strategy-umbrella` — guided chain: intake interview → strategy → phased roadmap → backlog → traceability.
 - [Strategy Plan](https://arckit.org/guides/strategy-plan.md): `/arckit:strategy-plan`.
 - [Strategy Reconciliation](https://arckit.org/guides/strategy-reconcile.md): `/arckit:strategy-reconcile`.
+- [Strategy Planner](https://arckit.org/guides/strategy-planner.md): `/arckit:strategy-planner`.
 - [ADM Phase Map](https://arckit.org/guides/adm-phase-map.md): `/arckit:adm-phase-map`.
 - [Product backlog](https://arckit.org/guides/backlog.md): `/arckit:backlog` user stories and epics.
 
