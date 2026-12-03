@@ -36,12 +36,20 @@ This matrix traces:
 
 ```mermaid
 flowchart TD
-    BR[Business Requirements<br/>BR] --> FR[Functional Requirements<br/>FR]
+    SPLN[Strategy Plan<br/>ARC-<id>-SPLN-vX.Y.md] --> P[Strategic Pillars<br/>P-1, P-2, ...]
+    P --> BR[Business Requirements<br/>BR]
+    P --> FR[Functional Requirements<br/>FR]
+    P --> NFR[Non-Functional Requirements<br/>NFR]
+    BR --> FR
     FR --> SC[System Components<br/>Design]
+    NFR --> SC
     SC --> TC[Test Cases<br/>TC]
 
+    style SPLN fill:#FCE4EC
+    style P fill:#F8BBD0
     style BR fill:#E3F2FD
     style FR fill:#FFF3E0
+    style NFR fill:#E8F5E9
     style SC fill:#E8F5E9
     style TC fill:#F3E5F5
 ```
@@ -50,6 +58,7 @@ flowchart TD
 
 | Document | Version | Date | Link |
 |----------|---------|------|------|
+| Strategy Plan (SPLN) | [VERSION] | [DATE] | [LINK] |
 | Requirements Document | [VERSION] | [DATE] | [LINK] |
 | High-Level Design (HLD) | [VERSION] | [DATE] | [LINK] |
 | Detailed Design (DLD) | [VERSION] | [DATE] | [LINK] |
@@ -61,13 +70,13 @@ flowchart TD
 
 ### 2.1 Forward Traceability: Requirements → Design → Tests
 
-| BR ID | FR ID | Functional Requirement | Design Component | HLD Section | DLD Section | Test Case ID(s) | Status | Comments |
+| Pillar ID | BR ID | FR ID | Functional Requirement | Design Component | HLD Section | DLD Section | Test Case ID(s) | Status | Comments |
 |-------|-------|------------------------|------------------|-------------|-------------|-----------------|--------|----------|
-| BR-001 | FR-001 | [Requirement description] | [Service/Component] | [Section] | [Section] | TC-001, TC-002 | [✅ Covered \| ⚠️ Partial \| ❌ Gap] | |
-| BR-001 | FR-002 | [Requirement description] | [Service/Component] | [Section] | [Section] | TC-003 | [✅ \| ⚠️ \| ❌] | |
-| BR-002 | FR-003 | [Requirement description] | [Service/Component] | [Section] | [Section] | TC-004, TC-005 | [✅ \| ⚠️ \| ❌] | |
-| BR-002 | FR-004 | [Requirement description] | [Service/Component] | [Section] | [Section] | - | [❌ Gap] | Test cases missing |
-| BR-003 | FR-005 | [Requirement description] | Not yet designed | - | - | - | [❌ Gap] | Design not started |
+| P-1 | BR-001 | FR-001 | [Requirement description] | [Service/Component] | [Section] | [Section] | TC-001, TC-002 | [✅ Covered \| ⚠️ Partial \| ❌ Gap] | |
+| P-1 | BR-001 | FR-002 | [Requirement description] | [Service/Component] | [Section] | [Section] | TC-003 | [✅ \| ⚠️ \| ❌] | |
+| P-2 | BR-002 | FR-003 | [Requirement description] | [Service/Component] | [Section] | [Section] | TC-004, TC-005 | [✅ \| ⚠️ \| ❌] | |
+| P-2 | BR-002 | FR-004 | [Requirement description] | [Service/Component] | [Section] | [Section] | - | [❌ Gap] | Test cases missing |
+| P-3 | BR-003 | FR-005 | [Requirement description] | Not yet designed | - | - | - | [❌ Gap] | Design not started |
 
 **Legend**:
 
@@ -99,6 +108,14 @@ This ensures no "orphan" design elements or tests that don't trace to requiremen
 | Business Requirements (BR) | [X] | [Y] | [Z] | [N] | [Y/X × 100%] |
 | Functional Requirements (FR) | [X] | [Y] | [Z] | [N] | [Y/X × 100%] |
 | Non-Functional Requirements (NFR) | [X] | [Y] | [Z] | [N] | [Y/X × 100%] |
+
+### 3.1a Pillar Coverage
+
+| Pillar ID | BR Coverage | FR Coverage | NFR Coverage | Target | Status |
+|-----------|-------------|-------------|--------------|--------|--------|
+| P-1 | [Y/X] | [Y/X] | [Y/X] | 100% BR/FR, 95%+ NFR | [✅ \| ⚠️ \| ❌] |
+| P-2 | [Y/X] | [Y/X] | [Y/X] | 100% BR/FR, 95%+ NFR | [✅ \| ⚠️ \| ❌] |
+| P-3 | [Y/X] | [Y/X] | [Y/X] | 100% BR/FR, 95%+ NFR | [✅ \| ⚠️ \| ❌] |
 
 **Target Coverage**: 100% of BR and FR, 95%+ of NFR
 

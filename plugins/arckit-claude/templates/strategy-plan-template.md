@@ -30,11 +30,13 @@
 
 ## Strategic Pillars / Objectives
 
-| # | Pillar / Objective | Measurable Outcome | Priority | Rationale |
-|---|--------------------|--------------------|----------|-----------|
-| 1 | [Pillar] | [Outcome] | [MoSCoW] | [Why] |
-| 2 | [Pillar] | [Outcome] | [MoSCoW] | [Why] |
-| 3 | [Pillar] | [Outcome] | [MoSCoW] | [Why] |
+Each pillar carries a stable ID (`P-1`, `P-2`, ...) assigned at creation and never reused or renumbered. Every requirement (BR/FR/NFR/INT/DR) declares the pillar(s) it serves via a `**Pillar**: P-x` line.
+
+| ID | Pillar / Objective | Measurable Outcome | Priority | Rationale |
+|----|--------------------|--------------------|----------|-----------|
+| P-1 | [Pillar] | [Outcome] | [MoSCoW] | [Why] |
+| P-2 | [Pillar] | [Outcome] | [MoSCoW] | [Why] |
+| P-3 | [Pillar] | [Outcome] | [MoSCoW] | [Why] |
 
 ## Portfolio Alignment
 
@@ -59,6 +61,16 @@
 | Risk / Dependency | Impact | Mitigation | Owner |
 |-------------------|--------|------------|-------|
 | [Risk] | [Impact] | [Mitigation] | [Owner] |
+
+## Requirements Traceability
+
+Maps each pillar to the requirements that serve it. Every pillar must trace to at least one requirement; every requirement must trace to at least one pillar.
+
+| Pillar ID | Requirement IDs (BR/FR/NFR/INT/DR) | Coverage Target |
+|-----------|--------------------------------------|-----------------|
+| P-1 | [BR-001, FR-001, ...] | 100% BR/FR, 95%+ NFR |
+| P-2 | [BR-002, FR-002, ...] | 100% BR/FR, 95%+ NFR |
+| P-3 | [BR-003, FR-003, ...] | 100% BR/FR, 95%+ NFR |
 
 ## Governance
 

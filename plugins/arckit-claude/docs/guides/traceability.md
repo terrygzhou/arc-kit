@@ -10,7 +10,8 @@
 
 | Artefact | Used for |
 |----------|----------|
-| Requirements (`ARC-<id>-REQ-v1.0.md`) | Source requirements with IDs |
+| Strategy Plan (`ARC-<id>-SPLN-v1.0.md`) | Pillar IDs (P-1, P-2, ...) and pillar → requirement mapping |
+| Requirements (`ARC-<id>-REQ-v1.0.md`) | Source requirements with IDs and pillar declarations |
 | Design reviews, diagrams | Map requirement → component |
 | Backlog/test evidence | Link to implementation and verification |
 | Service design / ops docs | Close the loop to run and monitor |
@@ -33,10 +34,10 @@ Output: `projects/<id>/ARC-<id>-TRAC-v1.0.md` (traceability matrix with coverage
 
 ## Matrix Snapshot
 
-| Requirement | Design | Implementation | Tests | Ops |
-|-------------|--------|----------------|-------|-----|
-| FR-012 Payment approvals | PaymentService (HLD), Approval Workflow (DLD) | `services/payment.py` | `tests/payment/test_approvals.py` | Runbook section 3 |
-| NFR-S-004 Encryption at rest | Security architecture | Terraform KMS module | `tests/security/test_kms_rotation.py` | `/arckit:secure` evidence |
+| Pillar ID | Requirement | Design | Implementation | Tests | Ops |
+|-----------|-------------|--------|----------------|-------|-----|
+| P-1 | FR-012 Payment approvals | PaymentService (HLD), Approval Workflow (DLD) | `services/payment.py` | `tests/payment/test_approvals.py` | Runbook section 3 |
+| P-2 | NFR-S-004 Encryption at rest | Security architecture | Terraform KMS module | `tests/security/test_kms_rotation.py` | `/arckit:secure` evidence |
 
 Gaps appear when any column lacks references.
 

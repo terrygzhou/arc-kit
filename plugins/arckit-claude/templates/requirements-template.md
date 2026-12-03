@@ -86,6 +86,8 @@
 
 **Priority**: [MUST_HAVE | SHOULD_HAVE | COULD_HAVE | WONT_HAVE]
 
+**Pillar**: [P-1] (stable pillar ID from the Strategy Plan — every requirement must declare its pillar)
+
 **Stakeholder**: [Who requested/owns this requirement]
 
 ---
@@ -163,6 +165,8 @@
 
 **Relates To**: [BR-001, UC-1] (link to business requirements and use cases)
 
+**Pillar**: [P-1] (must match the pillar of the parent BR)
+
 **Acceptance Criteria**:
 
 - [ ] Given [context], when [action], then [expected result]
@@ -196,6 +200,8 @@
 ### Performance Requirements
 
 #### NFR-P-001: Response Time
+
+**Pillar**: [P-1] (declare the pillar this NFR serves)
 
 **Requirement**: [Specific performance metric]
 
