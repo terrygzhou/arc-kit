@@ -84,6 +84,11 @@
           "category": "Architecture"
         },
         {
+          "path": "docs/guides/adr-lifecycle.md",
+          "title": "ADR Lifecycle Guide",
+          "category": "Architecture"
+        },
+        {
           "path": "docs/guides/c4-layout-science.md",
           "title": "C4 Layout Science Guide",
           "category": "Architecture"
