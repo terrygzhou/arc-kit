@@ -25,9 +25,14 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 # arckit-mcp is now a sibling repo; its generated modules are the parity target.
-# Skip the whole module when the sibling repo is absent (e.g. clean checkout
-# without the sibling) instead of erroring at collection time.
-sys.path.insert(0, str(REPO_ROOT.parent / "arckit-mcp"))
+_MCP_REPO = REPO_ROOT.parent / "arckit-mcp"
+if not (_MCP_REPO / "arckit_mcp").is_dir():
+    pytest.skip(
+        "arckit-mcp sibling repo not present — MCP parity checks skipped "
+        "(clone it next to this repo to run)",
+        allow_module_level=True,
+    )
+sys.path.insert(0, str(_MCP_REPO))
 
 arckit_mcp = pytest.importorskip("arckit_mcp", reason="arckit-mcp sibling repo absent")
 
