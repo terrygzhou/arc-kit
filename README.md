@@ -438,6 +438,16 @@ ArcKit guides you through the enterprise architecture lifecycle in gated phases.
 
 **`/arckit:grants`** → Research UK grants (Innovate UK, UKRI), charitable funding, and accelerator programmes with eligibility scoring, application timelines, and a structured GRNT funding opportunity register.
 
+### Phase 7: Strategic Planning (umbrella: `/arckit:strategy-plan`)
+
+**`/arckit:strategy-plan`** → the strategy path umbrella. Chains **intake → maturity → Wardley → roadmap** into a single guided flow, then hands off to `/arckit:strategy` for the executive synthesis. Use it as the single entry point when starting a strategy effort; use the individual commands below when you want to run one stage.
+
+- Stage 0: Intake (always runs) — persisted answers + provenance
+- Stage 1: `/arckit:maturity-model` — capability maturity assessment
+- Stage 2: `/arckit:wardley` — component evolution + build-vs-buy positioning
+- Stage 3: `/arckit:roadmap` — multi-year roadmap from maturity targets + Wardley positioning
+- Stage 4: `/arckit:strategy` — executive Architecture Strategy (recommended final step)
+
 ### Phase 7: Strategic Planning with Wardley Mapping
 
 **`/arckit:wardley`** → Create strategic Wardley Maps.
