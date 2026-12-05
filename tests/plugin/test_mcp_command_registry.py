@@ -31,24 +31,23 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 # arckit-mcp is now a sibling repo; its generated modules are the parity target.
-_MCP_REPO = REPO_ROOT.parent / "arckit-mcp"
-if not (_MCP_REPO / "arckit_mcp").is_dir():
+sys.path.insert(0, str(REPO_ROOT.parent / "arckit-mcp"))
+
+try:
+    from arckit_mcp._registry import (  # noqa: E402
+        DOC_TYPES,
+        KNOWN_TYPES,
+        MULTI_INSTANCE_TYPES,
+        SUBDIR_MAP,
+    )
+    from arckit_mcp.gates import GATE_TIERS  # noqa: E402
+except ImportError:
     pytest.skip(
-        "arckit-mcp sibling repo not present — MCP parity checks skipped "
-        "(clone it next to this repo to run)",
+        "arckit_mcp is not importable: checkout the sibling arckit-mcp repo "
+        "next to this repo (REPO_ROOT.parent / 'arckit-mcp') or `pip install` "
+        "the arckit_mcp package to run the MCP registry/gates parity checks",
         allow_module_level=True,
     )
-sys.path.insert(0, str(_MCP_REPO))
-
-arckit_mcp = pytest.importorskip("arckit_mcp", reason="arckit-mcp sibling repo absent")
-
-from arckit_mcp._registry import (  # noqa: E402
-    DOC_TYPES,
-    KNOWN_TYPES,
-    MULTI_INSTANCE_TYPES,
-    SUBDIR_MAP,
-)
-from arckit_mcp.gates import GATE_TIERS  # noqa: E402
 
 PRIMARY_PLUGINS = ("arckit-claude", "arckit-oaa", "arckit-it4it", "arckit-togaf-adm")
 PLUGINS_DIR = REPO_ROOT / "plugins"

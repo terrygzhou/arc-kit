@@ -32,15 +32,15 @@ PLUGIN_SOURCES = [
     "plugins/arckit-togaf-adm",
     "plugins/arckit-agent-architecture",
     "plugins/arckit-repo",
-    "plugins/arckit-it4it",
-    "plugins/arckit-oaa",
-    "plugins/arckit-fde",
-    "plugins/arckit-uk-gcloud",
 ]
-# arckit-fde is absent by design: a tooling plugin with no governance templates
-# to mirror into .arckit/templates/. arckit-repo was in that category until
-# /arckit:repo-audit added codebase-audit-template.md, which is a governance
-# template and must stay in sync with the CLI tree like any other.
+# Absent by design: arckit-fde (standalone site-generator tooling plugin, no
+# governance templates), arckit-oaa and arckit-it4it (community overlays whose
+# commands reference their own plugin-bundled templates/ via
+# ${CLAUDE_PLUGIN_ROOT}, not the shared CLI tree), and arckit-uk-gcloud
+# (proprietary overlay — must not enter the shared distribution). arckit-repo
+# was in that category until /arckit:repo-audit added codebase-audit-template.md,
+# which is a governance template and must stay in sync with the CLI tree like
+# any other.
 CLI_TEMPLATES_DIR = os.path.join(REPO_ROOT, ".arckit", "templates")
 
 _TEMPLATE_RE = re.compile(r"\$\{CLAUDE_PLUGIN_ROOT\}/templates/([\w-]+\.md)")
