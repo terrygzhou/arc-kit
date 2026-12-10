@@ -1,6 +1,6 @@
 ---
 description: Create comprehensive risk register following HM Treasury Orange Book principles
-argument-hint: "<project ID or category, e.g. '001', 'procurement risks'>"
+argument-hint: "<project ID or category, e.g. '001', 'procurement risks'>, or 'derive --project=NNN'"
 effort: high
 handoffs:
   - command: sobc
@@ -32,6 +32,89 @@ The **Orange Book** is HM Treasury's guidance on risk management in government. 
 $ARGUMENTS
 ```
 
+## Sub-Actions
+
+This command supports four usage modes:
+
+1. **Initial register** — create the risk register from stakeholder/principle/requirement context (default flow, steps 1–11 below)
+2. **Register update** — add new risks to an existing register (default flow)
+3. **Reassessment** — reassess risks after changes (default flow)
+4. **Derived per-item view** — `derive --project=NNN` (Action 4 below)
+
+Parse the first word of `$ARGUMENTS`: if it is `derive`, run **Action 4**; otherwise run the default register-generation flow (steps 1–11 below).
+
+### Action 4: `derive --project=NNN`
+
+Deterministically derive per-item, application-level risks from a structured assessment register (e.g. the `score` command's `vendors/scores.json`). The derivation is a deterministic pass — the same register and the same rule table always produce the same derived view. No LLM judgement is applied inside the derivation; all project-specific logic lives in the rule table (see "Rule table" below), never in this command body.
+
+1. **Read the rule table** from `.arckit/risk-rules.yaml` in the project root:
+   - If it does not exist: **STOP** and tell the user the rule table is required for `derive`. Point them at the "Rule table" section below for the documented schema and offer to draft one from the project's assessment data. Do NOT emit an empty or guessed derived view.
+
+2. **Resolve the assessment register** from the rule table's `register.path` (default: `projects/{id}/vendors/scores.json`):
+   - If the register does not exist, explain what is needed (e.g. run `/arckit:score vendor <name> --project=NNN` first) and stop.
+
+3. **Apply the rules deterministically**:
+   - Iterate the register's items in sorted key order (by the rule table's `register.itemKey`).
+   - For each item, evaluate every rule's `when` conditions (all conditions in a rule must hold; dot-notation field paths address nested fields; `any_equals` fires when any record in a nested mapping matches its `subfield`).
+   - The **first** fired rule (in rule-table order) anchors the item's category, inherent L×I, residual guidance, and 4T response; **all** fired rules are recorded for auditability.
+   - Items with no fired rule are listed separately as requiring architect judgement — never dropped silently.
+
+4. **Emit the derived per-item table** with one row per derived item:
+
+   ```text
+   | Item | Category | Inherent L×I | Inherent | Residual L×I | Residual | 4T | Rule(s) fired | Evidence basis |
+   ```
+
+   Every row MUST record the rule(s) that fired and the rule's evidence basis — every emitted number is attributable to a rule.
+
+5. **Emit the roll-up section** per the rule table's `rollup` config: per-group maxima (grouped by `rollup.groupBy`, measured by `rollup.metric`) and appetite exceedance flagging where a group's maximum exceeds its category's `appetiteCap`.
+
+6. **No artefact — hand-off to the register-generation flow**: `derive` SHALL NOT write the RISK artefact or any other doc-type artefact. Its output is guidance for the existing register-generation flow: to persist the derived risks, run the default `/arckit:risk` flow (steps 1–11) on the same project, feeding the derived table as input; the resulting RISK vN+1 revision history marks which entries were derived vs. architect-judged. The derived table is a regenerable view — re-run `derive` whenever the register changes so the register and the assessment store can never silently drift.
+
+## Rule table
+
+The `derive` sub-action is driven by a hand-editable project config file: `.arckit/risk-rules.yaml` in the project root (same contract as `.arckit/intake/*.json` — never rendered into artefacts themselves). Project-specific concepts (MQ gates, evidence-coverage thresholds, zone weighting, Essential Eight anchors) are **entries in this config, never command logic**.
+
+Schema:
+
+```yaml
+register:            # where the structured assessment register lives
+  path: vendors/scores.json   # relative to the project root (default)
+  itemKey: id                 # field (or key) identifying each item
+
+categories:          # risk categories with per-category appetite caps
+  <category-name>:
+    appetiteCap: 12           # inherent-score ceiling (1-25); above = exceedance
+
+rules:               # predicate -> L/I anchor -> 4T default, in order
+  - id: R-EXAMPLE            # unique rule id, recorded on every fired row
+    category: <category-name>   # must be declared in `categories`
+    when:                    # ALL conditions must hold (AND); at least one
+      - field: <dotted.path>    # into the item, e.g. mqGates.MQ-7.status
+        op: equals            # equals | not_equals | lt | lte | gt | gte
+        value: fail           #   | exists | any_equals
+      # any_equals form: fires when any record in a nested mapping matches:
+      # - field: mqGates
+      #   op: any_equals
+      #   subfield: status
+      #   value: fail
+    inherentLikelihood: 4     # 1-5
+    inherentImpact: 4         # 1-5
+    residual:                 # residual guidance after default controls
+      likelihood: 3           # 1-5, <= inherentLikelihood
+      impact: 3               # 1-5, <= inherentImpact
+    response: Treat           # Tolerate | Treat | Transfer | Terminate
+    evidenceBasis: >-         # why this rule maps to this L/I/4T —
+      ...                     #   printed on every derived row
+
+rollup:              # roll-up section configuration
+  groupBy: [category]
+  metric: inherentScore       # inherentScore | residualScore
+  flagExceedances: true       # flag groups above their category's appetiteCap
+```
+
+The regression test `tests/plugin/test_risk_derive_rules.py` pins this schema and the determinism of rule application against a fixture rule table and fixture register.
+
 ## Instructions
 
 > **Note**: The ArcKit Project Context hook has already detected all projects, artifacts, external documents, and global policies. Use that context below — no need to scan directories manually.
@@ -42,6 +125,7 @@ This command creates a **comprehensive risk register** following HM Treasury Ora
 
 - **After**: `/arckit:stakeholders` (MANDATORY - every risk needs an owner)
 - **Before**: `/arckit:sobc` (SOBC Management Case Part E uses risk register)
+- **After**: `/arckit:score` when the project carries a structured assessment register (`vendors/scores.json`) — use `derive --project=NNN` for a deterministic per-item derived risk view (Action 4)
 - **Purpose**: Identify, assess, and manage project risks using Orange Book methodology
 
 1. **Read existing artifacts** from the project context:
