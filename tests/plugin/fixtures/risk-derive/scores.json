@@ -1,0 +1,44 @@
+{
+  "projectId": "001",
+  "lastUpdated": "2026-11-20T09:00:00Z",
+  "items": {
+    "camunda": {
+      "displayName": "Camunda",
+      "totalWeighted": 2.1,
+      "evidenceCoverage": 0.55,
+      "mqGates": {
+        "MQ-7": { "status": "fail", "override": false, "evidence": "APPR section 11 flip" }
+      }
+    },
+    "omnissa": {
+      "displayName": "Omnissa",
+      "totalWeighted": 1.9,
+      "evidenceCoverage": 0.08,
+      "mqGates": {
+        "MQ-7": { "status": "fail", "override": false, "evidence": "" }
+      }
+    },
+    "legacy-crm": {
+      "displayName": "Legacy CRM",
+      "totalWeighted": 1.8,
+      "evidenceCoverage": 0.3,
+      "mqGates": {}
+    },
+    "freshservice": {
+      "displayName": "Freshservice",
+      "totalWeighted": 2.1,
+      "evidenceCoverage": 0.6,
+      "mqGates": {
+        "MQ-7": { "status": "pass", "override": false, "evidence": "IT4IT mapping" }
+      }
+    },
+    "servicenow": {
+      "displayName": "ServiceNow",
+      "totalWeighted": 2.8,
+      "evidenceCoverage": 0.9,
+      "mqGates": {
+        "MQ-7": { "status": "pass", "override": false, "evidence": "Full evidence pack" }
+      }
+    }
+  }
+}
