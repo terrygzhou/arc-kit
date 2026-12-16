@@ -17,7 +17,7 @@ on:
 
 jobs:
   codex-plugin:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, pop-os]
     steps:
       - uses: actions/checkout@v4
 

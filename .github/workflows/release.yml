@@ -27,7 +27,7 @@ concurrency:
 jobs:
   cli-smoke-test:
     name: CLI smoke test
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, pop-os]
     steps:
       - uses: actions/checkout@v4
 
@@ -52,7 +52,7 @@ jobs:
 
   release:
     needs: cli-smoke-test
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, pop-os]
     steps:
       - uses: actions/checkout@v4
         with:

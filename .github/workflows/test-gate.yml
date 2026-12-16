@@ -18,7 +18,7 @@ concurrency:
 jobs:
   plugin-tests:
     name: Plugin mjs harness + pytest
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, pop-os]
     steps:
       - uses: actions/checkout@v4
 
