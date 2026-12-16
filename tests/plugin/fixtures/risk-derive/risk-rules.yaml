@@ -1,0 +1,87 @@
+# Fixture rule table for tests/plugin/test_risk_derive_rules.py
+#
+# Mirrors the `.arckit/risk-rules.yaml` schema documented in the "Rule table"
+# section of plugins/arckit-claude/commands/risk.md. Project-specific concepts
+# (MQ gates, evidence coverage, weighted-score thresholds) are configuration
+# entries here — never command logic.
+register:
+  path: vendors/scores.json
+  itemKey: id
+
+categories:
+  compliance-gates:
+    appetiteCap: 12
+  technology-adoption:
+    appetiteCap: 9
+
+rules:
+  - id: R-MQ-GATE-FAIL
+    category: compliance-gates
+    when:
+      - field: mqGates
+        op: any_equals
+        subfield: status
+        value: fail
+    inherentLikelihood: 4
+    inherentImpact: 4
+    residual:
+      likelihood: 3
+      impact: 3
+    response: Treat
+    evidenceBasis: >-
+      A failed mandatory-quality gate is a governance breach until
+      remediated or explicitly overridden; calibrated L4 x I4.
+
+  - id: R-EVIDENCE-GAP
+    category: compliance-gates
+    when:
+      - field: evidenceCoverage
+        op: lt
+        value: 0.5
+    inherentLikelihood: 3
+    inherentImpact: 3
+    residual:
+      likelihood: 2
+      impact: 3
+    response: Tolerate
+    evidenceBasis: >-
+      Gate cells without evidence cannot be relied on as controls; the
+      coverage gap is monitored at residual L2 x I3.
+
+  - id: R-LOW-WEIGHTED-SCORE
+    category: technology-adoption
+    when:
+      - field: totalWeighted
+        op: lt
+        value: 1.5
+    inherentLikelihood: 4
+    inherentImpact: 3
+    residual:
+      likelihood: 3
+      impact: 2
+    response: Treat
+    evidenceBasis: >-
+      A weighted score below 1.5 of 3.0 signals adoption risk without a
+      compensating control; treat via proof-of-concept or exit clause.
+
+  - id: R-HIGH-WEIGHTED-SCORE
+    category: technology-adoption
+    when:
+      - field: totalWeighted
+        op: gte
+        value: 2.5
+    inherentLikelihood: 1
+    inherentImpact: 2
+    residual:
+      likelihood: 1
+      impact: 2
+    response: Tolerate
+    evidenceBasis: >-
+      A weighted score at or above 2.5 of 3.0 with evidence is within
+      appetite; tolerate.
+
+rollup:
+  groupBy:
+    - category
+  metric: inherentScore
+  flagExceedances: true
