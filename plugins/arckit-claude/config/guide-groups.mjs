@@ -99,6 +99,7 @@ add(GUIDE_SECTIONS.CORE, 'Planning', 'beta', [
   'strategy-plan',
   'strategy-reconcile',
   'strategy-planner',
+  'strategy-umbrella',
 ]);
 add(GUIDE_SECTIONS.CORE, 'Planning', 'experimental', ['migration']);
 add(GUIDE_SECTIONS.CORE, 'Architecture', 'live', [
