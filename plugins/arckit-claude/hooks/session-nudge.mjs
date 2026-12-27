@@ -52,6 +52,14 @@ export const NUDGE_RULES = [
       `ArcKit: project \`${p}\` recorded an architecture decision this session but has no diagram. ` +
       `Consider running \`/arckit:diagram\` to visualise the decision.`,
   },
+  {
+    trigger: 'PRIN',
+    missing: 'PRIN-COMP',
+    command: '/arckit:principles-compliance',
+    describe: (p) =>
+      `ArcKit: project \`${p}\` has architecture principles but no compliance report. ` +
+      `Consider running \`/arckit:principles-compliance\` to check the solution against the endorsed principles.`,
+  },
 ];
 
 /**

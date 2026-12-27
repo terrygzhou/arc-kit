@@ -33,6 +33,12 @@ fi
 
 # --- python checkers (check_references.py needs pyyaml: pip install pyyaml) ---
 run "cross-reference linter"     python3 scripts/check_references.py
+# EP linter + index generator target the per-client workspace (passed as an
+# arg so the repo's own tree takes the SKIP path). ARCKIT_WORKSPACE defaults
+# to this checkout; override per-client with ARCKIT_WORKSPACE=/path/to/ws.
+ARCKIT_WORKSPACE="${ARCKIT_WORKSPACE:-$PWD}"
+run "EP cite linter"           python3 scripts/check_principle_cites.py "$ARCKIT_WORKSPACE"
+run "EP index generator"       python3 scripts/generate_principle_index.py "$ARCKIT_WORKSPACE"
 run "recipe sanity linter"       python3 scripts/check_recipes.py
 run "doc-type collision check"   python3 scripts/check_doctype_collisions.py
 run "shared-asset drift check"   python3 scripts/sync-shared-assets.py --check

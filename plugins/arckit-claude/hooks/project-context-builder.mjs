@@ -150,6 +150,23 @@ export function buildProjectContext(repoRoot) {
     lines.push('');
   }
 
+  // Endorsed-Principles register (P1 EP05: keep principles in context).
+  // Parses `### EPnn – Title` headings under the `## The Endorsed Principles`
+  // section of the canonical 000-global PRIN register, in declaration order.
+  // Fail-soft: omitted when the register or its section/entries are absent,
+  // so non-PRIN projects produce no additional output.
+  const prinFile = findPrinRegister(projectsDir);
+  if (prinFile) {
+    const epSection = extractPrinciplesSection(prinFile);
+    if (epSection.length > 0) {
+      lines.push('### Endorsed Principles (000-global PRIN register)');
+      for (const e of epSection) {
+        lines.push(`  - **${e.id} – ${e.title}**${e.titleLine ? ` — ${e.titleLine}` : ''}`);
+      }
+      lines.push('');
+    }
+  }
+
   const policiesDir = join(projectsDir, '000-global', 'policies');
   if (isDir(policiesDir)) {
     const policyList = [];
@@ -165,4 +182,86 @@ export function buildProjectContext(repoRoot) {
   }
 
   return lines.join('\n');
+}
+
+/**
+ * Locate the canonical 000-global PRIN register: the latest-version
+ * `ARC-000-PRIN-v*.md` file under `projects/000-global/`. Subdirectories
+ * are skipped (the register is a top-level file of the 000-global dir).
+ * Returns the full path of the newest version, or null when none exists
+ * or the directory is unreadable — callers must treat null as "no
+ * principles register" and omit the section entirely (fail-soft).
+ */
+function findPrinRegister(projectsDir) {
+  const globalDir = join(projectsDir, '000-global');
+  if (!isDir(globalDir)) return null;
+
+  let best = null;
+  let bestMtime = -1;
+  for (const f of readdirSync(globalDir).sort()) {
+    if (!/^ARC-000-PRIN-v\d+(\.\d+)?\.md$/.test(f)) continue;
+    const fp = join(globalDir, f);
+    if (!isFile(fp)) continue;
+    const mtime = mtimeMs(fp);
+    if (mtime > bestMtime) {
+      bestMtime = mtime;
+      best = fp;
+    }
+  }
+  return best;
+}
+
+/**
+ * Parse the `## The Endorsed Principles` section of a PRIN register file
+ * into a compact listing of the endorsed principles, in declaration order.
+ *
+ * Each `### EPnn – Title` heading (en dash or hyphen) contributes one
+ * entry. The first non-blank line after the heading that is not itself a
+ * heading is taken as the principle's catchphrase (the convention in the
+ * register is an italicised `**catchphrase**` line) and appended after
+ * an em-dash, so the context section stays one line per principle.
+ *
+ * Returns `[]` when the file is unreadable, when it has no
+ * `## The Endorsed Principles` section, or when that section contains no
+ * `### EP` entries — a missing/empty register never contributes output.
+ */
+function extractPrinciplesSection(filePath) {
+  const text = readText(filePath);
+  if (!text) return [];
+
+  const lines = text.split('\n');
+  const out = [];
+  let inSection = false;
+
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i];
+
+    if (/^##\s+The Endorsed Principles\s*$/.test(line)) {
+      inSection = true;
+      continue;
+    }
+    // Any other H2 closes the section (e.g. `## References`).
+    if (inSection && /^##\s/.test(line) && !/^###\s/.test(line)) {
+      inSection = false;
+      continue;
+    }
+    if (!inSection) continue;
+
+    const m = /^###\s+(EP\d+)\s*[–-]\s*(.*)$/.exec(line);
+    if (!m) continue;
+
+    // First non-blank, non-heading line after the heading → catchphrase.
+    let titleLine = '';
+    for (let j = i + 1; j < lines.length; j += 1) {
+      const next = lines[j];
+      if (next.trim() === '') continue;
+      if (/^#{2,3}\s/.test(next)) break;
+      titleLine = next.replace(/\*\*/g, '').trim();
+      break;
+    }
+
+    out.push({ id: m[1], title: m[2].trim(), titleLine });
+  }
+
+  return out;
 }

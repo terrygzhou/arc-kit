@@ -54,6 +54,23 @@ test('priority: REQ touched, both TRAC and DATA missing → rule 1 (traceability
   assert.equal(r.command, '/arckit:traceability');
 });
 
+test('rule 5: PRIN touched but no PRIN-COMP on disk → principles-compliance', () => {
+  const r = selectNudge({
+    projectCodes: codes({ '004': ['PRIN'] }),
+    diskCodesByProject: codes({ '004': ['PRIN', 'REQ', 'TRAC', 'DATA'] }),
+  });
+  assert.ok(r);
+  assert.equal(r.command, '/arckit:principles-compliance');
+});
+
+test('rule 5: PRIN-COMP present → no principles-compliance nudge', () => {
+  const r = selectNudge({
+    projectCodes: codes({ '004': ['PRIN'] }),
+    diskCodesByProject: codes({ '004': ['PRIN', 'PRIN-COMP', 'REQ', 'TRAC', 'DATA'] }),
+  });
+  assert.equal(r, null);
+});
+
 test('no match: REQ touched but TRAC and DATA both present → null', () => {
   const r = selectNudge({
     projectCodes: codes({ '001': ['REQ'] }),
