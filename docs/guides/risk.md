@@ -123,6 +123,72 @@ Output: `projects/<id>/ARC-<id>-RISK-v1.0.md`
 
 ---
 
+## Derive per-item risks from assessment data
+
+When a project also runs `/arckit:score` and carries a structured assessment
+register (`vendors/scores.json`), `/arckit:risk derive --project=NNN` turns that
+data into a consistent, reproducible application-level risk view — no hand-written
+derivation scripts, no drift.
+
+### How it works
+
+1. The command reads the project's rule table, `.arckit/risk-rules.yaml` (hand-editable
+   project config — never rendered into artefacts). All project-specific logic (MQ
+   gates, evidence-coverage thresholds, zone weighting) lives here as entries, never
+   in command code.
+2. It reads the assessment register (default `vendors/scores.json`; path configurable
+   via the rule table's `register` key).
+3. It applies the rules **deterministically** — same register + same rules → byte-identical
+   output — emitting a per-item derived table (item, category, inherent L×I, residual,
+   4T, the rule(s) that fired, evidence basis) plus a roll-up (per-category maxima,
+   appetite exceedances).
+4. `derive` writes **no artefact**. Its output is guidance: run the default `/arckit:risk`
+   flow on the same project to persist the derived risks into the next RISK revision, with
+   the revision history marking derived vs. architect-judged entries.
+
+### Rule table example
+
+```yaml
+register:
+  path: vendors/scores.json
+  itemKey: id
+categories:
+  compliance-gates:
+    appetiteCap: 12
+rules:
+  - id: R-MQ-GATE-FAIL
+    category: compliance-gates
+    when:
+      - field: mqGates
+        op: any_equals
+        subfield: status
+        value: fail
+    inherentLikelihood: 4
+    inherentImpact: 4
+    residual:
+      likelihood: 3
+      impact: 3
+    response: Treat
+    evidenceBasis: A failed mandatory-quality gate is a governance breach until remediated.
+rollup:
+  groupBy: [category]
+  metric: inherentScore
+  flagExceedances: true
+```
+
+The full schema (operators, residual guidance, 4T defaults) is documented in the
+`risk` command's "Rule table" section; `tests/plugin/test_risk_derive_rules.py` pins
+the schema and determinism against a fixture.
+
+### Drift prevention
+
+The derived table is a regenerable view, not a second source of truth: re-run
+`derive` whenever the assessment register changes, and the register-generation flow
+consumes the fresh view. Missing rule table is a hard error (the command stops and
+points at the schema) — never a silent empty view.
+
+---
+
 ## Key Principles
 
 1. **Risk-Informed Decisions**: Use risk to guide project decisions.

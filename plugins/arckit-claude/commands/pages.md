@@ -134,6 +134,7 @@ projects/
 │   ├── ARC-001-PLAN-v1.0.md     # Project Plan
 │   ├── ARC-001-ROAD-v1.0.md     # Roadmap
 │   ├── ARC-001-STRAT-v1.0.md    # Architecture Strategy
+│   ├── ARC-001-SPLN-v1.0.md     # Strategy Plan
 │   ├── ARC-001-DPIA-v1.0.md     # DPIA
 │   ├── ARC-001-SNOW-v1.0.md     # ServiceNow Design
 │   ├── ARC-001-DEVOPS-v1.0.md   # DevOps Strategy
@@ -206,6 +207,9 @@ Only include these known artifact types. Match by type code pattern `ARC-{PID}-{
 | | PLAN | `ARC-*-PLAN-*.md` | Project Plan |
 | | ROAD | `ARC-*-ROAD-*.md` | Roadmap |
 | | STRAT | `ARC-*-STRAT-*.md` | Architecture Strategy |
+| | SROAD | `ARC-*-SROAD-*.md` | Strategy Roadmap |
+| | SPLN | `ARC-*-SPLN-*.md` | Strategy Plan |
+| | SREC | `ARC-*-SREC-*.md` | Strategy Reconciliation |
 | | BKLG | `ARC-*-BKLG-*.md` | Product Backlog |
 | | BMM | `ARC-*-BMM-*.md` | Business Motivation Model |
 | **Planning (Community-contributed — OAA Overlay)** | | | |
@@ -219,6 +223,7 @@ Only include these known artifact types. Match by type code pattern `ARC-{PID}-{
 | | DIAG | `ARC-*-DIAG-*.md` | Architecture Diagrams |
 | | DFD | `ARC-*-DFD-*.md` | Data Flow Diagram |
 | | ARCH | `ARC-*-ARCH-*.md` | ArchiMate View |
+| | PHMAP | `ARC-*-PHMAP-*.md` | ADM Phase Map |
 | | SOLN | `ARC-*-SOLN-*.md` | Solution Design |
 | | ADR | `ARC-*-ADR-*.md` | Architecture Decision Records |
 | | WDOC | `ARC-*-WDOC-*.md` | Wardley Doctrine Assessment |

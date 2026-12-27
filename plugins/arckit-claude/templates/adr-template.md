@@ -17,6 +17,16 @@
 
 **[Short noun phrase describing the decision]**
 
+### Lifecycle Status
+
+| Field | Value |
+|-------|-------|
+| **Status** | Proposed (default) / Accepted / Deprecated / Superseded |
+| **Superseded By** | [ADR-XXX or —] |
+| **Supersedes** | [ADR-XXX or —] |
+| **Deprecated Rationale** | [If deprecated, why] |
+| **Last Transition Date** | [YYYY-MM-DD] |
+
 Example: "Use PostgreSQL for Data Persistence" or "Adopt API Gateway Pattern"
 
 ---
