@@ -102,7 +102,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "20.19"
 
       - name: Dual-registration test for doc-types
         run: node scripts/tests/test-doc-types-dual-registration.mjs
