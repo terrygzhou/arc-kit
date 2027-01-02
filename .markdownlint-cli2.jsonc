@@ -103,6 +103,8 @@
     ".pytest_cache/**",
     // OpenSpec-managed specs (spec-driven schema); OpenSpec tooling controls their formatting
     "openspec/**",
-    ".arckit/memory/**"
+    ".arckit/memory/**",
+    // Local virtualenv (contains a full copy of the repo at .venv/share/arckit/)
+    ".venv/**"
   ]
 }

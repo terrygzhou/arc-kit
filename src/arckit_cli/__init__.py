@@ -385,6 +385,25 @@ def _copy_templates(
             f"[yellow]Warning: Templates not found at {templates_src}[/yellow]"
         )
 
+    # The repo-audit template lives in the standalone arckit-repo plugin, which
+    # is deliberately excluded from the non-Claude extension merge (see
+    # scripts/converter.py PLUGIN_SOURCES). It is still a governance template
+    # and must ship in the CLI scaffold tree so `.arckit/templates/` stays the
+    # union of every plugin's templates (see tests/plugin/test_template_consistency.py).
+    source_root = Path(__file__).parent.parent.parent
+    repo_templates_src = source_root / "plugins" / "arckit-repo" / "templates"
+    if repo_templates_src.is_dir() and templates_dst != repo_templates_src:
+        for entry in os.listdir(repo_templates_src):
+            src_path = repo_templates_src / entry
+            dst_path = templates_dst / entry
+            if src_path.is_file():
+                shutil.copy2(src_path, dst_path)
+            elif src_path.is_dir():
+                if dst_path.is_dir():
+                    shutil.rmtree(dst_path)
+                shutil.copytree(src_path, dst_path)
+        console.print("[green]✓[/green] Copied arckit-repo templates")
+
 
 @app.command()
 def init(
@@ -762,13 +781,15 @@ def init(
 
     # Copy VERSION and CHANGELOG.md (always, not gated by --minimal)
     version_src = data_paths["version"]
-    if version_src.exists():
-        shutil.copy2(version_src, project_path / "VERSION")
+    version_dst = project_path / "VERSION"
+    if version_src.exists() and version_src.resolve() != version_dst.resolve():
+        shutil.copy2(version_src, version_dst)
         console.print(f"[green]✓[/green] Copied VERSION")
 
     changelog_src = data_paths["changelog"]
-    if changelog_src.exists():
-        shutil.copy2(changelog_src, project_path / "CHANGELOG.md")
+    changelog_dst = project_path / "CHANGELOG.md"
+    if changelog_src.exists() and changelog_src.resolve() != changelog_dst.resolve():
+        shutil.copy2(changelog_src, changelog_dst)
         console.print(f"[green]✓[/green] Copied CHANGELOG.md")
 
     # Determine command prefix based on AI assistant
@@ -793,6 +814,7 @@ Once you start your AI assistant, you'll have access to these commands:
 
 #### Project Planning
 - `{p}plan` - Create project plan with timeline, phases, and gates
+- `{p}strategy-planner` - Guided umbrella: intake interview → strategy → phased roadmap → backlog items, with traceability
 
 #### Core Workflow
 - `{p}principles` - Create or update architecture principles
@@ -1129,6 +1151,147 @@ def check():
     console.print("\n[bold green]ArcKit CLI is ready to use![/bold green]")
 
 
+# ── TOGAF ADM phase-gate validator ────────────────────────────────────────────
+#
+# Maps each TOGAF ADM phase to the artefacts it requires (and recommends).
+# Gates are checked against a project's projects/<NNN-*>/ directory (and
+# projects/000-global/ for the global PRIN/STRAT artefacts). The validator is
+# read-only: it never writes artefacts, it only reports pass/fail/missing.
+
+ADM_PHASES = [
+    # (phase label, required artefact types, recommended artefact types)
+    ("Preliminary", ["ADMP"], ["PRIN", "STRAT"]),
+    ("A — Architecture Vision", ["ADMP"], []),
+    ("B — Business Architecture", ["BPCM"], ["APP"]),
+    ("C — Data Architecture", ["DATA"], []),
+    ("D — Technology Architecture", ["TECH"], []),
+    ("E — Opportunities & Solutions", ["APPR", "GAPA"], []),
+    ("F — Migration Planning", ["TRANS"], []),
+    ("G — Implementation Governance", ["BORD"], []),
+    ("H — Architecture Change Mgmt", [], ["ACHG"]),
+    ("Repository", [], ["REPO"]),
+]
+
+# Artefact types that live in projects/000-global/ rather than the project dir.
+GLOBAL_TYPES = {"PRIN", "STRAT", "REPO"}
+
+
+def _find_artefact(project_dir: Path, artefact_type: str) -> Path | None:
+    """Find an ARC-*-{TYPE}-*.md artefact in a directory (or 000-global)."""
+    if not project_dir.is_dir():
+        return None
+    for f in sorted(project_dir.glob(f"ARC-*-{artefact_type}-*.md")):
+        return f
+    return None
+
+
+def _artefact_valid(path: Path) -> tuple[bool, str]:
+    """Check an artefact has the Document Control section and a non-empty body."""
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError as e:
+        return False, f"unreadable: {e}"
+    if "Document Control" not in text:
+        return False, "missing Document Control section"
+    if len(text.strip()) < 200:
+        return False, "body too short (<200 chars)"
+    return True, "ok"
+
+
+@app.command(name="check-adm")
+def check_adm(
+    project: str = typer.Argument(
+        ".", help="Project ID or path (e.g. '001', '.', or directory path)"
+    ),
+    strict: bool = typer.Option(
+        False, "--strict", help="Fail on recommended-missing artefacts too"
+    ),
+):
+    """Validate TOGAF ADM phase gates for a project (read-only)."""
+    from rich.table import Table
+
+    project_root = resolve_project_path(project)
+    projects_dir = project_root / "projects"
+
+    # Resolve the target project directory: explicit arg, else the only project.
+    target_dir = None
+    if project_root.is_dir() and project_root.name != "projects":
+        # project arg is a project dir itself (e.g. projects/001-foo)
+        if (project_root / ".arckit").exists() or project_root.parent.name == "projects":
+            target_dir = project_root
+    if target_dir is None and projects_dir.is_dir():
+        candidates = [d for d in sorted(projects_dir.iterdir()) if d.is_dir() and d.name != "000-global"]
+        if len(candidates) == 1:
+            target_dir = candidates[0]
+        elif len(candidates) > 1:
+            console.print(
+                "[yellow]Multiple projects found — pass a project ID or path.[/yellow]"
+            )
+            for d in candidates:
+                console.print(f"  {d.name}")
+            raise typer.Exit(code=2)
+    if target_dir is None:
+        console.print("[red]No project found.[/red] Pass a project ID or path.")
+        raise typer.Exit(code=2)
+
+    pid = target_dir.name.split("-", 1)[0]
+    global_dir = projects_dir / "000-global"
+
+    console.print()
+    console.print("[bold cyan]ArcKit ADM Gate Check[/bold cyan]")
+    console.print(f"  Project: [green]{target_dir.name}[/green]  (ID {pid})")
+    console.print()
+
+    table = Table(title="TOGAF ADM Phase Gates", show_lines=False)
+    table.add_column("Phase", style="bold")
+    table.add_column("Artefact")
+    table.add_column("Status")
+    table.add_column("Detail")
+
+    failures = 0
+    recommended_missing = 0
+
+    for phase_label, required, recommended in ADM_PHASES:
+        for artefact_type in required + recommended:
+            is_required = artefact_type in required
+            search_dir = global_dir if artefact_type in GLOBAL_TYPES else target_dir
+            path = _find_artefact(search_dir, artefact_type)
+            if path is None:
+                if is_required:
+                    failures += 1
+                    table.add_row(phase_label, artefact_type, "[red]MISSING[/red]", "artefact not found")
+                else:
+                    recommended_missing += 1
+                    table.add_row(phase_label, artefact_type, "[yellow]RECOMMENDED[/yellow]", "not found")
+                continue
+            ok, detail = _artefact_valid(path)
+            if ok:
+                table.add_row(phase_label, artefact_type, "[green]PASS[/green]", str(path.name))
+            else:
+                if is_required:
+                    failures += 1
+                    table.add_row(phase_label, artefact_type, "[red]FAIL[/red]", detail)
+                else:
+                    recommended_missing += 1
+                    table.add_row(phase_label, artefact_type, "[yellow]FAIL[/yellow]", detail)
+
+    console.print(table)
+    console.print()
+
+    if failures:
+        console.print(f"[bold red]{failures} required gate(s) failed.[/bold red]")
+    elif strict and recommended_missing:
+        console.print(f"[bold yellow]{recommended_missing} recommended artefact(s) missing (strict mode).[/bold yellow]")
+        raise typer.Exit(code=1)
+    elif recommended_missing:
+        console.print(f"[yellow]{recommended_missing} recommended artefact(s) missing (non-blocking).[/yellow]")
+    else:
+        console.print("[bold green]All ADM gates pass.[/bold green]")
+
+    if failures:
+        raise typer.Exit(code=1)
+
+
 @app.callback()
 def callback(ctx: typer.Context):
     """Show banner when no subcommand is provided."""
@@ -1159,6 +1322,87 @@ def version():
         if version_path.exists():
             version = version_path.read_text().strip()
     console.print(f"arckit {version}")
+
+
+@app.command()
+def strategy(
+    project: str = typer.Argument(
+        ".",
+        help="Project ID or path (e.g. '001', '.', or directory path)",
+    ),
+    horizon: str = typer.Option(
+        "3-year",
+        "--horizon",
+        help="Planning horizon: 2-year, 3-year (default), or 5-year",
+    ),
+    goal: str = typer.Option(
+        "traceability",
+        "--goal",
+        help="Primary goal: strategy, roadmap, backlog, or traceability (default: traceability)",
+    ),
+    plan: bool = typer.Option(
+        False,
+        "--plan",
+        help="Print the guided plan only (do not run anything)",
+    ),
+):
+    """Guided strategy umbrella — intake interview → strategy → roadmap → backlog → traceability.
+
+    Prints the guided plan for the strategy chain. The plan is the same one the
+    /arckit:strategy-umbrella plugin command presents; the CLI surfaces it so
+    the umbrella is discoverable from the terminal.
+    """
+    show_banner()
+    console.print("[bold]Strategy Umbrella[/bold] — guided chain: intake → strategy → roadmap → backlog → traceability\n")
+
+    horizon_days = {"2-year": 2, "3-year": 3, "5-year": 5}.get(horizon, 3)
+    goal_map = {
+        "strategy": ["strategy"],
+        "roadmap": ["strategy", "roadmap"],
+        "backlog": ["strategy", "roadmap", "backlog"],
+        "traceability": ["strategy", "roadmap", "backlog", "traceability"],
+    }
+    steps = goal_map.get(goal, goal_map["traceability"])
+
+    console.print(f"[bold]Project[/bold]: {project}")
+    console.print(f"[bold]Horizon[/bold]: {horizon} ({horizon_days} years)")
+    console.print(f"[bold]Goal[/bold]: {goal}")
+    console.print()
+
+    console.print("[bold]Step 0 — Intake interview[/bold]")
+    console.print("  Run the intake interview (per intake-instructions.md) to gather:")
+    console.print("  project identity, current stage, horizon, primary goal, traceability requirement")
+    console.print()
+
+    step_num = 0
+    for step in steps:
+        step_num += 1
+        step_info = {
+            "strategy": ("Strategy (STRAT)", "/arckit:strategy", "ARC-{P}-STRAT-v1.0.md", "PRIN + STKE (mandatory)"),
+            "roadmap": ("Phased Roadmap (ROAD)", "/arckit:roadmap", "ARC-{P}-ROAD-v1.0.md", "PRIN + STKE + STRAT (recommended)"),
+            "backlog": ("Backlog Items (BKLG)", "/arckit:backlog", "ARC-{P}-BKLG-v1.0.md", "ROAD + STRAT (recommended)"),
+            "traceability": ("Traceability Matrix (TRAC)", "/arckit:traceability", "ARC-{P}-TRAC-v1.0.md", "STRAT + ROAD + backlog (recommended)"),
+        }[step]
+        name, cmd, output, prereqs = step_info
+        console.print(f"[bold]Step {step_num} — {name}[/bold]")
+        console.print(f"  Command:   {cmd} <project ID>")
+        console.print(f"  Output:    {output}")
+        console.print(f"  Prereqs:   {prereqs}")
+        console.print()
+
+    console.print("[bold]Traceability chain[/bold]")
+    code_map = {"strategy": "STRAT", "roadmap": "ROAD", "backlog": "BKLG", "traceability": "TRAC"}
+    chain = ["PRIN + STKE"] + [code_map[s] for s in steps]
+    console.print("  " + " → ".join(chain))
+    console.print()
+
+    console.print("[bold]How to run[/bold]")
+    console.print("  1. Run the intake interview (the /arckit:strategy-umbrella plugin command)")
+    console.print("  2. Execute each step in order:")
+    for i, step in enumerate(steps, 1):
+        console.print(f"     {i}. /arckit:{step} <project ID>")
+    console.print()
+    console.print("[dim]The umbrella does not generate artifacts itself — it chains the existing commands.[/dim]")
 
 
 # ---------------------------------------------------------------------------

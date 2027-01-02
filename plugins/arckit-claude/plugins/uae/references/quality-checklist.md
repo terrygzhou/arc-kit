@@ -30,7 +30,9 @@ All artifacts must pass these 10 checks:
 
 ### ADR -- Architecture Decision Record
 
-- Decision status is set (Proposed, Accepted, Deprecated, Superseded)
+- Decision status is set (Proposed, Accepted, Deprecated, Superseded) and matches the lifecycle state
+- Lifecycle transitions are recorded (Proposed -> Accepted -> Superseded/Deprecated) with dates and rationale
+- Superseding ADRs link back to the ADR they supersede; superseded ADRs remain in place with updated status
 - Context, Decision, and Consequences sections are all present and substantive
 - Alternatives considered with pros/cons for each option
 - Links to related ADRs included if superseding or related
@@ -181,11 +183,31 @@ All artifacts must pass these 10 checks:
 - Dependencies between roadmap items shown
 - Success criteria defined for each phase or milestone
 
+### SROAD -- Strategy Roadmap
+
+- Strategic vision and investment envelope defined (single figure + CAPEX/OPEX split)
+- Strategic themes (3-5) each with objective, investment, initiatives, success criteria, principles alignment
+- Capability maturity progression table (baseline -> interim -> target by year)
+- Mermaid Gantt timeline with phases and governance gates (no <br/> in task names)
+- Mermaid dependency flowchart (no <br/> in edge labels)
+- Success metrics and KPIs with baseline and targets by year
+- Traceability to STRAT / ROAD / PRIN / STKE / BMM / SOBC / WARD / RISK
+
 ### STRAT -- Architecture Strategy
 
 - Current state and target state architecture defined
 - Gap analysis between current and target states
 - Recommended approach with rationale and alternatives considered
+
+### SPLN -- Strategy Plan
+
+- Vision and mission are explicit and traceable to stakeholder goals
+- Strategic pillars / objectives are defined with measurable outcomes
+- Portfolio alignment: each pillar maps to a product or capability
+- Prioritization: pillars/objectives carry priority and rationale
+- Roadmap linkage: each pillar traces to a roadmap phase or milestone
+- Risks and dependencies called out with mitigation
+- Governance: owner, review cadence, and decision rights defined
 
 ### DPIA -- Data Protection Impact Assessment
 

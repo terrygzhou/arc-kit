@@ -417,13 +417,33 @@ async def dispatch_tool(tool_call: dict, project_path: Path) -> str:
         raise ValueError(f"Unknown tool: {name}")
 
 
+def _confine_to_project(raw: str, project_path: Path) -> Path | None:
+    """Resolve ``raw`` against the project root, or ``None`` if it escapes.
+
+    The model drives these tools, and artifact/prompt content can nudge it,
+    so relative ``../`` segments, absolute paths outside the root, and
+    symlinks pointing out of the root are all treated as escapes. Absolute
+    paths *inside* the root are allowed. ``resolve()`` (non-strict) is safe
+    for paths that do not exist yet, e.g. a Write target.
+    """
+    candidate = Path(raw)
+    if not candidate.is_absolute():
+        candidate = project_path / candidate
+    try:
+        resolved_root = project_path.resolve()
+        resolved = candidate.resolve()
+    except (OSError, RuntimeError):
+        return None
+    return resolved if resolved.is_relative_to(resolved_root) else None
+
+
 def _tool_read(args: dict, project_path: Path) -> str:
     """Read a file and return its content."""
     if "path" not in args:
         return "Error: missing required argument 'path'"
-    filepath = Path(args["path"])
-    if not filepath.is_absolute():
-        filepath = project_path / filepath
+    filepath = _confine_to_project(args["path"], project_path)
+    if filepath is None:
+        return f"Error: path outside project root: {args['path']}"
     if not filepath.is_file():
         return f"Error: file not found: {filepath}"
     try:
@@ -438,9 +458,9 @@ def _tool_write(args: dict, project_path: Path) -> str:
         return "Error: missing required argument 'path'"
     if "content" not in args:
         return "Error: missing required argument 'content'"
-    filepath = Path(args["path"])
-    if not filepath.is_absolute():
-        filepath = project_path / filepath
+    filepath = _confine_to_project(args["path"], project_path)
+    if filepath is None:
+        return f"Error: path outside project root: {args['path']}"
     try:
         filepath.parent.mkdir(parents=True, exist_ok=True)
         filepath.write_text(args["content"], encoding="utf-8")
@@ -456,8 +476,12 @@ def _tool_glob(args: dict, project_path: Path) -> str:
     if "pattern" not in args:
         return "Error: missing required argument 'pattern'"
     pattern = args["pattern"]
-    root = args.get("root", str(project_path))
-    matches = glob_fn(pattern, root_dir=root, recursive=True)
+    if Path(pattern).is_absolute():
+        return "Error: pattern must be relative to the project root"
+    root = _confine_to_project(args.get("root", str(project_path)), project_path)
+    if root is None:
+        return f"Error: root outside project root: {args.get('root')}"
+    matches = glob_fn(pattern, root_dir=str(root), recursive=True)
     return json.dumps(matches)
 
 
