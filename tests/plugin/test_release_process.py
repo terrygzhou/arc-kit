@@ -62,6 +62,7 @@ EXPECTED_CLAUDE_MARKETPLACE_SOURCES = {
         "MIT",
     ),
     "arckit-repo": ("./plugins/repo", "plugins/arckit-repo", "MIT"),
+    "arckit-zachman": ("./plugins/zachman", "plugins/arckit-zachman", "MIT"),
 }
 
 PINNED_README_VERSION_PATTERNS = [

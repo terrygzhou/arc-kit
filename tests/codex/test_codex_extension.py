@@ -47,6 +47,7 @@ PLUGIN_COMMAND_DIRS = [
     REPO_ROOT / "plugins" / "arckit-oaa" / "commands",
     REPO_ROOT / "plugins" / "arckit-it4it" / "commands",
     REPO_ROOT / "plugins" / "arckit-agent-architecture" / "commands",
+    REPO_ROOT / "plugins" / "arckit-zachman" / "commands",
 ]
 CODEX_ROOT = REPO_ROOT / "extensions" / "arckit-codex"
 CODEX_SKILLS = CODEX_ROOT / "skills"

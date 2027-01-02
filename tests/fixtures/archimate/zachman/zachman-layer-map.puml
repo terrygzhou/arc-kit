@@ -1,0 +1,36 @@
+@startuml
+title Zachman interrogatives projected onto ArchiMate layers (ArcKit fixture)
+!include <archimate/Archimate>
+
+' One element per Zachman interrogative, stereotyped into its primary
+' ArchiMate family (see plugins/arckit-zachman/references/zachman-reference.md).
+' Realization edges point concrete -> abstract, down the layer stack.
+
+LAYOUT_TOP_DOWN()
+
+Motivation_Goal(why, "Why - Motivation (goals, drivers, constraints)")
+Business_Process(how, "How - Function (processes, services)")
+Business_Actor(who, "Who - People (actors, roles, responsibility)")
+Application_DataObject(what, "What - Data (data objects, information)")
+Technology_Node(where, "Where - Network (nodes, topology, distribution)")
+Implementation_Event(when, "When - Time (events, sequence, cadence)")
+
+Rel_Realization(how, why, "motivates")
+Rel_Realization(who, why, "accounts for")
+Rel_Realization(what, how, "realized by")
+Rel_Realization(where, what, "hosts")
+Rel_Triggering(when, how, "triggers")
+
+' Placement only: keep the layer stack in interrogative->layer order.
+Lay_D(why, how)
+Lay_D(why, who)
+Lay_D(how, what)
+Lay_D(who, what)
+Lay_D(what, where)
+Lay_D(where, when)
+
+legend bottom
+Zachman 6 x 6 taxonomy projected onto ArchiMate layers. One element per interrogative; the 36 cells live in the ZACH coverage matrix.
+endlegend
+
+@enduml

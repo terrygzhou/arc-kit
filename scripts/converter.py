@@ -254,6 +254,7 @@ PLUGIN_SOURCES = [
     "plugins/arckit-oaa",
     "plugins/arckit-it4it",
     "plugins/arckit-agent-architecture",
+    "plugins/arckit-zachman",
     "plugins/arckit-claude",  # core last
 ]
 # Intentionally EXCLUDED from PLUGIN_SOURCES (Claude Code only, not converted):
