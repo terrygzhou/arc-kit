@@ -1,0 +1,69 @@
+recipe: zachman-full
+schema_version: 1
+description: >
+  Zachman Framework 6 x 6 taxonomy, one interrogative at a time: the
+  framework overview (ZACH) followed by the six interrogative artefacts
+  (ZWHA / ZHOW / ZWHR / ZWHO / ZWHEN / ZWHY), each covering all six
+  perspectives as a PlantUML ArchiMate view. Zachman is a taxonomy, not a
+  process — the order below is a suggested starting order (What before How),
+  not a dependency chain; each interrogative may be run independently.
+
+defaults:
+  version: "1.0"
+
+post_build_hooks:
+  - skill: arckit:health
+    args: ""
+  - skill: arckit:traceability
+    args: ""
+  - skill: arckit:pages
+    args: ""
+
+targets:
+  - id: PRIN
+    skill: arckit:principles
+    args: ""
+    output: { project: "000-global", type: PRIN }
+    deps: []
+
+  - id: ZACH
+    skill: arckit-zachman:zachman
+    args: "{NAME}"
+    output: { project: "{P}-{NAME}", type: ZACH }
+    deps: [PRIN]
+
+  - id: ZWHA
+    skill: arckit-zachman:zachman-what
+    args: "{NAME}"
+    output: { project: "{P}-{NAME}", type: ZWHA }
+    deps: [PRIN]
+
+  - id: ZHOW
+    skill: arckit-zachman:zachman-how
+    args: "{NAME}"
+    output: { project: "{P}-{NAME}", type: ZHOW }
+    deps: [PRIN, ZWHA]
+
+  - id: ZWHR
+    skill: arckit-zachman:zachman-where
+    args: "{NAME}"
+    output: { project: "{P}-{NAME}", type: ZWHR }
+    deps: [PRIN]
+
+  - id: ZWHO
+    skill: arckit-zachman:zachman-who
+    args: "{NAME}"
+    output: { project: "{P}-{NAME}", type: ZWHO }
+    deps: [PRIN]
+
+  - id: ZWHEN
+    skill: arckit-zachman:zachman-when
+    args: "{NAME}"
+    output: { project: "{P}-{NAME}", type: ZWHEN }
+    deps: [PRIN]
+
+  - id: ZWHY
+    skill: arckit-zachman:zachman-why
+    args: "{NAME}"
+    output: { project: "{P}-{NAME}", type: ZWHY }
+    deps: [PRIN]

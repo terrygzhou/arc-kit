@@ -19,7 +19,7 @@ ArcKit is a toolkit for enterprise architects that transforms architecture gover
 - 🔧 ServiceNow service management design
 - 🔗 Maintaining requirements traceability
 - 📎 Citation traceability for external documents (inline `[DOC-CN]` markers with source quotes)
-- 🏢 Open group standards governance — first-class **TOGAF ADM**, **Open Architecture Alliance (O-AA)**, and **IT4IT** (`arckit-it4it`) command sets shipped as dedicated community plugins
+- 🏢 Open group standards governance — first-class **TOGAF ADM**, **Open Architecture Alliance (O-AA)**, **IT4IT** (`arckit-it4it`), and **Zachman Framework** (`arckit-zachman`) command sets shipped as dedicated community plugins
 
 ---
 
@@ -28,7 +28,7 @@ ArcKit is a toolkit for enterprise architects that transforms architecture gover
 ArcKit is a fork of the original [tractorjuice/arc-kit](https://github.com/tractorjuice/arc-kit), which we build on and extend. Our fork diverges from upstream along four deliberate axes:
 
 - **User intake control flow** – guided workflows that actively *interview* the user, driving enterprise architecture planning and delivery through structured, conversational intake (ask-always questions with provenance-persisted answers) rather than passive template-filling. The interview is the control flow: it decides what gets generated, and it is never silently skipped.
-- **Open group standards commands** – first-class, standards-aligned command sets shipped as dedicated plugins: **TOGAF ADM** (`arckit-togaf-adm`), the **Open Architecture Alliance** (`arckit-oaa`), and **IT4IT** (`arckit-it4it`), so governance artefacts map to publicly defined frameworks (Open Group / OAA standards) instead of a single bespoke method.
+- **Open group standards commands** – first-class, standards-aligned command sets shipped as dedicated plugins: **TOGAF ADM** (`arckit-togaf-adm`), the **Open Architecture Alliance** (`arckit-oaa`), **IT4IT** (`arckit-it4it`), and the **Zachman Framework** (`arckit-zachman`), so governance artefacts map to publicly defined frameworks (Open Group / OAA / Zachman) instead of a single bespoke method.
 - **BYO LLM** – Bring-Your-Own-LLM support: `arckit build` recipes run against any local or remote OpenAI-compatible endpoint, decoupling the toolkit from any one model or vendor.
 - **ArchiMate standard adoption** – architecture views expressed in the open **ArchiMate** standard (PlantUML-ArchiMate notation with pinned standard-library includes and self-contained SVG delivery), alongside the existing Mermaid diagrams — not just vendor or ad-hoc notations.
 
@@ -325,6 +325,28 @@ Open Group IT4IT Standard v3.1 (S261) — the reference architecture for managin
 **Evidence tools:** `it4it_check_value_stream`, `it4it_check_component_trace` — deterministic value-stream and component-traceability checks exposed by the arckit-mcp server
 
 IT4IT is S261 — a snapshot, not an approved standard. Artefacts reference it, they do not claim conformance.
+
+---
+
+## Zachman Framework Overlay (`arckit-zachman`) [COMMUNITY]
+
+The Zachman Framework (John A. Zachman, 1987/1992) — the 6 × 6 taxonomy that classifies architecture descriptions by six interrogatives (What / How / Where / Who / When / Why) crossed with six perspectives (Scope, Business Model, System Model, Technology Model, Detailed Representation, Functional / Operational). Seven commands: an umbrella 6 × 6 coverage matrix plus one artefact per interrogative, each covering all six perspectives and rendered as a PlantUML-ArchiMate view (pinned `!include <archimate/Archimate>`, self-contained `.svg` delivery).
+
+| Command | Doc Type | Interrogative | ArchiMate family |
+|---------|----------|---------------|------------------|
+| `/arckit:zachman` | `ZACH` | — (all six) | Layer map: one element per interrogative |
+| `/arckit:zachman-what` | `ZWHA` | What (Data) | Application / Business data |
+| `/arckit:zachman-how` | `ZHOW` | How (Function) | Business / Application behaviour |
+| `/arckit:zachman-where` | `ZWHR` | Where (Network) | Technology / Physical |
+| `/arckit:zachman-who` | `ZWHO` | Who (People) | Business organisation / Motivation |
+| `/arckit:zachman-when` | `ZWHEN` | When (Time) | Implementation / events |
+| `/arckit:zachman-why` | `ZWHY` | Why (Motivation) | Motivation / Strategy |
+
+**Install:** `claude plugin install arckit arckit-zachman`
+**Recipe:** `zachman-full` — framework overview, then the six interrogatives
+**Requires:** `arckit` core plugin
+
+Zachman is a taxonomy, not a method: there is no prescribed order, and every artefact carries a Perspective Coverage table (Populated / Deferred / TBD) so the undescribed stays visible.
 
 ---
 

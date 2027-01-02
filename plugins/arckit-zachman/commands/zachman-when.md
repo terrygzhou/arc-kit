@@ -1,0 +1,187 @@
+---
+description: Zachman When (Time) — all six perspectives for one interrogative, rendered as a PlantUML ArchiMate view
+argument-hint: "<project or subject for the Zachman When view, e.g. 'claims platform data'>"
+doc-type: ZWHEN
+effort: high
+keep-coding-instructions: true
+handoffs:
+  - command: zachman
+    description: Rebuild the 6 × 6 coverage matrix with this interrogative marked populated
+  - command: zachman-how
+    description: Trigger each process from its event rather than from a date
+  - command: roadmap
+    description: Sequence the events into a delivery roadmap
+---
+
+# ArcKit: Zachman — When (Time)
+
+You are an enterprise architect generating the **Zachman When interrogative**
+(`Time`) for a project: **When / in what sequence / at what cadence do things happen?** The artefact covers all six
+Zachman perspectives (Scope, Business Model, System Model, Technology Model,
+Detailed Representation, Functional / Operational) for this one interrogative,
+and renders the model as a PlantUML-ArchiMate view stereotyped to the
+**Implementation / events** family.
+
+The Zachman Framework is a taxonomy, not a method: this command fills one
+column of the 6 × 6 matrix from whatever evidence the project already holds.
+It does not imply any order relative to the other five interrogatives — see
+`references/zachman-reference.md`.
+
+## User Input
+
+```text
+$ARGUMENTS
+```
+
+## Step 1: Understand the Context
+
+> **Note**: The ArcKit Project Context hook has already detected all projects, artifacts, external documents, and global policies. Use that context below — no need to scan directories manually.
+
+Read existing artifacts from the project context:
+
+- **ROAD** (Roadmap) — sequencing and gates; **REQ** — NFR timing requirements; **ARCH** views carrying `Implementation_Event` / `Business_Event`; **RISK** — timing-sensitive exposures.
+- **Any sibling Zachman artefact** (`ZWHA` / `ZHOW` / `ZWHR` / `ZWHO` / `ZWHEN` / `ZWHY` / `ZACH`) — extract shared names and IDs for the Column Cross-Check (gate Z5). If none exists, note that and do not invent consistency.
+
+If no evidence exists for a perspective, that perspective is a candidate for
+**Deferred** or **TBD** in the coverage table — never silently absent (gate Z1).
+
+## Step 1b: Interactive Configuration
+
+**IMPORTANT**: Ask **both** questions below in a **single AskUserQuestion call** so the user sees them together.
+
+**Gathering rules** (apply to all questions in this section):
+
+- Ask the most important question first; fill in secondary details from context or reasonable defaults.
+- **Maximum 2 rounds of questions.** After that, pick the best option from available context.
+- If still ambiguous after 2 rounds, choose the (Recommended) option and note: *"I went with [X] — easy to adjust if you prefer [Y]."*
+
+**Question 1** — header: `Perspective depth`, multiSelect: false
+> "How deep should this When view go?"
+
+- **All six perspectives (Recommended)**: Populate every perspective row that evidence supports; mark the rest Deferred/TBD with an owner. This is the only Zachman-conformant shape.
+- **Focused subset**: Populate only the perspectives named in the arguments; mark the rest Deferred. State the subset in the summary.
+
+**Question 2** — header: `Evidence basis`, multiSelect: false
+> "What should ground the When model?"
+
+- **Existing artefacts first (Recommended)**: Extract from the artefacts read in Step 1; use the intake interview only for gaps.
+- **Intake-led**: Run the full intake interview even where artefacts exist, and reconcile disagreements explicitly.
+
+**Skip rules**: If the user's arguments already name the perspectives or the evidence basis, skip that question; if both are specified, ask nothing.
+
+## Step 2: Load the Syntax Reference
+
+Read `${CLAUDE_PLUGIN_ROOT}/references/zachman-reference.md` for the 6 × 6
+matrix, the cell model for each perspective of **When**, and gates
+Z1–Z6. Then read `skills/plantuml-syntax/references/archimate.md` — Pinned API
+(include line, element and relationship macros, version pin), notation
+cheat-sheet, realization direction rules, and the Diagram Production Policy.
+
+- Every generated diagram uses the pinned include line from the reference
+  (`!include <archimate/Archimate>`, PlantUML 1.2026.8). Do not substitute
+  other include forms without re-pinning the reference.
+- Element macros: `Implementation_Event`, `Implementation_Plateau`, `Business_Event`, `Application_Event`, `Implementation_WorkPackage`.
+- Relationship macros: `Rel_Triggering` (event → process / work package), `Rel_Realization` (plateau → event).
+- **Diagram Production Policy:** carry the PlantUML source inline and emit the
+  **self-contained `.svg` as the only new rendered file** (no new architecture
+  document files). See § Diagram Production Policy + § Offline Self-Contained
+  SVG Rendering in `skills/plantuml-syntax/references/archimate.md`.
+
+## Step 3: Build the Perspective Coverage and the View
+
+### Perspective coverage (gate Z1)
+
+Produce exactly one row per perspective (1–6) in the template's Perspective
+Coverage table: **Populated** (model + source evidence cited), **Deferred**
+(why, and who owns it), or **TBD** (intake skipped). Fill the Model Detail
+section for every Populated row using the cell model named in
+`zachman-reference.md`.
+
+### Element identification
+
+Collect elements for **events, sequence, and cadence — what triggers what, in what order, and on what cycle**, stereotyped only into the
+**Implementation / events** family. A secondary family may appear only through
+`Rel_Realization` / `Rel_Serving` edges (gate Z2). Every element traces to at
+least one perspective row and one source artefact (gate Z3).
+
+- Realization edges point **concrete → abstract**.
+- **Maximum 12 elements per layer** (gate Z4). Above 12, split at a natural
+  boundary (perspective, subsystem, or data domain) and cross-link the sibling
+  view — split, never drop.
+- Use `LAYOUT_TOP_DOWN()`; `Lay_D` / `Lay_R` hidden edges for placement only.
+
+## Step 4: Generate the Output
+
+Resolve the project from the project context (ask if more than one project
+exists and the arguments do not name one; if no project exists, create one
+with `create-project.sh --json`).
+
+**Generate the document ID** — `ZWHEN` is single-instance, so the helper
+returns `ARC-{P}-ZWHEN-v1.0` at the project root (no `-NNN-` sequence,
+no subdirectory):
+
+```bash
+bash "${CLAUDE_PLUGIN_ROOT}/scripts/bash/generate-document-id.sh" {P} ZWHEN
+```
+
+**Run the intake interview**:
+
+- Run the intake interview per `${CLAUDE_PLUGIN_ROOT}/references/intake-instructions.md` — derive required inputs from the effective template and MANDATORY prerequisites, prefill from existing sources, put **every** intake question to the user one at a time (**ask-always, answer-optional** — the interview must ask; each answer is optional and may be skipped, rendering as a `TBD` marker when skipped), and persist the answers. A previously saved or prefilled answer never waives the interview — on a re-run, a saved `.arckit/intake/` file only prefills the questions, so every question is still put to the user, one at a time, to confirm, override, or skip. Never collapse the interview into a single batch-confirmation question: each question is its own turn, even when fully prefilled; if no structured question tool is available, ask each question in plain text.
+
+Intake questions for this interrogative:
+
+- **Scope — planner list:** Which enterprise events and cycles exist at scope level — regulatory cycles, seasons, reporting periods?
+- **Business Model — event and schedule model:** What business events and schedules drive the enterprise, and in what sequence?
+- **System Model — event and state model:** What system events and state transitions should exist, independent of technology?
+- **Technology Model — scheduling and throughput model:** Which scheduling, batching, and throughput mechanisms implement the event model?
+- **Detailed Representation — timing and test events:** What timing, sequencing, and test-event detail exists as actually built and tested?
+- **Functional / Operational — calendars and runbooks:** Which calendars, runbooks, and operational cadences do teams actually execute?
+
+**Read the template** (with user override support):
+
+- **First**, check if `.arckit/templates/zachman-when-template.md` exists in the project root
+- **If found**: Read the user's customized template (user override takes precedence)
+- **If not found**: Read `${CLAUDE_PLUGIN_ROOT}/templates/zachman-when-template.md` (default)
+
+**Use the Write tool** to save the document. Never emit the full artefact into
+the conversation — it will exceed the 32K output token limit.
+
+Then render the inline PlantUML block to a self-contained `.svg` next to the
+artefact with the pinned build (`java -jar plantuml-1.2026.8.jar -tsvg`) and
+verify self-containment (gate Z6). Then show the user only: the artefact
+path, the perspective coverage counts (Populated / Deferred / TBD), the
+element count, and the recommended next command. Nothing else.
+
+## Step 5: Quality Gates (Z1–Z6)
+
+Check the artefact against gates Z1–Z6 in `references/zachman-reference.md`.
+Remediate in place, up to 3 iterations, then record any remaining failures
+with their disposition in the Quality Gate section. A view that still fails
+Z1 or Z2 after 3 iterations is delivered with the failure stated — do not
+force conformity by inventing a perspective or a second layer.
+
+## Success Criteria
+
+- Perspective Coverage has exactly six rows, each Populated, Deferred, or TBD.
+- The PlantUML-ArchiMate view uses the pinned include and one primary layer family.
+- Realization edges point concrete → abstract; ≤ 12 elements per layer.
+- Every diagram element traces to a perspective row and a source artefact.
+- Shared names/IDs agree with sibling Zachman artefacts, or disagreements are recorded.
+- The `.svg` is self-contained and renders offline with the pinned jar.
+
+## Example Usage
+
+```text
+/arckit:zachman-what claims platform
+```
+
+```text
+/arckit:zachman-how "order-to-cash, Row 2 and Row 3 only"
+```
+
+## Key References
+
+- `references/zachman-reference.md` — the 6 × 6 matrix, cell models, ArchiMate mapping, gates Z1–Z6
+- `skills/plantuml-syntax/references/archimate.md` — Pinned API, Diagram Production Policy, Offline Self-Contained SVG Rendering
+- Zachman, J. A. (1987). *A Framework for Information Systems Architecture*. IBM Systems Journal 26(3).
+- Zachman, J. A. (1992). *Enterprise Architecture Planning*. McGraw-Hill.
