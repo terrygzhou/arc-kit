@@ -5,11 +5,15 @@
 ArcKit's method-shaped frameworks (TOGAF ADM, OAA, IT4IT) prescribe an
 order of work, but none answers the prior classificatory question: which
 kinds of architecture description exist at all, and which are still
-missing? The Zachman Framework (Zachman, 1987/1992) is that taxonomy —
-six interrogatives (What, How, Where, Who, When, Why) crossed with six
-perspectives (Scope, Business Model, System Model, Technology Model,
-Detailed Representation, Functional/Operational) — 36 cells. It is a
-taxonomy, not a method: it prescribes no sequence. EYWA-451 adds it as
+missing? The Zachman Framework is that taxonomy — six interrogatives (What,
+How, Where, Who, When, Why) crossed with six perspectives (Scope,
+Business Model, System Model, Technology Model, Detailed
+Representation, Functional/Operational) — 36 cells. It is a taxonomy,
+not a method: it prescribes no sequence. The 6 × 6 form is the
+current (v3.0) form: Zachman (1987) published 5 rows × 3
+interrogatives, Sowa & Zachman (1992) extended it to 5 × 6, and the
+sixth row (Functioning Enterprise / Instantiation) was added later
+(US-11 / FR-26; SRS §13 cross-check). EYWA-451 adds it as
 generated, first-class artefacts so a gap shows up as a named, empty cell
 instead of an unasked question. The implementation already shipped in
 commit `f8d7e27e`; this change ratifies it with the SRS

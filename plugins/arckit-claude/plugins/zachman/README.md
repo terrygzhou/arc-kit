@@ -31,8 +31,13 @@ self-contained SVG) are defined in
 `references/zachman-reference.md`.
 
 **Official sources:** Zachman, J. A. (1987). *A Framework for Information
-Systems Architecture*. IBM Systems Journal 26(3). · Zachman, J. A. (1992).
-*Enterprise Architecture Planning*. McGraw-Hill.
+Systems Architecture*. IBM Systems Journal 26(3). · Sowa, J. F. & Zachman,
+J. A. (1992). *Extending and Formalizing the Framework for Information
+Systems Architecture*. IBM Systems Journal 31(3). · Zachman, J. A. (2008).
+*The Zachman Framework: The Official Concise Definition*
+(ZACHMAN-01-2008-001). The 6 × 6 form is the current (v3.0) form: 1987
+published 5 rows × 3 interrogatives, 1992 extended it to 5 × 6, and the
+sixth row (Functioning Enterprise / Instantiation) was added later.
 
 ## Requires arckit core plugin
 

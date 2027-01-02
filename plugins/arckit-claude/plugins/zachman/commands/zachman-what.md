@@ -197,4 +197,5 @@ force conformity by inventing a perspective or a second layer.
 - `references/zachman-reference.md` — the 6 × 6 matrix, cell models, ArchiMate mapping, gates Z1–Z6
 - `skills/plantuml-syntax/references/archimate.md` — Pinned API, Diagram Production Policy, Offline Self-Contained SVG Rendering
 - Zachman, J. A. (1987). *A Framework for Information Systems Architecture*. IBM Systems Journal 26(3).
-- Zachman, J. A. (1992). *Enterprise Architecture Planning*. McGraw-Hill.
+- Sowa, J. F. & Zachman, J. A. (1992). *Extending and Formalizing the Framework for Information Systems Architecture*. IBM Systems Journal 31(3).
+- Zachman, J. A. (2008). *The Zachman Framework: The Official Concise Definition* (ZACHMAN-01-2008-001).

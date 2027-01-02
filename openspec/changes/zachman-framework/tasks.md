@@ -8,7 +8,8 @@ change). Remaining tasks are the gates, not new code.
 - [x] 1.1 Plugin scaffold: manifest, VERSION, README, CHANGELOG, 7 commands, 7 templates, 5 references, recipe — `plugins/arckit-zachman/`
 - [x] 1.2 Registry: `doc-types.mjs` (7 single-instance codes), `pages.md` allow-list, marketplace, converter/sync/push lists, Codex `PLUGIN_COMMAND_DIRS`
 - [x] 1.3 Nested mirror under `plugins/arckit-claude/plugins/zachman/` (generated)
-- [x] 1.4 Conformance suite (44 tests, now 58 with per-cell diagram tests) + rendered `tests/fixtures/archimate/zachman/` fixture
+- [x] 1.4 Conformance suite (44 tests, now 66 with per-cell diagram + official-source tests) + rendered `tests/fixtures/archimate/zachman/` fixture
+- [x] 1.7 Official-source cross-check (US-11 / FR-26, D-10): SRS §13 cell-by-cell verdict, reference dual row naming + source basis, command citations (Sowa & Zachman 1992, Zachman 2008) — 2027-01-02 revision, awaiting SRS approval
 - [x] 1.6 Per-cell diagrams (US-10 / FR-21…FR-25, D-9): six cell-diagram sections per interrogative template, commands, reference § Cell diagrams, umbrella FR-24 link rule — 2027-01-02 revision, awaiting SRS approval
 - [x] 1.5 SRS + Architecture Solution + test cases (`docs/sdlc/EYWA-451-{srs,design,test-cases}.md`)
 

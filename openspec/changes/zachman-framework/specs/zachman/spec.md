@@ -70,6 +70,24 @@ inline PlantUML retained as source of truth (FR-25).
 - **THEN** each Populated cell links to its cell-diagram section and
   Deferred/TBD/Not started cells show disposition only (AC-10.4)
 
+### Requirement: Official-source fidelity (US-11)
+Each perspective row SHALL be named by its legacy label and, in the
+reference and SRS §13, by its official reification transformation
+(Identification, Definition, Representation, Specification,
+Configuration, Instantiation), with the Sowa & Zachman (1992)
+audience for rows 1–5 and Row 6 identified as the later Functioning
+Enterprise / Instantiation addition (FR-26). The cell catalogue SHALL
+be anchored to Sowa & Zachman (1992) for rows 1–5 and to the v3.0
+Instantiation addition for Row 6, with ArcKit extensions marked as
+ArcKit's.
+
+#### Scenario: reference carries the official names and chronology
+- **WHEN** the reference is inspected
+- **THEN** all six reification transformations are named, Zachman
+  (1987), Sowa & Zachman (1992), and Zachman (2008) are cited, and
+  the chronology (1987: 5 × 3, 1992: 5 × 6, Row 6 later) is stated
+  (AC-11.1)
+
 ### Requirement: Quality gates and single-instance artefacts (US-8)
 Every artefact SHALL record gates Z1–Z6 (FR-16), every diagram element
 SHALL trace to at least one perspective row and one source artefact or

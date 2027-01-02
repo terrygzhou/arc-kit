@@ -1,7 +1,7 @@
 # EYWA-451 — Zachman Framework: Architecture Solution (HLD / LLD / Task Plan)
 
 - **Issue:** EYWA-451 — "Add Zachman enterprise architecture framework with plantUML-based archimate style"
-- **Status:** DRAFT — drafted with the SRS; confirm at `design_review` after Terry approves the SRS. Revised 2027-01-02 for the per-cell diagramming requirement (SRS US-10 / FR-21…FR-25, decision D-9) — templates, commands, reference, and conformance tests updated in the same revision; still awaiting SRS approval.
+- **Status:** DRAFT — drafted with the SRS; confirm at `design_review` after Terry approves the SRS. Revised 2027-01-02 for the per-cell diagramming requirement (SRS US-10 / FR-21…FR-25, decision D-9) — templates, commands, reference, and conformance tests updated in the same revision; still awaiting SRS approval. Revised again 2027-01-02 for the official-document cross-check (SRS US-11 / FR-26, decision D-10) — reference dual row naming, command citations, and SRS §13 verdict table; still awaiting SRS approval.
 - **Spec:** `docs/sdlc/EYWA-451-srs.md` (US / FR / AC IDs below are the SRS IDs — unchanged)
 - **Baseline:** commit `f8d7e27e` already implements the feature; this document records the design decisions that implementation embodies, maps every FR/AC to its files and tests, and plans the remaining verification work. Where the shipped code and this plan differ, the plan wins at design review and the code is adjusted — not the other way round.
 - **Verified on 2027-01-02:** `tests/plugin/test_zachman_conformance.py` — 58 passed (44 baseline + 14 per-cell diagram tests); `scripts/check-doc-type-registry.py` — OK (184 codes); `scripts/sync-claude-plugin-layout.py --check` — in sync; `scripts/check-multi-instance-parity.py` — OK. See §7 for the two pre-existing non-Zachman failures and the unregenerated-`extensions/` state.
@@ -51,6 +51,7 @@ flowchart LR
 | D-7 | **Recipe order is suggested, not a dependency chain.** Only `ZHOW` depends on `ZWHA` (How reads What); everything else depends only on `PRIN`. | Zachman is a taxonomy (NFR-3). Rejected: a full chain ZACH → ZWHA → … → ZWHY, which would imply a method. |
 | D-8 | **Intake is ask-always, answer-optional, one question at a time; skipped questions render TBD.** | This is how NFR-5 ("no silent gaps") is enforced at runtime rather than by convention. A saved/prefilled answer never waives re-asking. |
 | D-9 | **One cell diagram per cell, replacing the single merged column view.** Each interrogative template carries exactly six cell-diagram sections (one per perspective), titled with interrogative + perspective + canonical cell model; Populated cells model only their cell, Deferred/TBD cells carry no model elements, only their disposition. Each Populated cell diagram renders to its own `<artefact-base>-cell-{row}.svg`; the umbrella links each Populated cell to its cell-diagram section. | A merged column view hides the abstraction differences Zachman exists to expose (the reference's "one cell, six perspectives merged" anti-pattern). Per-cell diagrams make FR-21…FR-25 statically testable (six `plantuml` blocks, cell-specific tokens) without a renderer. Rejected: one view per interrogative (previous shape) and one shared `.svg` per artefact. |
+| D-10 | **Dual row naming, legacy labels kept.** Templates/commands keep the legacy perspective labels (Scope … Functional/Operational); the reference and SRS §13 add the official reification names (Identification … Instantiation) and the 1992 audiences, with the cell catalogue anchored to Sowa & Zachman (1992) for rows 1–5 and the v3.0 Instantiation addition for Row 6. | Cross-checked 2027-01-02 against the official documents: the 6 × 6 form is v3.0, not 1987 (5 × 3) or 1992 (5 × 6), and the 1992 Who/When/Why cell names were "suggestive, but not definitive" — so ArcKit glosses are kept as canonical (FR-26) and marked as ArcKit's where they extend 1992. Rejected: renaming every template heading to reification terms (would churn the conformance tests for no behaviour change) and citing only "1987/1992" as if the 6 × 6 form were original. |
 
 ### 1.3 Data / artefact flow
 
@@ -164,6 +165,7 @@ their automated half is the primary-family macro assertions in
 | FR-23, AC-10.3 | Primary-family table + per-cell ≤12/trace rules in commands, reference gates Z2–Z4 | `test_reference_covers_full_matrix`, `test_interrogative_command_has_six_cell_diagrams` (×6) + inspection |
 | FR-24, AC-10.4 | Umbrella template + `commands/zachman.md` Step 3 (Populated → cell-diagram link) | `test_umbrella_template_links_populated_cells_to_cell_diagrams` |
 | FR-25, AC-10.5 | Per-cell render clause in every interrogative template/command; `-cell-{row}.svg` naming in reference | `test_interrogative_template_has_six_cell_diagrams`, `test_reference_has_cell_diagram_section` |
+| FR-26, AC-11.1 | Dual row naming + chronology in `references/zachman-reference.md` (and SRS §13); Sowa & Zachman (1992) + Zachman (2008) citations in every command | `test_reference_cites_official_sources` |
 | NFR-1, NFR-2 | Pinned include + `-tsvg` + `LAYOUT_TOP_DOWN` + ≤12-per-cell-diagram rule in every command/template | `test_command_intake_and_svg_clauses`, `test_template_shell`, `test_fixture_svg_self_contained_and_stacked` |
 | NFR-4 | Marketplace entry, manifest, converter/sync/push lists | `test_marketplace_entry`, `test_manifest_shape` |
 
@@ -181,6 +183,12 @@ their automated half is the primary-family macro assertions in
   Step 3 / render / Success Criteria, reference § Cell diagrams, umbrella
   FR-24 link rule, 14 new conformance tests (58 total). Awaiting SRS
   approval, like the rest of the plan.
+- [x] **Official-source cross-check (this revision, D-10):** SRS §13
+  cell-by-cell verdict against Sowa & Zachman (1992) Figure 6 /
+  Tables 2–4 and Zachman (2008); reference dual row naming (legacy +
+  reification) and source basis; Sowa & Zachman (1992) + Zachman (2008)
+  citations in all seven commands and the README; 8 new conformance
+  tests (66 total). Awaiting SRS approval, like the rest of the plan.
 
 ### 4.2 Remaining tasks (design_review → build → verify)
 
@@ -206,7 +214,7 @@ their automated half is the primary-family macro assertions in
   near-duplicate interrogative templates stay self-contained.
   Record any change as a one-line edit to §1.2, not a rewrite.
 - [ ] **T-5 — Verify step.** Run `docs/sdlc/EYWA-451-test-cases.md`
-  TC-US1-01 … TC-US10-05 against the shipped files, set each Status from
+  TC-US1-01 … TC-US11-01 against the shipped files, set each Status from
   the actual run, and advance to `in_review` only when every Must TC
   passes. The Inspection ACs (AC-2.2 … AC-7.2, AC-10.3) are signed off by
   reading the command's macro list against the reference table.

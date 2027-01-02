@@ -3,7 +3,7 @@
 ## Software Requirements Specification (SRS)
 
 - **Issue:** EYWA-451 — "Add Zachman enterprise architecture framework with plantUML-based archimate style"
-- **Status:** DRAFT — awaiting Terry's approval (Specify + Plan step; do not advance to `design_review` until approved). Revised 2027-01-02 per Terry's comment on the triggering thread: diagramming requirement for each cell (US-10, FR-21…FR-25, AC-10.1…AC-10.5); existing FR/AC IDs unchanged, family FRs (FR-5/7/9/11/13/15) now read per cell diagram.
+- **Status:** DRAFT — awaiting Terry's approval (Specify + Plan step; do not advance to `design_review` until approved). Revised 2027-01-02 per Terry's comment on the triggering thread: diagramming requirement for each cell (US-10, FR-21…FR-25, AC-10.1…AC-10.5); existing FR/AC IDs unchanged, family FRs (FR-5/7/9/11/13/15) now read per cell diagram. Revised again 2027-01-02 per Terry's "cross check and research zachman framework official documents": chronology corrected (1987 = 5 rows × 3 interrogatives, 1992 = 5 × 6, sixth row added later — §1, §13), official reification row names added alongside the legacy labels (FR-26, AC-11.1, US-11), and the 6 × 6 cell catalogue verified cell-by-cell against Sowa & Zachman (1992) and Zachman (2008) (§13). Existing FR/AC IDs unchanged.
 - **Author:** Enterprise Architect (on behalf of Terry)
 - **Date:** 2027-01-02
 - **Baseline implementation:** commit `f8d7e27e` on branch `agent/enterprise-architect/eywa-451` (shipped ahead of this SRS; this document ratifies and pins what was built, and flags the decisions still to confirm at design review — see `docs/sdlc/EYWA-451-design.md`)
@@ -20,13 +20,25 @@ while nobody has ever written down, for example, who is responsible for a
 data object at scope level, or what events drive a process at operational
 level. The gaps are invisible precisely because no shared taxonomy names them.
 
-The Zachman Framework (Zachman, 1987/1992) is that taxonomy: six
-interrogatives (What, How, Where, Who, When, Why) crossed with six
-perspectives (Scope, Business Model, System Model, Technology Model,
-Detailed Representation, Functional/Operational) — 36 cells. It is a
+The Zachman Framework is that taxonomy: six interrogatives (What, How,
+Where, Who, When, Why) crossed with six perspectives — 36 cells. It is a
 classification, not a method: it prescribes no sequence. ArcKit needs the
 taxonomy as first-class, generated artefacts so a gap shows up as a named,
 empty cell instead of an unasked question.
+
+The 6 × 6 form is the *current* (v3.0) form, not the original. Zachman
+(1987) published 5 rows × 3 interrogatives (What/How/Where — 15 cells);
+Sowa & Zachman (1992) extended it to 5 rows × 6 interrogatives (30
+cells); the sixth row (Functioning Enterprise / Instantiation) was added
+later. The perspective rows carry two official names: the legacy labels
+used throughout this SRS (Scope, Business Model, System Model,
+Technology Model, Detailed Representation, Functional/Operational) and
+the reification transformations of Zachman's 2008 concise definition
+(Identification, Definition, Representation, Specification,
+Configuration, Instantiation). The full cross-check against the official
+documents — chronology, audiences, and a cell-by-cell verdict for the
+6 × 6 catalogue — is §13; FR-26 pins the dual naming so no artefact
+needs to choose between them.
 
 ## 2. Solution description (WHAT only)
 
@@ -51,15 +63,15 @@ rendering are built is the Architecture Solution's concern
 
 ## 3. Personas / audiences
 
-| Audience | Zachman perspective | What they need from this feature |
-|----------|--------------------|----------------------------------|
-| Enterprise Planner | 1. Scope | An inventory of things, functions, places, roles, events, and goals the enterprise must track — before any system is designed. |
-| Business Owner / Manager | 2. Business Model | Conceptual models: what the business does, what data means, who is responsible, what motivates it. |
-| System Designer / Architect | 3. System Model | System-independent logical models and rationale, traceable to business needs. |
-| System Builder / Constructor | 4. Technology Model | Physical schemas, platforms, and standards that implement the logical models. |
-| System Implementer / Subcontractor | 5. Detailed Representation | The as-built representation: DDL, payloads, placement, timing, decision rationale. |
-| Enterprise User | 6. Functional / Operational | The as-operated view: reports as used, procedures as performed, calendars as executed. |
-| Enterprise Architect (operator) | all | One command per interrogative, one coverage view over all 36 cells, and views that stay consistent with each other. |
+| Audience (1992) | Zachman perspective (legacy label) | Official reification name (Zachman 2008 / v3.0) | What they need from this feature |
+|-----------------|-----------------------------------|-------------------------------------------------|----------------------------------|
+| Enterprise Planner | 1. Scope | Identification | An inventory of things, functions, places, roles, events, and goals the enterprise must track — before any system is designed. |
+| Business Owner | 2. Business Model | Definition | Conceptual models: what the business does, what data means, who is responsible, what motivates it. |
+| System Designer | 3. System Model | Representation | System-independent logical models and rationale, traceable to business needs. |
+| System Builder | 4. Technology Model | Specification | Physical schemas, platforms, and standards that implement the logical models. |
+| Subcontractor | 5. Detailed Representation | Configuration | The as-built representation: DDL, payloads, placement, timing, decision rationale. |
+| Enterprise User | 6. Functional / Operational (Functioning Enterprise) | Instantiation | The as-operated view: reports as used, procedures as performed, calendars as executed. Row 6 postdates the 1992 paper (see §13). |
+| Enterprise Architect (operator) | all | all | One command per interrogative, one coverage view over all 36 cells, and views that stay consistent with each other. |
 
 ## 4. User stories
 
@@ -481,6 +493,55 @@ showing another perspective's model — cross-perspective relationships
 are recorded in the traceability/cross-check tables, not drawn into a
 sibling cell's diagram.
 
+### US-11: Official-source fidelity of the row and cell naming
+
+**Story:** As an Enterprise Architect, I want every perspective row named
+both ways Zachman names it — the legacy label (Scope, Business Model, …)
+and the official reification transformation (Identification, Definition,
+…), with the 1992 audience for rows 1–5 — and the cell catalogue
+traceable to the official documents, so that an artefact can be checked
+against Zachman (1987), Sowa & Zachman (1992), and Zachman (2008)
+instead of trusting ArcKit's gloss.
+
+**Priority:** Must
+
+**Independent test:** The reference names all six reification
+transformations, cites all three official sources, and states the
+chronology (1987 = 15 cells, 1992 = 30 cells, sixth row added later);
+the SRS §13 verdict table accounts for all 36 cells.
+
+**Functional requirements:** FR-26 (US-11)
+
+**Acceptance scenarios**
+
+1. **Scenario:** Dual row naming, no silent rename
+   - Given any perspective row is named in a requirement, template, or
+     command
+   - When it is inspected
+   - Then it carries the legacy label and, where the official
+     transformation matters (reference, SRS §13), the reification name —
+     Identification, Definition, Representation, Specification,
+     Configuration, Instantiation — with the 1992 audience for rows 1–5
+     and Row 6 identified as the later Functioning Enterprise /
+     Instantiation addition
+
+2. **Scenario:** Cell catalogue is anchored, not invented
+   - Given a cell's canonical model is used in a cell diagram
+   - When its source basis is checked (§13)
+   - Then rows 1–5 trace to Sowa & Zachman (1992) Figure 6 / Tables 2–4
+     (whose cell names the authors themselves called "suggestive, but
+     not definitive") and Row 6 traces to the v3.0 Instantiation
+     addition; ArcKit glosses that extend the 1992 wording are marked
+     as ArcKit's, not presented as Zachman's exact words
+
+**Acceptance criteria:** AC-11.1
+
+**Out of scope:** Renaming the legacy labels in templates and commands
+— they are the widely used equivalents and the conformance tests pin
+them; the reification names are added alongside, not substituted.
+
+---
+
 ## 5. Functional requirements
 
 | ID | Requirement | Traces to |
@@ -510,6 +571,7 @@ sibling cell's diagram.
 | FR-23 | Each cell diagram SHALL use only its interrogative's primary ArchiMate family (secondary families only via realization/serving edges), hold at most 12 elements, and trace every element to that perspective row and a source artefact or intake answer. | US-10 |
 | FR-24 | The umbrella matrix SHALL link each Populated cell to its cell-diagram section in the interrogative artefact; Deferred, TBD, and Not started cells SHALL show their disposition with no diagram link. | US-10 |
 | FR-25 | Each Populated cell diagram SHALL render to its own self-contained `.svg` named for its interrogative and perspective row, with the inline PlantUML source retained as the source of truth. | US-10 |
+| FR-26 | Each perspective row SHALL be named by its legacy label (Scope … Functional/Operational) and, in the reference and SRS §13, by its official reification transformation (Identification … Instantiation), with the Sowa & Zachman (1992) audience for rows 1–5 and Row 6 identified as the later Functioning Enterprise / Instantiation addition. Cell models SHALL be anchored to Sowa & Zachman (1992) for rows 1–5 and to the v3.0 Instantiation addition for Row 6, with ArcKit extensions marked as ArcKit's. | US-11 |
 
 ## 6. Acceptance criteria
 
@@ -543,6 +605,7 @@ Each AC states its verification method. IDs are the contract with
 | AC-10.3 | Each cell diagram uses only its interrogative's primary family, holds at most 12 elements, is identified by interrogative + perspective + canonical cell model, and traces every element to that perspective row and a source. | FR-23 | Inspection |
 | AC-10.4 | The umbrella matrix links each Populated cell to its cell-diagram section; Deferred, TBD, and Not started cells show disposition only. | FR-24 | Test / Inspection |
 | AC-10.5 | Each Populated cell diagram renders to its own self-contained `.svg` named for interrogative and perspective row, inline PlantUML retained as source of truth. | FR-25 | Test / Inspection |
+| AC-11.1 | Reference and SRS name all six reification transformations (Identification, Definition, Representation, Specification, Configuration, Instantiation), cite Zachman (1987), Sowa & Zachman (1992), and Zachman (2008), and state the chronology (1987: 5 × 3, 1992: 5 × 6, Row 6 added later). | FR-26 | Test |
 
 ## 7. Non-functional requirements
 
@@ -607,6 +670,8 @@ Each AC states its verification method. IDs are the contract with
   existing distribution lists.
 - Cell-name standardisation beyond ArcKit's canonical catalogue — Zachman
   published illustrative examples, not a single authoritative register.
+  Sowa & Zachman (1992) say so explicitly: the Who/When/Why cell names
+  "should be considered as suggestive, but not definitive" (§13).
 
 ## 11. Diagrams (WHAT level only)
 
@@ -673,3 +738,80 @@ flowchart LR
   alongside this SRS so design review can start from a complete plan; it
   does not imply approval — its HLD/LLD decisions are for design review
   to confirm, and any SRS change re-opens the affected FR/AC IDs only.
+
+## 13. Cross-check against official documents
+
+Checked 2027-01-02 against the primary sources (not secondary summaries
+alone). This section is the evidence for FR-26 / AC-11.1; the reference
+(`plugins/arckit-zachman/references/zachman-reference.md`) carries the
+dual row naming into every artefact.
+
+### Sources
+
+| Source | What it fixes |
+|--------|---------------|
+| Zachman, J. A. (1987). *A Framework for Information Systems Architecture*. IBM Systems Journal 26(3): 276–292. | The original framework: 5 rows × 3 interrogatives (What, How, Where) — 15 cells; a classification, not a method. |
+| Sowa, J. F. & Zachman, J. A. (1992). *Extending and Formalizing the Framework for Information Systems Architecture*. IBM Systems Journal 31(3): 590–620. | Extension to 5 rows × 6 interrogatives (30 cells); row audiences (Planner, Owner, Designer, Builder, Subcontractor); Figure 6 and Tables 2–4 give the Who/When/Why cell contents; Rule 1: "The columns have no order." |
+| Zachman, J. A. (2008). *The Zachman Framework: The Official Concise Definition* (ZACHMAN-01-2008-001), Zachman International. | The current 6 × 6 form: interrogatives as columns, reification transformations (Identification, Definition, Representation, Specification, Configuration, Instantiation) as rows; "a STRUCTURE whereas a methodology is a PROCESS." |
+| Zachman, J. A. (1992). *Enterprise Architecture Planning*. McGraw-Hill. | The 1992 book behind the framework's enterprise-architecture framing (cited in commands for context; the cell checks above use the 1992 journal paper). |
+
+### What checked out
+
+- **Axes.** Six interrogatives × six perspectives, each cell unique,
+  columns unordered (1992 Rule 1; 2008 definition) — matches FR-1,
+  FR-20, NFR-3. The SRS's column order (What, How, Where, Who, When,
+  Why) is a display order only.
+- **Taxonomy, not method.** 1987 ("does not include a strategic
+  planning methodology"), 1992 (taxonomy), 2008 (structure, not
+  process) — matches §1 and NFR-3.
+- **Row audiences, rows 1–5.** Planner / Owner / Designer / Builder /
+  Subcontractor and the legacy labels Scope, Business Model, System
+  Model, Technology Model, Detailed Representation (1992 Table 1 /
+  Figure 6) — matches §3 (Row 5 is the Subcontractor; "Implementer" is
+  the common gloss, kept in template headings for that reason).
+- **What / How / Where, rows 1–5.** Inventory of things / processes /
+  locations; semantic → logical → physical → detailed-physical data;
+  business → system → technology → program/module function;
+  location inventory → distribution → network architecture →
+  platform/topology → cabling/placement/addressing (1992 Figure 1 and
+  Figure 6) — all faithful glosses.
+- **Row 6 exists, but is later.** The sixth row (Functioning
+  Enterprise / Instantiation; v3.0 "Enterprise Perspective — Operations
+  Instances") postdates 1992. The SRS no longer implies it was there
+  from 1987/1992.
+
+### Where ArcKit's catalogue extends the 1992 wording
+
+The 1992 authors warn that the Who/When/Why names are "suggestive, but
+not definitive". The following cells are faithful glosses with a
+deliberate ArcKit extension, or a gloss where 1992 uses ends–means
+language. They are kept as-is (stable FR/AC IDs, templates, and tests
+pin them) and marked here as ArcKit's, not Zachman's exact words:
+
+| Cell | 1992 wording (Figure 6 / Tables 2–4) | ArcKit canonical model | Verdict |
+|------|----------------------------------------|------------------------|---------|
+| 1 × Who | List of organizations/agents important to the business | List of enterprise roles and stakeholders | Extension (roles/stakeholders, not organisations/agents) |
+| 3 × Who | Human interface architecture — Role / Deliverable | System actor and access model | Extension (access model added) |
+| 4 × Who | Human/technology interface — User / Job | Technology role and provisioning model | Extension (provisioning added) |
+| 5 × Who | Security architecture — Identity / Transaction | Detailed staffing / assignment model | Extension (staffing, not identity/security) |
+| 3 × When | Processing structure — System event / Processing cycle | System event and state model | Extension (state model added) |
+| 4 × When | Control architecture — Execute / Component cycle | Technology scheduling and throughput model | Extension (scheduling/throughput, not control architecture) |
+| 5 × When | Timing definition — Interrupt / Machine cycle schedule | Detailed timing, sequencing and test-event model | Extension (test-event added) |
+| 1 × Why | Objectives list — Major objectives / Major strategies | List of enterprise goals and constraints | Deviation (strategies → constraints) |
+| 3 × Why | Knowledge — Criterion / Option (ends–means) | System requirements and rationale model | Gloss (ends–means made explicit only in intake) |
+| 4 × Why | Knowledge in architecture — Condition / Action | Technology standards and rationale model | Extension (standards added) |
+| 5 × Why | Knowledge definition — Subcondition / Step | Detailed design-decision rationale (ADR-linked) | Extension (ADR link is ArcKit's) |
+| All Row 6 | v3.0 Instantiations (Inventory / Process / Distribution / Responsibility / Timing / Motivation Instantiations) | "As used / as performed / as experienced / as worked / as executed / measures and incentives" | Faithful instantiation glosses; no 1992 source; measures/incentives is ArcKit's addition |
+
+Rows 1–5 × What/How/Where and the remaining Who/When/Why cells
+(2 × Who, 1/2 × When, 2 × Why) match the 1992 tables directly.
+
+### Open choice for approval
+
+Terry to confirm: **keep** the ArcKit glosses above as canonical (the
+recommendation — they are the terms the templates, commands, and
+conformance tests already pin, and the 1992 names were explicitly
+suggestive), or **tighten** the Why (and When) rows to the 1992
+ends–means / control vocabulary. Tightening re-opens only the affected
+canonical-model strings in the six interrogative templates and commands
+— no FR/AC IDs change either way.

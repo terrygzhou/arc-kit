@@ -8,24 +8,41 @@ interrogative. It is not a method, a process, or a lifecycle: it does not say
 whatever evidence the project already holds (REQ, DATA, ARCH, ADR, …) and never
 imply a sequence between interrogatives.
 
-Sources: John A. Zachman, *A Framework for Information Systems Architecture*
-(IBM Systems Journal, 1987); *Enterprise Architecture Planning* (1992). Cell
-names below are ArcKit's canonical naming — Zachman himself published
-illustrative examples, not a single authoritative cell-name register, so
-artefacts cite the framework, not a cell-name standard.
+Sources: Zachman, J. A. (1987). *A Framework for Information Systems
+Architecture*. IBM Systems Journal 26(3): 276–292 (original form:
+5 rows × 3 interrogatives — 15 cells); Sowa, J. F. & Zachman, J. A.
+(1992). *Extending and Formalizing the Framework for Information Systems
+Architecture*. IBM Systems Journal 31(3): 590–620 (extended to
+5 × 6 — 30 cells; Figure 6 and Tables 2–4 give the Who/When/Why cell
+contents); Zachman, J. A. (2008). *The Zachman Framework: The Official
+Concise Definition* (ZACHMAN-01-2008-001) — the current 6 × 6 form.
+The sixth row (Functioning Enterprise / Instantiation) postdates 1992.
+Cell names below are ArcKit's canonical naming — Zachman himself
+published illustrative examples, not a single authoritative cell-name
+register, and Sowa & Zachman (1992) call the Who/When/Why names
+"suggestive, but not definitive", so artefacts cite the framework, not
+a cell-name standard. The SRS (§13) records the cell-by-cell verdict
+for every cell against the 1992 Figure 6 / Tables 2–4.
 
 ## The 6 × 6 matrix
 
 ### Rows — perspectives (who is asking)
 
-| Row | Perspective | Audience | Governing question |
-|-----|-------------|----------|--------------------|
-| 1 | **Scope** | Enterprise Planner | What do we mean by the enterprise? |
-| 2 | **Business Model** | Business Owner / Manager | What must the business do? |
-| 3 | **System Model** | System Designer / Architect | What should the system do? |
-| 4 | **Technology Model** | System Builder / Constructor | How should the technology be built? |
-| 5 | **Detailed Representation** | System Implementer / Subcontractor | How will the technology be built? |
-| 6 | **Functional / Operational** | Enterprise User | How do we operate the enterprise? |
+Rows carry two official names: the legacy perspective label used in
+templates, commands, and tests, and the reification transformation of
+Zachman's 2008 concise definition (v3.0). Use both: the legacy label in
+artefacts, the reification name when citing the framework itself.
+Audiences are the Sowa & Zachman (1992) roles for rows 1–5; Row 6
+(Functioning Enterprise / Instantiation) was added later.
+
+| Row | Perspective (legacy label) | Official reification (Zachman 2008 / v3.0) | Audience | Governing question |
+|-----|----------------------------|----------------------------------------------|----------|--------------------|
+| 1 | **Scope** | **Identification** | Enterprise Planner | What do we mean by the enterprise? |
+| 2 | **Business Model** | **Definition** | Business Owner | What must the business do? |
+| 3 | **System Model** | **Representation** | System Designer | What should the system do? |
+| 4 | **Technology Model** | **Specification** | System Builder | How should the technology be built? |
+| 5 | **Detailed Representation** | **Configuration** | Subcontractor | How will the technology be built? |
+| 6 | **Functional / Operational** (Functioning Enterprise) | **Instantiation** | Enterprise User | How do we operate the enterprise? |
 
 ### Columns — interrogatives (what is being asked)
 
@@ -38,8 +55,9 @@ artefacts cite the framework, not a cell-name standard.
 | 5 | **When** | Time | When / in what sequence / at what cadence do things happen? |
 | 6 | **Why** | Motivation | Why — what goals, drivers, and constraints motivate it? |
 
-The **Why** (motivation) column is the later extension of the original five
-interrogatives; ArcKit treats all six columns as first-class.
+The **Who**, **When**, and **Why** columns are the later extension of the
+original three interrogatives (What, How, Where in Zachman, 1987;
+Sowa & Zachman, 1992); ArcKit treats all six columns as first-class.
 
 ### Cells — ArcKit canonical model per (perspective × interrogative)
 
@@ -51,6 +69,16 @@ interrogatives; ArcKit treats all six columns as first-class.
 | 4. Technology Model — Builder | Physical data model (schemas, stores) | Technology process / interface model | Technology platform and topology model | Technology role and provisioning model | Technology scheduling and throughput model | Technology standards and rationale model |
 | 5. Detailed Representation — Implementer | Detailed physical representation (DDL, payloads) | Detailed program / module model | Detailed cabling, placement and addressing model | Detailed staffing / assignment model | Detailed timing, sequencing and test-event model | Detailed design-decision rationale (ADR-linked) |
 | 6. Functional / Operational — User | Operational data views and reports as used | Operational procedures as performed | Operational locations as experienced | Operational job / shift model as worked | Operational calendars and runbooks as executed | Operational measures and incentives as experienced |
+
+**Source basis.** Rows 1–5 are anchored to Sowa & Zachman (1992)
+Figure 6 and Tables 2–4 (What/How/Where from Figure 1 / Figure 6;
+Who, When, Why from Tables 2, 3, 4). Row 6 is the v3.0 Instantiation
+addition (Inventory / Process / Distribution / Responsibility / Timing
+/ Motivation Instantiations) — there is no 1992 source for it. Where
+an ArcKit cell wording extends the 1992 wording (Who rows 1, 3, 4, 5;
+When rows 3, 4, 5; Why rows 1, 3, 4, 5; Row 6 measures/incentives),
+the SRS (§13) says so and marks it as ArcKit's gloss; the canonical
+model in the table above is the one templates and cell diagrams use.
 
 ## Interrogative → ArchiMate mapping (PlantUML style)
 

@@ -37,6 +37,12 @@ pattern) is retained.
   cell, Deferred/TBD cells carry no model elements; each Populated cell
   diagram renders to its own `<artefact-base>-cell-{row}.svg`; the
   umbrella links each Populated cell to its cell-diagram section.
+- **D-10 Dual row naming, legacy labels kept** (FR-26): templates and
+  commands keep the legacy perspective labels; the reference and SRS
+  §13 add the official reification names (Identification …
+  Instantiation) and 1992 audiences, with the cell catalogue anchored
+  to Sowa & Zachman (1992) for rows 1–5 and the v3.0 Instantiation
+  addition for Row 6.
 
 ## Risks / Trade-offs
 

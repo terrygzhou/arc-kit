@@ -3,11 +3,13 @@
 - **Spec:** `docs/sdlc/EYWA-451-srs.md` (US / FR / AC IDs)
 - **Design:** `docs/sdlc/EYWA-451-design.md`
 - **Status:** Draft — statuses recorded from the 2027-01-02 run of
-  `tests/plugin/test_zachman_conformance.py` (58 passed: 44 baseline +
-  14 per-cell diagram tests) plus inspection of the shipped
+  `tests/plugin/test_zachman_conformance.py` (66 passed: 58 before this
+  revision + 8 official-source tests) plus inspection of the shipped
   commands/reference. Re-run at the verify step (T-5) and update Status
   from that run only. US-10 (FR-21…FR-25) was added 2027-01-02 per
-  Terry's "diagraming requirement for each cell" comment; its TCs are
+  Terry's "diagraming requirement for each cell" comment; US-11
+  (FR-26, AC-11.1) was added 2027-01-02 per Terry's "cross check and
+  research zachman framework official documents" comment. Their TCs are
   static, so they Pass in this run, while the runtime rendering (T-6)
   remains to be confirmed live.
 - **Traceability:** `US-x → FR-x (US-x) → AC-x.y → TC-USx-nn`. One TC per
@@ -728,6 +730,41 @@ contract.)
 
 ---
 
+## TC-US11-01: Reference cites official sources and dual row naming
+
+**User story:** US-11
+
+**Traces to:** FR-26 (US-11), AC-11.1
+
+**Type:** unit
+
+**Priority:** Must
+
+**Preconditions:** `plugins/arckit-zachman/references/zachman-reference.md`
+and all seven commands exist.
+
+**Steps (Given / When / Then):**
+
+1. Given the reference and commands
+2. When their sources and row naming are inspected
+3. Then the reference names all six reification transformations
+   (Identification, Definition, Representation, Specification,
+   Configuration, Instantiation), cites Zachman (1987), Sowa & Zachman
+   (1992), and Zachman (2008, ZACHMAN-01-2008-001), states the 1987
+   form was 5 rows × 3 interrogatives, and marks Row 6 as post-1992;
+   every command cites Sowa & Zachman (1992) and Zachman (2008)
+
+**Expected result:** All reification terms, citations, and chronology
+statements present; no command cites only "1987/1992".
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` —
+`test_reference_cites_official_sources`,
+`test_command_cites_sowa_and_zachman_2008` (×7)
+
+**Status:** Pass
+
+---
+
 ## Coverage summary
 
 | Story | TCs | Must | Status at draft |
@@ -742,7 +779,8 @@ contract.)
 | US-8 | TC-US8-01 … TC-US8-04 | 3 + 1 Should | 4 Pass |
 | US-9 | TC-US9-01 … TC-US9-02 | 1 + 1 Should | 2 Pass |
 | US-10 | TC-US10-01 … TC-US10-05 | 5 | 5 Pass |
-| **Total** | **26** | | **25 Pass, 1 Not run** |
+| US-11 | TC-US11-01 | 1 | 1 Pass |
+| **Total** | **27** | | **26 Pass, 1 Not run** |
 
 The one Not run TC (TC-US1-02, runtime classification of an empty
 project) needs a live command run; it is the first thing to execute at

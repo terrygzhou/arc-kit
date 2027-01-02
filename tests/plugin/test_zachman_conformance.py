@@ -274,6 +274,26 @@ def test_reference_covers_full_matrix():
 
 # --- recipe -----------------------------------------------------------------
 
+def test_reference_cites_official_sources():
+    # FR-26 / AC-11.1: dual row naming (legacy label + reification
+    # transformation), official citations, and the 1987/1992/v3 chronology.
+    text = read(REFERENCE)
+    for term in ("Identification", "Definition", "Representation",
+                 "Specification", "Configuration", "Instantiation",
+                 "ZACHMAN-01-2008-001", "Sowa", "1992", "1987"):
+        assert term in text, f"reference missing official-source term: {term}"
+    assert "5 rows" in text or "5 × 3" in text or "5 rows × 3" in text, \
+        "reference must state the 1987 form was 5 rows × 3 interrogatives"
+    assert "postdates 1992" in text, "reference must mark Row 6 as post-1992"
+
+
+@pytest.mark.parametrize("cmd", list(COMMANDS))
+def test_command_cites_sowa_and_zachman_2008(cmd):
+    text = read(PLUGIN_ROOT / "commands" / f"{cmd}.md")
+    assert "Sowa" in text and "1992" in text, f"{cmd}: missing Sowa & Zachman (1992) citation"
+    assert "ZACHMAN-01-2008-001" in text, f"{cmd}: missing Zachman (2008) citation"
+
+
 def test_recipe_covers_all_commands():
     targets = yaml.safe_load(read(RECIPE))["targets"]
     by_id = {t["id"]: t for t in targets}
