@@ -49,7 +49,7 @@ except ImportError:
         allow_module_level=True,
     )
 
-PRIMARY_PLUGINS = ("arckit-claude", "arckit-oaa", "arckit-it4it", "arckit-togaf-adm")
+PRIMARY_PLUGINS = ("arckit-claude", "arckit-oaa", "arckit-it4it", "arckit-togaf-adm", "arckit-zachman")
 PLUGINS_DIR = REPO_ROOT / "plugins"
 
 # Gate codes that appear in plugin markdown prerequisite blocks but are

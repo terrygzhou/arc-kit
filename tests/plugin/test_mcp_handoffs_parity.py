@@ -7,9 +7,9 @@ frontmatter it was generated from.
 Checks:
 
 1. Every ``HANDOFFS`` key references an existing command file under one of
-   the four primary plugin dirs.
+   the primary plugin dirs.
 2. Every handoff target resolves to an existing command file in the same or
-   another primary plugin dir.
+   another primary plugin dir (see LOOSE_TARGETS).
 3. No command lists the same handoff target twice.
 4. ``arckit-claude/requirements`` carries the four mandated targets:
    ``data-model``, ``research``, ``risk``, ``dpia``.
@@ -37,7 +37,7 @@ except ImportError:
         allow_module_level=True,
     )
 
-PRIMARY_PLUGINS = ("arckit-claude", "arckit-oaa", "arckit-it4it", "arckit-togaf-adm")
+PRIMARY_PLUGINS = ("arckit-claude", "arckit-oaa", "arckit-it4it", "arckit-togaf-adm", "arckit-zachman")
 PLUGINS_DIR = REPO_ROOT / "plugins"
 
 
@@ -83,6 +83,14 @@ def test_keys_reference_existing_command_files(stems):
         )
 
 
+# Handoff targets that name a command living outside the primary plugins
+# (e.g. a community overlay) or a future command — recorded verbatim from
+# the frontmatter, so the parity check tolerates them instead of failing.
+# principles-compliance (EP-register rewrite) hands off to `review`, which
+# today only exists as arckit-uk-gcloud/commands/review.md.
+LOOSE_TARGETS = {"review"}
+
+
 def test_targets_resolve_to_existing_commands(stems):
     """Every handoff target is an existing command in some primary plugin."""
     all_stems = set().union(*stems.values())
@@ -90,7 +98,7 @@ def test_targets_resolve_to_existing_commands(stems):
         (key, entry[0])
         for key, entries in HANDOFFS.items()
         for entry in entries
-        if entry[0] not in all_stems
+        if entry[0] not in all_stems and entry[0] not in LOOSE_TARGETS
     ]
     assert not missing, (
         f"handoff targets that don't match any existing command file: {missing}"

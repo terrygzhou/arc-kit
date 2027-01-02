@@ -4,7 +4,7 @@
 The generated module lives in the sibling arckit-mcp repo, not in this
 tree. It is imported by the arckit-mcp server; do not edit it by hand.
 
-Scans the command markdown under ``plugins/arckit-{claude,oaa,it4it,togaf-adm}/commands/``
+Scans the command markdown under ``plugins/arckit-{claude,oaa,it4it,togaf-adm,zachman}/commands/``
 for prerequisite sections — the ``**MANDATORY`` / ``**RECOMMENDED`` /
 ``**OPTIONAL`` header lines that open a prerequisite block, plus a plain
 ``# Prerequisites`` style section when no tiered block is present.
@@ -59,7 +59,7 @@ def _default_out_path() -> Path:
 OUT_PATH = _default_out_path()
 
 PLUGINS_DIR = REPO_ROOT / "plugins"
-PLUGIN_DIRS = [PLUGINS_DIR / name for name in ("arckit-claude", "arckit-oaa", "arckit-it4it", "arckit-togaf-adm")]
+PLUGIN_DIRS = [PLUGINS_DIR / name for name in ("arckit-claude", "arckit-oaa", "arckit-it4it", "arckit-togaf-adm", "arckit-zachman")]
 
 # ``**TIER**`` header line (bold word may be the line start or follow a list dash).
 TIER_HEADER_RE = re.compile(r"^\s*(?:-\s+)?\*\*(MANDATORY|RECOMMENDED|OPTIONAL)\*\*")
@@ -174,7 +174,7 @@ def render(gates: dict[str, dict[str, str]]) -> str:
         "",
         "DO NOT EDIT BY HAND. This file is regenerated from the ``MANDATORY`` /",
         "``RECOMMENDED`` / ``OPTIONAL`` prerequisite blocks in the command markdown",
-        "bodies under ``plugins/arckit-{claude,oaa,it4it,togaf-adm}/commands/`` by",
+        "bodies under ``plugins/arckit-{claude,oaa,it4it,togaf-adm,zachman}/commands/`` by",
         "``scripts/generate-mcp-gates.py``.",
         "",
         'Shape: ``GATE_TIERS[command][code] = tier`` where tier is one of',

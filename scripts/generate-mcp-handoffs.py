@@ -5,7 +5,7 @@ The generated module lives in the sibling arckit-mcp repo, not in this
 tree. It is imported by the arckit-mcp server; do not edit it by hand.
 
 Scans the YAML frontmatter of the command markdown under
-``plugins/arckit-{claude,oaa,it4it,togaf-adm}/commands/`` for the optional
+``plugins/arckit-{claude,oaa,it4it,togaf-adm,zachman}/commands/`` for the optional
 ``handoffs:`` block. Each handoff entry is a list item of the form::
 
     - command: <stem>
@@ -64,7 +64,7 @@ OUT_PATH = _default_out_path()
 PLUGINS_DIR = REPO_ROOT / "plugins"
 PLUGIN_DIRS = [
     PLUGINS_DIR / name
-    for name in ("arckit-claude", "arckit-oaa", "arckit-it4it", "arckit-togaf-adm")
+    for name in ("arckit-claude", "arckit-oaa", "arckit-it4it", "arckit-togaf-adm", "arckit-zachman")
 ]
 
 def _extract_condition_code(condition_text: str) -> str:
@@ -197,7 +197,7 @@ def render(handoffs: dict[str, list[tuple[str, str, str]]]) -> str:
         "",
         "DO NOT EDIT BY HAND. This file is regenerated from the ``handoffs:``",
         "frontmatter in the command markdown under",
-        "``plugins/arckit-{claude,oaa,it4it,togaf-adm}/commands/`` by",
+        "``plugins/arckit-{claude,oaa,it4it,togaf-adm,zachman}/commands/`` by",
         "``scripts/generate-mcp-handoffs.py``.",
         "",
         "Shape: ``HANDOFFS[command] = [(target, condition_text, condition_code), ...]``.",
