@@ -1,0 +1,23 @@
+@startuml
+!include <archimate/Archimate>
+!unquoted procedure Technology_DataStore($alias, $label, $nest=0)
+  database "$label" as $alias $ARCH_TECHNOLOGY_FILLCOLOR
+!endprocedure
+title Zachman What (Data) — Perspective 4: Technology Model — Physical data model (schemas, stores)
+' Render-truth fixture for EYWA-453: physical stores are Technology_DataStore,
+' never Application_Component. Entity stores held by each store are also
+' Technology_DataStore (not peer Application_DataObject).
+' Local macro definition: see plugins/arckit-claude/skills/plantuml-syntax/references/archimate.md
+' (§ Local macro: Technology_DataStore) — the pinned stdlib has no DataStore macro.
+LAYOUT_TOP_DOWN()
+Technology_DataStore(postgres, "PostgreSQL 16")
+Technology_DataStore(minio, "MinIO")
+Technology_DataStore(ledger_store, "LedgerEntry store")
+Technology_DataStore(outbox_store, "OutboxEvent store")
+Technology_DataStore(audit_store, "AuditLog store")
+Technology_DataStore(bankfeed_store, "BankFeedImport store")
+Rel_Aggregation(postgres, ledger_store, "holds")
+Rel_Aggregation(postgres, outbox_store, "holds")
+Rel_Aggregation(postgres, audit_store, "holds")
+Rel_Aggregation(minio, bankfeed_store, "holds")
+@enduml

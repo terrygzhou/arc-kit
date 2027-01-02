@@ -93,12 +93,24 @@ abstract), never as a second co-equal layer. See § Cell diagrams below.
 
 | Interrogative | Primary ArchiMate family | Preferred element macros | Preferred relationships | ArcKit doc-type |
 |---|---|---|---|---|
-| **What** (Data) | Application / Business data | `Application_DataObject`, `Business_Object`, `Application_Component` (as data owner) | `Rel_Access_r`, `Rel_Access_rw`, `Rel_Flow`, `Rel_Realization` (data object → business object) | `ZWHA` |
+| **What** (Data) | Application / Business data (perspectives 1–3); Technology data (perspectives 4–5) | `Application_DataObject`, `Business_Object`, `Application_Component` (as data owner) — perspectives 1–3; `Technology_DataStore` (physical stores in perspective 4; persisted entities carrying DDL, retention, and storage constraints in perspective 5), optionally `Technology_Node` for the host node — perspectives 4–5 | `Rel_Access_r`, `Rel_Access_rw`, `Rel_Flow`, `Rel_Realization` (data object → business object; `Technology_DataStore` → `Application_DataObject` for the physical → logical mapping) | `ZWHA` |
 | **How** (Function) | Business / Application behaviour | `Business_Process`, `Business_Function`, `Business_Service`, `Application_Process`, `Application_Function`, `Application_Service` | `Rel_Realization` (application → business), `Rel_Serving`, `Rel_Triggering` | `ZHOW` |
 | **Where** (Network) | Technology / Physical | `Technology_Node`, `Technology_CommunicationNetwork`, `Technology_Path`, `Physical_DistributionNetwork`, `Physical_Facility`, `Business_Location` | `Rel_Access_rw`, `Rel_Flow`, `Rel_Association`, `Rel_Realization` (node → location) | `ZWHR` |
 | **Who** (People) | Business organisation / Motivation | `Business_Actor`, `Business_Role`, `Business_Collaboration`, `Motivation_Stakeholder` | `Rel_Assignment` (role → process/actor), `Rel_Access_r` (role → data object), `Rel_Aggregation` | `ZWHO` |
 | **When** (Time) | Implementation / events | `Implementation_Event`, `Implementation_Plateau`, `Business_Event`, `Application_Event`, `Implementation_WorkPackage` | `Rel_Triggering` (event → process/work package), `Rel_Realization` (plateau → event) | `ZWHEN` |
 | **Why** (Motivation) | Motivation / Strategy | `Motivation_Driver`, `Motivation_Goal`, `Motivation_Constraint`, `Motivation_Value`, `Motivation_Outcome`, `Strategy_Capability`, `Strategy_ValueStream` | `Rel_Influence` (driver → goal), `Rel_Realization` (capability → goal), `Rel_Association` | `ZWHY` |
+
+**What (Data) rows 4–5 use the Technology data family.** Rows 1–3 model
+logical data — `Application_DataObject` (Row 3) and `Business_Object` (Row 2).
+Row 4 models physical stores (database, object store) as
+`Technology_DataStore`; Row 5 models persisted entities as
+`Technology_DataStore` carrying DDL, retention, and storage constraints.
+Reusing an application-family macro at a physical row collapses the Row 3
+(logical) vs Row 4/5 (physical) distinction, so gate Z2 still holds — one
+primary family per cell diagram — but the primary family changes at Row 4.
+`Technology_DataStore` has no macro in the pinned stdlib (3.2.2); define it
+locally per `skills/plantuml-syntax/references/archimate.md` (§ Local macro:
+`Technology_DataStore`).
 
 The umbrella `/arckit-zachman:zachman` command (`ZACH`) does **not** draw a 36-cell
 diagram. It publishes the 6 × 6 coverage matrix as a table, one

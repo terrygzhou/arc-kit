@@ -445,3 +445,92 @@ def test_fixture_svg_self_contained_and_stacked():
     assert y_of("Function") < y_of("Data")
     assert y_of("Data") < y_of("Network")
     assert y_of("Network") < y_of("Time")
+
+
+# --- What (Data) row-scoped macros — EYWA-453 -------------------------------
+
+# Physical rows (4-5) use Technology_DataStore; Row 3 stays Application_DataObject.
+# The template, reference, and command must all carry the split, and the
+# cell-3/4/5 render-truth fixtures must prove it against the pinned jar.
+
+WHAT_TEMPLATE = PLUGIN_ROOT / "templates" / "zachman-what-template.md"
+WHAT_COMMAND = PLUGIN_ROOT / "commands" / "zachman-what.md"
+ARCHIMATE_REF = REPO_ROOT / "plugins" / "arckit-claude" / "skills" / "plantuml-syntax" / "references" / "archimate.md"
+
+
+def _cell_diagram_section(text: str, perspective: int) -> str:
+    """Return the PlantUML block of one `### Cell Diagram — Perspective N` section."""
+    match = re.search(
+        rf"^### Cell Diagram — Perspective {perspective}:.*?\n```plantuml\n(.*?)```",
+        text,
+        re.MULTILINE | re.DOTALL,
+    )
+    assert match, f"cell-diagram section for perspective {perspective} not found"
+    return match.group(1)
+
+
+def _element_count(puml_text: str) -> int:
+    """Count element macro calls (excludes Rel_* edges and Lay_* placement)."""
+    return len(re.findall(
+        r"^\s*(?:Application|Business|Technology|Motivation|Strategy|"
+        r"Implementation|Physical|Other)_\w+\(",
+        puml_text,
+        re.MULTILINE,
+    ))
+
+
+def test_what_template_reference_and_command_promote_datastore():
+    for path in (WHAT_TEMPLATE, REFERENCE, WHAT_COMMAND):
+        text = read(path)
+        assert "Technology_DataStore" in text, f"{path.name}: must promote Technology_DataStore"
+        # the row split must be explicit, not just the macro name
+        assert "perspectives 4" in text, f"{path.name}: must scope Technology_DataStore to perspectives 4-5"
+    assert "Technology_DataStore" in read(ARCHIMATE_REF), \
+        "archimate.md must document the local Technology_DataStore macro"
+
+
+def test_what_template_cell_3_stays_application_cell_4_5_use_datastore():
+    text = read(WHAT_TEMPLATE)
+    cell_3 = _cell_diagram_section(text, 3)
+    assert "Application_DataObject" in cell_3, "Row 3 (logical) must stay Application_DataObject"
+    assert "Technology_DataStore(" not in cell_3, "Row 3 must not use the physical macro"
+    for perspective in (4, 5):
+        section = _cell_diagram_section(text, perspective)
+        assert "Technology_DataStore" in section, \
+            f"perspective {perspective} cell diagram must use Technology_DataStore"
+
+
+@pytest.mark.parametrize("row", [3, 4, 5])
+def test_zwha_physical_fixture_renders_with_row_scoped_macros(row):
+    puml = FIXTURE_DIR / f"zwha-cell-{row}.puml"
+    svg = FIXTURE_DIR / f"zwha-cell-{row}.svg"
+    assert puml.is_file(), f"missing {puml.name}"
+    assert svg.is_file(), f"{svg.name} not rendered — re-run plantuml -tsvg"
+    text = read(puml)
+    assert PINNED_INCLUDE in text and "LAYOUT_TOP_DOWN()" in text
+    assert _element_count(text) <= 12, f"cell {row} fixture exceeds the 12-element gate"
+    if row == 3:
+        assert "Application_DataObject(" in text, "Row 3 fixture must use Application_DataObject"
+        assert "Technology_DataStore(" not in text, "Row 3 fixture must stay logical"
+    else:
+        assert "Technology_DataStore(" in text, f"Row {row} fixture must use Technology_DataStore"
+        assert "Application_Component(" not in text, f"Row {row} fixture must not use Application_Component"
+        assert "!unquoted procedure Technology_DataStore" in text, \
+            f"Row {row} fixture must define the local macro (no stdlib DataStore)"
+    svg_text = read(svg)
+    urls = sorted(set(re.findall(r"https?://[^\s\"'<>]+", svg_text)))
+    assert all("w3.org" in u for u in urls), f"cell {row} SVG not self-contained: {urls}"
+    assert "No such internal sprite" not in svg_text and "Assumed diagram type" not in svg_text
+
+
+def test_zwha_cell_4_fixture_names_the_physical_stores():
+    text = read(FIXTURE_DIR / "zwha-cell-4.puml")
+    assert 'Technology_DataStore(postgres, "PostgreSQL 16")' in text
+    assert 'Technology_DataStore(minio, "MinIO")' in text
+
+
+def test_zwha_cell_5_fixture_carries_ddl_retention_constraints():
+    text = read(FIXTURE_DIR / "zwha-cell-5.puml")
+    for entity in ("LedgerEntry", "Bill", "PaymentTransaction", "DepositRecord", "AuditLog"):
+        assert f'"{entity} —' in text, f"Row 5 fixture missing persisted entity {entity}"
+    assert "DDL" in text and "retention" in text, "Row 5 fixture must carry DDL/retention constraints"

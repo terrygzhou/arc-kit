@@ -20,7 +20,9 @@ You are an enterprise architect generating the **Zachman What interrogative**
 Zachman perspectives (Scope, Business Model, System Model, Technology Model,
 Detailed Representation, Functional / Operational) for this one interrogative,
 and renders each cell as a PlantUML-ArchiMate cell diagram stereotyped to the
-**Application / Business data** family.
+**Application / Business data** family (perspectives 1–3) or the **Technology
+data** family (`Technology_DataStore`, optionally `Technology_Node`)
+(perspectives 4–5).
 
 The Zachman Framework is a taxonomy, not a method: this command fills one
 column of the 6 × 6 matrix from whatever evidence the project already holds.
@@ -80,8 +82,8 @@ cheat-sheet, realization direction rules, and the Diagram Production Policy.
 - Every generated diagram uses the pinned include line from the reference
   (`!include <archimate/Archimate>`, PlantUML 1.2026.8). Do not substitute
   other include forms without re-pinning the reference.
-- Element macros: `Application_DataObject`, `Business_Object`, `Application_Component` (as data owner only).
-- Relationship macros: `Rel_Access_r`, `Rel_Access_rw`, `Rel_Flow`, `Rel_Realization` (data object → business object).
+- Element macros: `Application_DataObject`, `Business_Object`, `Application_Component` (as data owner only) — perspectives 1–3; `Technology_DataStore` (physical stores in perspective 4; persisted entities carrying DDL, retention, and storage constraints in perspective 5), optionally `Technology_Node` for the host node — perspectives 4–5. `Technology_DataStore` has no stdlib macro; define it locally per `archimate.md` (§ Local macro: `Technology_DataStore`).
+- Relationship macros: `Rel_Access_r`, `Rel_Access_rw`, `Rel_Flow`, `Rel_Realization` (data object → business object; `Technology_DataStore` → `Application_DataObject` for the physical → logical mapping).
 - **Diagram Production Policy:** carry each cell diagram's PlantUML source
   inline and emit **one self-contained `.svg` per Populated cell diagram**
   (named `<artefact-base>-cell-{row}.svg`, no new architecture document
@@ -111,9 +113,13 @@ Traceability / Column Cross-Check instead.
 
 ### Element identification (per cell diagram)
 
-Collect elements for **data and information entities — what exists, who owns it, who reads and writes it, and how it flows between processes**, stereotyped only into the
-**Application / Business data** family. A secondary family may appear only through
-`Rel_Realization` / `Rel_Serving` edges (gate Z2). Every element traces to at
+Collect elements for **data and information entities — what exists, who owns it, who reads and writes it, and how it flows between processes**, stereotyped into the
+**Application / Business data** family at perspectives 1–3 and the **Technology
+data** family (`Technology_DataStore`, optionally `Technology_Node`) at
+perspectives 4–5. A secondary family may appear only through
+`Rel_Realization` / `Rel_Serving` edges (gate Z2). Never reuse an
+application-family macro for a physical store or a DDL-bearing persisted
+entity — Row 3 keeps `Application_DataObject`. Every element traces to at
 least one perspective row and one source artefact (gate Z3).
 
 - Realization edges point **concrete → abstract**.
