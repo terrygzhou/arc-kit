@@ -1,0 +1,24 @@
+@startuml
+!include <archimate/Archimate>
+!unquoted procedure Technology_DataStore($alias, $label, $nest=0)
+  database "$label" as $alias $ARCH_TECHNOLOGY_FILLCOLOR
+!endprocedure
+title Zachman What (Data) — Perspective 5: Detailed Representation — Detailed physical representation (DDL, payloads)
+' Render-truth fixture for EYWA-453: persisted entities are Technology_DataStore
+' carrying DDL, retention, and storage constraints — never Application_DataObject
+' (that macro stays at Row 3). Illustrative remap of the ARC-003 ZWHA Row 5 entities.
+' Local macro definition: see plugins/arckit-claude/skills/plantuml-syntax/references/archimate.md
+' (§ Local macro: Technology_DataStore) — the pinned stdlib has no DataStore macro.
+LAYOUT_TOP_DOWN()
+Technology_DataStore(ledger, "LedgerEntry — append-only, hash-chained table")
+Technology_DataStore(bill, "Bill — DDL: bills table, FK ledger_entry_id")
+Technology_DataStore(payment, "PaymentTransaction — DDL: payment_transactions, idempotency_key UNIQUE")
+Technology_DataStore(deposit, "DepositRecord — DDL: deposit_records, retention 7 years")
+Technology_DataStore(audit, "AuditLog — retention 7 years, WORM storage")
+Technology_DataStore(outbox, "OutboxEvent — at-least-once, 30-day retention")
+Technology_DataStore(bankfeed, "BankFeedImport — raw payloads in MinIO, 90-day retention")
+Technology_DataStore(settlement, "SettlementBatch — DDL: settlement_batches")
+Rel_Association(bill, ledger, "FK ->")
+Rel_Association(payment, ledger, "FK ->")
+Rel_Association(settlement, payment, "contains")
+@enduml

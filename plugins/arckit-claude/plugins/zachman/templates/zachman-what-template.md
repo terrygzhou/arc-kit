@@ -20,9 +20,9 @@ docType: ZWHA
 ## Interrogative Scope
 
 **Interrogative**: What (Data) — What data / information is relevant?
-**Primary ArchiMate family**: Application / Business data
-**Preferred element macros**: `Application_DataObject`, `Business_Object`, `Application_Component` (as data owner only)
-**Preferred relationships**: `Rel_Access_r`, `Rel_Access_rw`, `Rel_Flow`, `Rel_Realization` (data object → business object)
+**Primary ArchiMate family**: Application / Business data (perspectives 1–3); Technology data (perspectives 4–5)
+**Preferred element macros**: `Application_DataObject`, `Business_Object`, `Application_Component` (as data owner only) — perspectives 1–3; `Technology_DataStore` (physical stores in perspective 4; persisted entities carrying DDL, retention, and storage constraints in perspective 5), optionally `Technology_Node` for the host node where the store identity is the node — perspectives 4–5
+**Preferred relationships**: `Rel_Access_r`, `Rel_Access_rw`, `Rel_Flow`, `Rel_Realization` (data object → business object; `Technology_DataStore` → `Application_DataObject` for the physical → logical mapping)
 
 > The Zachman Framework is a taxonomy, not a method: this artefact fills one
 > column of the 6 × 6 matrix for all six perspectives. It implies no order
@@ -83,6 +83,9 @@ Entities, keys, and relationships independent of storage technology. Mark every 
 **Model**: Physical data model (schemas, stores)
 
 Stores, schemas, and technology constraints. State the mapping back to each logical entity.
+Model each physical store (database, object store, queue) as `Technology_DataStore`
+— never `Application_Component` or `Application_DataObject`; `Technology_Node`
+only for the host node where the store identity is the node.
 
 {model_detail_4}
 
@@ -93,6 +96,10 @@ Stores, schemas, and technology constraints. State the mapping back to each logi
 **Model**: Detailed physical representation (DDL, payloads)
 
 DDL / payloads verbatim or by reference. Anything the logical model promised but the build dropped is a gap, not a footnote.
+Model each persisted entity as `Technology_DataStore` carrying its DDL,
+retention, and storage constraints — never `Application_DataObject` (the
+logical Row 3 macro). A non-persisted payload may stay `Application_DataObject`
+only if it has no DDL, retention, or storage constraint.
 
 {model_detail_5}
 
@@ -110,7 +117,14 @@ Views and reports as named by operators. Record terminology drift from Row 2–4
 >
 > Notation: PlantUML ArchiMate standard library (`!include <archimate/Archimate>`).
 > Pinned API — see `skills/plantuml-syntax/references/archimate.md`.
-> Primary family only: **Application / Business data** (gate Z2). Exactly **six** cell-diagram
+> Primary family only (gate Z2): **Application / Business data** in perspectives
+> 1–3; **Technology data** (`Technology_DataStore`, optionally `Technology_Node`)
+> in perspectives 4–5. A physical store or persisted entity never reuses an
+> application-family macro at a physical row — that collapses the Row 3
+> (logical) vs Row 4/5 (physical) distinction. `Technology_DataStore` has no
+> stdlib macro in the pinned library; define it locally per
+> `skills/plantuml-syntax/references/archimate.md` (§ Local macro:
+> `Technology_DataStore`). Exactly **six** cell-diagram
 > sections follow — one per perspective, modelling **only that cell's**
 > canonical model. No diagram merges two perspectives; a sibling
 > perspective's element stays in its own cell diagram (cross-perspective
@@ -176,7 +190,8 @@ Perspective Coverage).
 !include <archimate/Archimate>
 title Zachman What (Data) — Perspective 3: System Model (System Designer / Architect) — Logical data model (system-independent) — {{diagram_title}}
 LAYOUT_TOP_DOWN()
-' Elements — Application / Business data family only, this cell only
+' Elements — Application_DataObject / Business_Object only (logical data), this
+' cell only. No Technology_DataStore here — physical rows 4-5 use it.
 {{plantuml_cell_3_elements}}
 ' Relationships — `Rel_Access_r`, `Rel_Access_rw`, `Rel_Flow`, `Rel_Realization` (data object → business object)
 {{plantuml_cell_3_relationships}}
@@ -198,9 +213,13 @@ Perspective Coverage).
 !include <archimate/Archimate>
 title Zachman What (Data) — Perspective 4: Technology Model (System Builder / Constructor) — Physical data model (schemas, stores) — {{diagram_title}}
 LAYOUT_TOP_DOWN()
-' Elements — Application / Business data family only, this cell only
+' Elements — Technology data family only, this cell only: physical stores as
+' Technology_DataStore (e.g. PostgreSQL 16, MinIO); never Application_Component
+' or Application_DataObject for a store. Define Technology_DataStore locally
+' first (see archimate.md § Local macro) — no stdlib macro exists.
 {{plantuml_cell_4_elements}}
-' Relationships — `Rel_Access_r`, `Rel_Access_rw`, `Rel_Flow`, `Rel_Realization` (data object → business object)
+' Relationships — `Rel_Access_r`, `Rel_Access_rw`, `Rel_Flow`, `Rel_Realization`
+' (Technology_DataStore → Application_DataObject: physical store → logical entity)
 {{plantuml_cell_4_relationships}}
 ' Layout constraints (hidden placement edges)
 {{plantuml_cell_4_layout}}
@@ -220,9 +239,14 @@ Perspective Coverage).
 !include <archimate/Archimate>
 title Zachman What (Data) — Perspective 5: Detailed Representation (System Implementer / Subcontractor) — Detailed physical representation (DDL, payloads) — {{diagram_title}}
 LAYOUT_TOP_DOWN()
-' Elements — Application / Business data family only, this cell only
+' Elements — Technology data family only, this cell only: persisted entities as
+' Technology_DataStore carrying DDL, retention, and storage constraints; never
+' Application_DataObject for a DDL-bearing entity (Row 3 keeps the logical
+' Application_DataObject). Define Technology_DataStore locally first
+' (see archimate.md § Local macro) — no stdlib macro exists.
 {{plantuml_cell_5_elements}}
-' Relationships — `Rel_Access_r`, `Rel_Access_rw`, `Rel_Flow`, `Rel_Realization` (data object → business object)
+' Relationships — `Rel_Access_r`, `Rel_Access_rw`, `Rel_Flow`, `Rel_Realization`
+' (Technology_DataStore → Application_DataObject: physical entity → logical entity)
 {{plantuml_cell_5_relationships}}
 ' Layout constraints (hidden placement edges)
 {{plantuml_cell_5_layout}}

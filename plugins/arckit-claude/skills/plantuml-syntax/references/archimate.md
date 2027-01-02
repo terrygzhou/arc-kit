@@ -92,6 +92,30 @@ Fallbacks (documented, not used today):
 
 ---
 
+## Local macro: `Technology_DataStore`
+
+The pinned stdlib (3.2.2) has **no DataStore macro** — ArchiMate 3.2's
+Technology-layer DataStore is missing from the PlantUML library. Define it
+locally, once per diagram, immediately after the pinned include (mirroring
+the stdlib's own `!unquoted procedure` shape), and use it for physical
+stores and persisted entities — e.g. the Zachman What (Data) perspectives
+4–5, where `Application_DataObject` would collapse the logical/physical
+distinction:
+
+```plantuml
+!include <archimate/Archimate>
+!unquoted procedure Technology_DataStore($alias, $label, $nest=0)
+  database "$label" as $alias $ARCH_TECHNOLOGY_FILLCOLOR
+!endprocedure
+```
+
+The `database` shape renders the cylinder glyph; `$ARCH_TECHNOLOGY_FILLCOLOR`
+keeps the Technology layer fill (theme tokens still apply — no hard-coded
+hex). This is a local extension, not a stdlib macro: it does not change the
+61-macro count in § Pinned API, and diagrams using it must carry the
+definition in their own source (the definition is not shared between
+diagrams).
+
 ## Notation Cheat-Sheet
 
 Minimal complete example (mirror of `tests/fixtures/archimate/three-layer.puml`):

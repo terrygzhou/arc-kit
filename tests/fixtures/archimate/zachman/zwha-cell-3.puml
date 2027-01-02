@@ -1,0 +1,18 @@
+@startuml
+!include <archimate/Archimate>
+title Zachman What (Data) — Perspective 3: System Model — Logical data model (system-independent)
+' Render-truth fixture for EYWA-453: Row 3 stays Application_DataObject.
+' Logical entities only — no storage technology, no DDL, no Technology_DataStore.
+LAYOUT_TOP_DOWN()
+Application_DataObject(ledger, "LedgerEntry (logical entity)")
+Application_DataObject(bill, "Bill (logical entity)")
+Application_DataObject(payment, "PaymentTransaction (logical entity)")
+Application_DataObject(deposit, "DepositRecord (logical entity)")
+Application_DataObject(audit, "AuditLog (logical entity)")
+Application_DataObject(outbox, "OutboxEvent (logical entity)")
+Application_DataObject(bankfeed, "BankFeedImport (logical entity)")
+Application_DataObject(settlement, "SettlementBatch (logical entity)")
+Rel_Association(bill, ledger, "references")
+Rel_Association(payment, ledger, "references")
+Rel_Association(settlement, payment, "contains")
+@enduml
