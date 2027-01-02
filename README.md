@@ -42,7 +42,7 @@ Our roadmap is intentionally **different from upstream** and is where our ongoin
 
 Three ways to run ArcKit - pick the one that fits your workflow:
 
-1. **Claude Code plugin** - the premier experience: 85 core commands, 18 marketplace plugins, autonomous research agents, automation hooks, bundled MCP servers, automatic updates.
+1. **Claude Code plugin** - the premier experience: 85 core commands, 19 marketplace plugins, autonomous research agents, automation hooks, bundled MCP servers, automatic updates.
 2. **Codex CLI** - scaffold a project with `arckit init --ai codex`, then drive ArcKit skills inside Codex.
 3. **Bring Your Own LLM** - run `arckit build` recipes against any local or remote OpenAI-compatible endpoint.
 
@@ -58,7 +58,7 @@ curl -fsSL https://raw.githubusercontent.com/terrygzhou/arc-kit/main/install.sh 
 irm https://raw.githubusercontent.com/terrygzhou/arc-kit/main/install.ps1 | iex
 ```
 
-The script detects `claude`, `codex`, `opencode`, `kimi-code`, `vibe`, and GitHub Copilot on your PATH, installs the ArcKit CLI when a CLI-based assistant (codex / opencode / copilot) is found, and prints per-assistant next-step commands.
+The script detects `claude`, `codex`, `opencode`, `kimi-code`, `vibe`, `paperclip`, and GitHub Copilot on your PATH, installs the ArcKit CLI when a CLI-based assistant (codex / opencode / copilot) is found, and prints per-assistant next-step commands.
 
 ### Claude Code
 
@@ -75,7 +75,7 @@ Then in Claude Code, add the ArcKit marketplace:
 /plugin marketplace add terrygzhou/arc-kit
 ```
 
-The marketplace ships **18 plugins** - install the core plus only the overlays you need:
+The marketplace ships **19 plugins** - install the core plus only the overlays you need:
 
 ```bash
 # Core (85 commands - UK Government civilian + generic enterprise)
@@ -88,15 +88,15 @@ claude plugin install arckit arckit-uae
 claude plugin install arckit arckit-{uae,fr,ca,eu,at,au,us,uk-nhs,uk-gcloud}
 
 # Enterprise architecture and AI agent governance overlays
-claude plugin install arckit arckit-togaf-adm arckit-oaa arckit-it4it arckit-agent-architecture
+claude plugin install arckit arckit-togaf-adm arckit-oaa arckit-it4it arckit-agent-architecture arckit-zachman
 ```
 
 No project initialization is needed - the plugin provides everything. Use the commands directly:
 
 ```text
-/arckit:principles Create principles for a financial services company
-/arckit:requirements Build a payment processing system...
-/arckit:sow Generate RFP for vendor selection
+$arckit-principles  Create principles for a financial services company
+$arckit-requirements  Build a payment processing system...
+$arckit-sow  Generate RFP for vendor selection
 ```
 
 Updates are automatic via the marketplace - no action needed.
@@ -200,7 +200,7 @@ arckit config set llm.base_url http://127.0.0.1:8080
 arckit config set llm.model Qwen3.6-27B
 ```
 
-**Presets** — `arckit local setup` includes a wizard with common local endpoints (Ollama, SGLang, vLLM). SGLang on port 8080 is a built-in preset.
+**Presets** — `arckit local setup` includes a wizard with common local endpoints: Ollama (`http://127.0.0.1:11434`), SGLang/vLLM (`http://127.0.0.1:8000`), and SGLang on a custom port such as 8080.
 
 **Retry behaviour** — failed LLM calls retry with exponential backoff (2s → 4s → 8s) before failing the wave. Configure via `--base-url` and `--model` per-build, or persist via `arckit config`.
 
@@ -231,9 +231,9 @@ irm https://raw.githubusercontent.com/terrygzhou/arc-kit/main/install.ps1 | iex
 
 How it works:
 
-- **Detection** — the script checks for `claude`, `codex`, `opencode`, `kimi-code`, `vibe`, and GitHub Copilot (`code` / `code-insiders`) on your `PATH`.
+- **Detection** — the script checks for `claude`, `codex`, `opencode`, `kimi-code`, `vibe`, `paperclip`, and GitHub Copilot (`code` / `code-insiders`) on your `PATH`.
 - **Conditional CLI install** — the ArcKit Python CLI is installed only when a CLI-based assistant (codex, opencode, or copilot) is detected. Claude Code alone uses the plugin marketplace and needs no CLI.
-- **Install chain** — `uv tool install` first, then `pipx`, then `pip install --user` as a fallback; the script picks whichever it finds.
+- **Install chain** — `uv tool install` first, then `pipx`, then a pip-based fallback: the `.sh` installer bootstraps `uv` via pip and installs with `uv tool install`, while the `.ps1` installer uses `pip install --user`; the script picks whichever it finds.
 - **Per-assistant next steps** — when done, the script prints the exact install command for each assistant it detected (e.g. `claude plugin marketplace add terrygzhou/arc-kit` for Claude Code, `arckit init my-project --ai codex` for Codex CLI).
 
 For the manual steps behind each path, see the [Claude Code](#claude-code), [Codex CLI](#codex-cli), and [Bring Your Own LLM](#bring-your-own-llm) sections, or the [Installation from Source](#installation-from-source) section at the end of this README.
@@ -497,6 +497,10 @@ ArcKit guides you through the enterprise architecture lifecycle in gated phases.
 
 **`/arckit:strategy-umbrella`** → Guided umbrella: intake interview → strategy → phased roadmap → backlog → traceability, with traceability across every step. CLI: `arckit strategy 001 --goal traceability`.
 
+**`/arckit:strategy-planner`** → Guided strategy planner: the same intake → strategy → phased roadmap → backlog chain as the umbrella, plus a chain-status report showing which stages are complete, stale, or missing. Use it to (re)drive an existing strategy effort and see at a glance what still needs doing.
+
+**`/arckit:strategy-reconcile`** → Consistency check across an existing chain: do the roadmap phases deliver what the strategy plan intends, and do the backlog items deliver what the roadmap promises? Flags gaps and conflicts between pillars → roadmap phases → backlog items.
+
 ### Phase 7.7: Architecture Decision Records
 
 **`/arckit:adr`** → Document decisions in MADR v4.0 format enhanced for UK Government.
@@ -591,8 +595,12 @@ For organisations operating in the EU or under French jurisdiction — public se
 |-----------|---------|-------|
 | [Claude Code](https://www.anthropic.com/claude-code) | ✅ Premier | **Primary platform.** Plugin with agents, hooks, MCP servers, and auto-updates |
 | [GitHub Copilot](https://github.com/features/copilot) | ✅ Core | VS Code prompt files, custom agents, and repo-wide instructions (`arckit init --ai copilot`) |
-| [OpenAI Codex CLI](https://chatgpt.com/features/codex) | ✅ Core | CLI with commands and templates. ChatGPT Plus/Pro/Enterprise ([Setup Guide](.codex/README.md)) |
+| [OpenAI Codex CLI](https://chatgpt.com/features/codex) | ✅ Core | CLI with commands and templates. ChatGPT Plus/Pro/Enterprise ([Setup Guide](extensions/arckit-codex/README.md)) |
 | [OpenCode CLI](https://opencode.net/cli) | ✅ Core | CLI with commands and templates |
+| [Gemini CLI](https://github.com/google-gemini/gemini-cli) | ✅ Core | Extension with TOML commands, hooks, and MCP servers (`extensions/arckit-gemini/`) |
+| [Paperclip](https://github.com/terrygzhou/arckit-paperclip) | ✅ Core | TypeScript plugin with commands, agents, and skills (`extensions/arckit-paperclip/`) |
+| [Mistral Vibe CLI](https://github.com/terrygzhou/arckit-vibe) | ✅ Core | Extension linked into `~/.vibe/extensions/` (`extensions/arckit-vibe/`) |
+| [Kimi Code CLI](https://github.com/terrygzhou/arckit-kimi) | ✅ Core | Agent Skills invoked as `/skill:arckit-<command>`, with bundled MCP servers (`extensions/arckit-kimi/`) |
 
 > **Platform Support**: ArcKit is developed and tested on **Linux**. Windows has limited support — hooks (session init, project context, filename validation, MCP auto-allow) require bash and jq which are not available on stock Windows. For the best experience on Windows, use a **devcontainer** or **WSL2**.
 
@@ -815,6 +823,9 @@ Core ArcKit commands with maturity status.
 |  `/arckit:wardley.climate`  |  Assess 32 climatic patterns affecting mapped components  |  🟣 Experimental  |
 |  `/arckit:strategy`  |  Synthesise strategic artifacts into executive-level Architecture Strategy document  |  🔵 Beta  |
 |  `/arckit:strategy-plan`  |  Create a Strategy Plan artifact — vision, pillars, portfolio alignment, prioritization, roadmap linkage, risks, governance  |  🔵 Beta  |
+|  `/arckit:strategy-planner`  |  Guided strategy umbrella — intake interview → strategy → phased roadmap → backlog items, with traceability and a chain-status report  |  🔵 Beta  |
+|  `/arckit:strategy-reconcile`  |  Reconcile strategy, roadmap, and backlog into a single consistency check — pillars → roadmap phases → backlog items, with gaps and conflicts flagged  |  🔵 Beta  |
+|  `/arckit:strategy-umbrella`  |  Guided strategy umbrella — intake interview → strategy → phased roadmap → backlog items, with traceability across the whole chain  |  🔵 Beta  |
 |  `/arckit:roadmap`  |  Create strategic architecture roadmap with multi-year timeline, capability evolution, and governance  |  🔵 Beta  |
 |  `/arckit:strategy-roadmap`  |  Synthesise strategy and roadmap into a single executive artifact  |  🔵 Beta  |
 |  `/arckit:framework`  |  Transform architecture artifacts into a structured, reusable framework with principles, patterns, and implementation guidance  |  🔵 Beta  |
@@ -876,6 +887,9 @@ These commands use the [govreposcrape MCP](https://github.com/MHCLG/govreposcrap
 |  `/arckit:diagram`  |  Generate architecture diagrams using Mermaid for visual documentation  |  🟢 Live  |
 |  `/arckit:solution-design`  |  Generate a UML 2.5.1 solution design document with six embedded PlantUML diagram views  |  🟣 Experimental  |
 |  `/arckit:dfd`  |  Generate Yourdon-DeMarco Data Flow Diagrams (DFDs) with structured analysis notation  |  🟣 Experimental  |
+|  `/arckit:archimate`  |  Generate ArchiMate layer views (business, application, technology, optional data and motivation) in PlantUML ArchiMate notation  |  🔵 Beta  |
+|  `/arckit:bmm`  |  Generate a BMM 1.3 Business Motivation Model (stakeholders, outcomes, drivers, goals, objectives, measures, strategic themes, capabilities) plus ArchiMate motivation/strategy views  |  🔵 Beta  |
+|  `/arckit:adm-phase-map`  |  Map artefacts to TOGAF ADM phases — which artefacts belong to which ADM phase, with gaps and phase-transition gates  |  🔵 Beta  |
 |  `/arckit:hld-review`  |  Review High-Level Design (HLD) against architecture principles and requirements  |  🔵 Beta  |
 |  `/arckit:dld-review`  |  Review Detailed Design (DLD) for implementation readiness  |  🔵 Beta  |
 
@@ -897,7 +911,14 @@ These commands use the [govreposcrape MCP](https://github.com/MHCLG/govreposcrap
 | Command | Description | Status |
 |---------|-------------|--------|
 |  `/arckit:analyze`  |  Perform comprehensive governance quality analysis across architecture artifacts  |  🔵 Beta  |
-|  `/arckit:principles-compliance`  |  Assess compliance with architecture principles and generate scorecard with evidence, gaps, and recommendations  |  🟢 Live  |
+|  `/arckit:principles-compliance`  |  Assess compliance of project artefacts against the global EP register (EPNN) — scorecard, violation/at-risk detail, and remediation plan  |  🟢 Live  |
+|  `/arckit:tcop`  |  Generate a Technology Code of Practice (TCoP) review document for a UK Government technology project  |  🔵 Beta  |
+|  `/arckit:secure`  |  Generate a Secure by Design assessment for UK Government projects (civilian departments)  |  🔵 Beta  |
+|  `/arckit:mod-secure`  |  Generate a MOD Secure by Design assessment for UK Ministry of Defence projects using CAAT and continuous assurance  |  🔵 Beta  |
+|  `/arckit:ai-playbook`  |  Assess UK Government AI Playbook compliance for responsible AI deployment  |  🔵 Beta  |
+|  `/arckit:atrs`  |  Generate an Algorithmic Transparency Recording Standard (ATRS) record for AI/algorithmic tools  |  🔵 Beta  |
+|  `/arckit:jsp-936`  |  Generate MOD JSP 936 AI assurance documentation for defence AI/ML systems  |  🔵 Beta  |
+|  `/arckit:service-assessment`  |  Prepare for GDS Service Standard assessment — analyse evidence against the 14 points, identify gaps, generate a readiness report  |  🔵 Beta  |
 |  `/arckit:story`  |  Generate comprehensive project story with timeline analysis, traceability, and governance achievements  |  🟢 Live  |
 |  `/arckit:presentation`  |  Generate MARP slide deck from project artifacts for governance boards and stakeholder briefings  |  🔵 Beta  |
 |  `/arckit:conformance`  |  Assess architecture conformance — ADR decision implementation, cross-decision consistency, architecture drift, technical debt, and custom constraint rules  |  🔵 Beta  |
@@ -1002,7 +1023,7 @@ Key references live in `docs/` and top-level guides:
 
 - **Python 3.11+**
 - **Git** (optional but recommended)
-- **AI Coding Agent**: [Claude Code](https://www.anthropic.com/claude-code) v2.1.219+ (via plugin), [OpenCode CLI](https://opencode.net/cli) (via CLI), or [OpenAI Codex CLI](https://chatgpt.com/features/codex) (via CLI)
+- **AI Coding Agent**: [Claude Code](https://www.anthropic.com/claude-code) v2.1.219+ (via plugin), [OpenAI Codex CLI](https://chatgpt.com/features/codex), [OpenCode CLI](https://opencode.net/cli), [Gemini CLI](https://github.com/google-gemini/gemini-cli), [Mistral Vibe](https://github.com/terrygzhou/arckit-vibe), [Kimi Code CLI](https://github.com/terrygzhou/arckit-kimi), or Paperclip (all via extension or `arckit init`)
 - **uv** for package management: [Install uv](https://docs.astral.sh/uv/)
 
 ---
@@ -1083,7 +1104,7 @@ This runs `/arckit:health` every 30 minutes, surfacing stale research, forgotten
 
 ## License
 
-MIT License - see [LICENSE](LICENSE) for details.
+MIT License - see [plugins/arckit-claude/LICENSE](plugins/arckit-claude/LICENSE) for details.
 
 > **Exception:** the `plugins/arckit-uk-gcloud/` overlay is **proprietary** (not MIT) — see [`plugins/arckit-uk-gcloud/LICENSE`](plugins/arckit-uk-gcloud/LICENSE).
 
