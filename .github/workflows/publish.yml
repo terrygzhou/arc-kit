@@ -13,7 +13,7 @@ concurrency:
 jobs:
   publish:
     name: Build & Publish to PyPI
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, pop-os]
     # Defense-in-depth: only the canonical fork owns the PYPI_API_TOKEN repo
     # secret, so never build/upload from a fork that lacks it.
     if: github.repository == 'terrygzhou/arc-kit'
