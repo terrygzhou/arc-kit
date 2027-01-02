@@ -24,6 +24,7 @@ PLUGIN_COMMAND_DIRS = [
     REPO_ROOT / "plugins" / "arckit-oaa" / "commands",
     REPO_ROOT / "plugins" / "arckit-it4it" / "commands",
     REPO_ROOT / "plugins" / "arckit-agent-architecture" / "commands",
+    REPO_ROOT / "plugins" / "arckit-zachman" / "commands",
     REPO_ROOT / "plugins" / "arckit-claude" / "commands",
 ]
 # arckit-fde, arckit-repo, and arckit-uk-gcloud are absent by design: they are

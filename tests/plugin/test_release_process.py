@@ -61,6 +61,7 @@ EXPECTED_CLAUDE_MARKETPLACE_SOURCES = {
         "plugins/arckit-agent-architecture",
         "MIT",
     ),
+    "arckit-zachman": ("./plugins/zachman", "plugins/arckit-zachman", "MIT"),
     "arckit-repo": ("./plugins/repo", "plugins/arckit-repo", "MIT"),
 }
 
