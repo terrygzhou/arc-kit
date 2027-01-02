@@ -1,0 +1,577 @@
+# EYWA-451 — Zachman Framework: Test Cases
+
+- **Spec:** `docs/sdlc/EYWA-451-srs.md` (US / FR / AC IDs)
+- **Design:** `docs/sdlc/EYWA-451-design.md`
+- **Status:** Draft — statuses recorded from the 2027-01-02 run of
+  `tests/plugin/test_zachman_conformance.py` (44 passed) plus inspection
+  of the shipped commands/reference. Re-run at the verify step (T-5) and
+  update Status from that run only.
+- **Traceability:** `US-x → FR-x (US-x) → AC-x.y → TC-USx-nn`. One TC per
+  SRS acceptance scenario, plus edge-case TCs.
+
+## TC-US1-01: Umbrella matrix has all 36 cells
+
+**User story:** US-1
+
+**Traces to:** FR-1 (US-1), AC-1.1
+
+**Type:** unit
+
+**Priority:** Must
+
+**Preconditions:** `plugins/arckit-zachman/templates/zachman-template.md` exists on the branch.
+
+**Steps (Given / When / Then):**
+
+1. Given the umbrella template
+2. When its `{cell_<row>_<interrogative>}` tokens are extracted
+3. Then exactly 36 tokens exist, covering rows 1–6 and all six interrogatives, and the template names all six perspectives and all six interrogatives
+
+**Expected result:** 36 cell tokens; row set `{1,2,3,4,5,6}`; column set `{what,how,where,who,when,why}`.
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` — `test_umbrella_template_has_36_cell_matrix`
+
+**Status:** Pass
+
+---
+
+## TC-US1-02: Missing interrogative means Not started, not invented
+
+**User story:** US-1
+
+**Traces to:** FR-2 (US-1), AC-1.2
+
+**Type:** e2e
+
+**Priority:** Must
+
+**Preconditions:** A project with no interrogative artefacts; the umbrella command is run with the "existing artefacts only" basis.
+
+**Steps (Given / When / Then):**
+
+1. Given no `ZWHA`/`ZHOW`/`ZWHR`/`ZWHO`/`ZWHEN`/`ZWHY` artefact exists
+2. When the umbrella command classifies the cells
+3. Then all 36 cells are Not started and none carries a source link
+
+**Expected result:** Coverage counts read 0 Populated / 0 Deferred / 0 TBD / 36 Not started; no cell is assumed from unrelated evidence.
+
+**Evidence:** `plugins/arckit-zachman/commands/zachman.md` Step 1 + Step 3 (manual run at design review; no pytest covers runtime classification).
+
+**Status:** Not run
+
+---
+
+## TC-US1-03: Layer map has one element per interrogative, stacked
+
+**User story:** US-1
+
+**Traces to:** FR-3 (US-1), AC-1.3
+
+**Type:** contract
+
+**Priority:** Must
+
+**Preconditions:** The rendered fixture `tests/fixtures/archimate/zachman/zachman-layer-map.{puml,svg}` exists.
+
+**Steps (Given / When / Then):**
+
+1. Given the fixture `.puml`
+2. When it is inspected
+3. Then it carries the pinned `!include <archimate/Archimate>`, `LAYOUT_TOP_DOWN()`, exactly one element per interrogative (Motivation_Goal, Business_Process, Business_Actor, Application_DataObject, Technology_Node, Implementation_Event), and `Rel_Realization`/`Rel_Triggering` edges
+
+**Expected result:** Six elements, one per interrogative, no extra elements; the committed `.svg` contains all six labels, only W3C URLs, and Motivation above Function above Data above Network above Time.
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` — `test_fixture_puml_one_element_per_interrogative`, `test_fixture_svg_self_contained_and_stacked`
+
+**Status:** Pass
+
+---
+
+## TC-US2-01: What artefact has six perspective rows and six detail sections
+
+**User story:** US-2
+
+**Traces to:** FR-4 (US-2), AC-2.1
+
+**Type:** unit
+
+**Priority:** Must
+
+**Preconditions:** `plugins/arckit-zachman/templates/zachman-what-template.md` exists.
+
+**Steps (Given / When / Then):**
+
+1. Given the What template
+2. When its Perspective Coverage rows and model-detail sections are counted
+3. Then there are exactly six coverage rows and six `### Perspective i — …` sections (Scope through Functional / Operational), each with a `{coverage_<i>_status}` token
+
+**Expected result:** Exactly 6 rows, exactly 6 detail sections, one status token per perspective.
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` — `test_interrogative_template_has_six_perspectives[zachman-what]`
+
+**Status:** Pass
+
+---
+
+## TC-US2-02: What view uses only the data primary family
+
+**User story:** US-2
+
+**Traces to:** FR-5 (US-2), AC-2.2
+
+**Type:** inspection
+
+**Priority:** Must
+
+**Preconditions:** `references/zachman-reference.md` mapping table and `commands/zachman-what.md` macro list are readable.
+
+**Steps (Given / When / Then):**
+
+1. Given the What command and reference
+2. When their element/relationship macros are compared
+3. Then the primary family is Application/Business data (`Application_DataObject`, `Business_Object`) and secondary families enter only via `Rel_Realization` / `Rel_Serving`
+
+**Expected result:** No element is stereotyped into a second co-equal family.
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` — `test_reference_covers_full_matrix` (asserts `Application_DataObject`); manual read of `commands/zachman-what.md` macro list.
+
+**Status:** Pass
+
+---
+
+## TC-US3-01: How artefact has six perspective rows and six detail sections
+
+**User story:** US-3
+
+**Traces to:** FR-6 (US-3), AC-3.1
+
+**Type:** unit
+
+**Priority:** Must
+
+**Preconditions:** `plugins/arckit-zachman/templates/zachman-how-template.md` exists.
+
+**Steps (Given / When / Then):**
+
+1. Given the How template
+2. When its Perspective Coverage rows and model-detail sections are counted
+3. Then there are exactly six coverage rows and six `### Perspective i — …` sections, each with a `{coverage_<i>_status}` token
+
+**Expected result:** Exactly 6 rows, exactly 6 detail sections.
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` — `test_interrogative_template_has_six_perspectives[zachman-how]`
+
+**Status:** Pass
+
+---
+
+## TC-US3-02: How view uses only the behaviour primary family
+
+**User story:** US-3
+
+**Traces to:** FR-7 (US-3), AC-3.2
+
+**Type:** inspection
+
+**Priority:** Must
+
+**Preconditions:** `references/zachman-reference.md` mapping table and `commands/zachman-how.md` macro list are readable.
+
+**Steps (Given / When / Then):**
+
+1. Given the How command and reference
+2. When their macros are compared
+3. Then the primary family is Business/Application behaviour (`Business_Process`, `Business_Function`, `Application_Process`) with realization edges from application to business
+
+**Expected result:** No element is stereotyped outside the behaviour family except as a realization target.
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` — `test_reference_covers_full_matrix` (asserts `Business_Process`).
+
+**Status:** Pass
+
+---
+
+## TC-US4-01: Where artefact has six perspective rows and six detail sections
+
+**User story:** US-4
+
+**Traces to:** FR-8 (US-4), AC-4.1
+
+**Type:** unit
+
+**Priority:** Must
+
+**Preconditions:** `plugins/arckit-zachman/templates/zachman-where-template.md` exists.
+
+**Steps (Given / When / Then):**
+
+1. Given the Where template
+2. When its Perspective Coverage rows and model-detail sections are counted
+3. Then there are exactly six coverage rows and six `### Perspective i — …` sections, each with a `{coverage_<i>_status}` token
+
+**Expected result:** Exactly 6 rows, exactly 6 detail sections.
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` — `test_interrogative_template_has_six_perspectives[zachman-where]`
+
+**Status:** Pass
+
+---
+
+## TC-US4-02: Where view uses only the Technology/Physical family
+
+**User story:** US-4
+
+**Traces to:** FR-9 (US-4), AC-4.2
+
+**Type:** inspection
+
+**Priority:** Must
+
+**Preconditions:** `references/zachman-reference.md` mapping table and `commands/zachman-where.md` macro list are readable.
+
+**Steps (Given / When / Then):**
+
+1. Given the Where command and reference
+2. When their macros are compared
+3. Then the primary family is Technology/Physical (`Technology_Node`, `Technology_CommunicationNetwork`, `Physical_Facility`) with realization edges from node to location
+
+**Expected result:** No element is stereotyped outside the Technology/Physical family except as a realization target.
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` — `test_reference_covers_full_matrix` (asserts `Technology_Node`).
+
+**Status:** Pass
+
+---
+
+## TC-US5-01: Who artefact has six perspective rows and six detail sections
+
+**User story:** US-5
+
+**Traces to:** FR-10 (US-5), AC-5.1
+
+**Type:** unit
+
+**Priority:** Must
+
+**Preconditions:** `plugins/arckit-zachman/templates/zachman-who-template.md` exists.
+
+**Steps (Given / When / Then):**
+
+1. Given the Who template
+2. When its Perspective Coverage rows and model-detail sections are counted
+3. Then there are exactly six coverage rows and six `### Perspective i — …` sections, each with a `{coverage_<i>_status}` token
+
+**Expected result:** Exactly 6 rows, exactly 6 detail sections.
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` — `test_interrogative_template_has_six_perspectives[zachman-who]`
+
+**Status:** Pass
+
+---
+
+## TC-US5-02: Who view uses only the organisation/Motivation family
+
+**User story:** US-5
+
+**Traces to:** FR-11 (US-5), AC-5.2
+
+**Type:** inspection
+
+**Priority:** Must
+
+**Preconditions:** `references/zachman-reference.md` mapping table and `commands/zachman-who.md` macro list are readable.
+
+**Steps (Given / When / Then):**
+
+1. Given the Who command and reference
+2. When their macros are compared
+3. Then the primary family is Business organisation/Motivation (`Business_Actor`, `Business_Role`, `Motivation_Stakeholder`) with assignment edges from role to process/actor
+
+**Expected result:** No element is stereotyped outside the organisation/Motivation family except as an assignment target.
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` — `test_reference_covers_full_matrix` (asserts `Business_Role`); fixture asserts `Business_Actor`.
+
+**Status:** Pass
+
+---
+
+## TC-US6-01: When artefact has six perspective rows and six detail sections
+
+**User story:** US-6
+
+**Traces to:** FR-12 (US-6), AC-6.1
+
+**Type:** unit
+
+**Priority:** Must
+
+**Preconditions:** `plugins/arckit-zachman/templates/zachman-when-template.md` exists.
+
+**Steps (Given / When / Then):**
+
+1. Given the When template
+2. When its Perspective Coverage rows and model-detail sections are counted
+3. Then there are exactly six coverage rows and six `### Perspective i — …` sections, each with a `{coverage_<i>_status}` token
+
+**Expected result:** Exactly 6 rows, exactly 6 detail sections.
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` — `test_interrogative_template_has_six_perspectives[zachman-when]`
+
+**Status:** Pass
+
+---
+
+## TC-US6-02: When view uses only the Implementation/events family
+
+**User story:** US-6
+
+**Traces to:** FR-13 (US-6), AC-6.2
+
+**Type:** inspection
+
+**Priority:** Must
+
+**Preconditions:** `references/zachman-reference.md` mapping table and `commands/zachman-when.md` macro list are readable.
+
+**Steps (Given / When / Then):**
+
+1. Given the When command and reference
+2. When their macros are compared
+3. Then the primary family is Implementation/events (`Implementation_Event`, `Implementation_Plateau`, `Business_Event`) and sequencing uses `Rel_Triggering`, not a timeline swimlane
+
+**Expected result:** No element is stereotyped outside the Implementation/events family; no Gantt-style rendering.
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` — `test_reference_covers_full_matrix` (asserts `Implementation_Event`); fixture asserts `Implementation_Event` + `Rel_Triggering`.
+
+**Status:** Pass
+
+---
+
+## TC-US7-01: Why artefact has six perspective rows and six detail sections
+
+**User story:** US-7
+
+**Traces to:** FR-14 (US-7), AC-7.1
+
+**Type:** unit
+
+**Priority:** Must
+
+**Preconditions:** `plugins/arckit-zachman/templates/zachman-why-template.md` exists.
+
+**Steps (Given / When / Then):**
+
+1. Given the Why template
+2. When its Perspective Coverage rows and model-detail sections are counted
+3. Then there are exactly six coverage rows and six `### Perspective i — …` sections, each with a `{coverage_<i>_status}` token
+
+**Expected result:** Exactly 6 rows, exactly 6 detail sections.
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` — `test_interrogative_template_has_six_perspectives[zachman-why]`
+
+**Status:** Pass
+
+---
+
+## TC-US7-02: Why view uses only the Motivation/Strategy family
+
+**User story:** US-7
+
+**Traces to:** FR-15 (US-7), AC-7.2
+
+**Type:** inspection
+
+**Priority:** Must
+
+**Preconditions:** `references/zachman-reference.md` mapping table and `commands/zachman-why.md` macro list are readable.
+
+**Steps (Given / When / Then):**
+
+1. Given the Why command and reference
+2. When their macros are compared
+3. Then the primary family is Motivation/Strategy (`Motivation_Driver`, `Motivation_Goal`, `Motivation_Constraint`, `Strategy_Capability`) and drivers influence goals through `Rel_Influence`
+
+**Expected result:** No element is stereotyped outside the Motivation/Strategy family; goals are connected to drivers, not listed in isolation.
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` — `test_reference_covers_full_matrix` (asserts `Motivation_Goal`); manual read of `commands/zachman-why.md` macro list.
+
+**Status:** Pass
+
+---
+
+## TC-US8-01: Every artefact records gates Z1–Z6
+
+**User story:** US-8
+
+**Traces to:** FR-16 (US-8), AC-8.1
+
+**Type:** unit
+
+**Priority:** Must
+
+**Preconditions:** All seven templates and `references/zachman-reference.md` exist.
+
+**Steps (Given / When / Then):**
+
+1. Given any of the seven templates
+2. When its Quality Gate table is inspected
+3. Then it contains rows for Z1, Z2, Z3, Z4, Z5, and Z6, and the reference defines all six gates
+
+**Expected result:** 7 templates × 6 gates + 6 gate definitions in the reference.
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` — `test_template_shell` (×7), `test_reference_covers_full_matrix`
+
+**Status:** Pass
+
+---
+
+## TC-US8-02: Coverage rows force a disposition per perspective
+
+**User story:** US-8
+
+**Traces to:** FR-17 (US-8), AC-8.2
+
+**Type:** unit
+
+**Priority:** Must
+
+**Preconditions:** An interrogative template exists.
+
+**Steps (Given / When / Then):**
+
+1. Given an interrogative template
+2. When its coverage rows are inspected
+3. Then each of the six rows carries a `{coverage_<i>_status}` token, so generation cannot leave a perspective silently absent
+
+**Expected result:** Six status tokens, one per perspective row.
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` — `test_interrogative_template_has_six_perspectives` (×6)
+
+**Status:** Pass
+
+---
+
+## TC-US8-03: All seven doc-types are single-instance
+
+**User story:** US-8
+
+**Traces to:** FR-18 (US-8), AC-8.3
+
+**Type:** unit
+
+**Priority:** Must
+
+**Preconditions:** `plugins/arckit-claude/config/doc-types.mjs` and `plugins/arckit-claude/commands/pages.md` are readable.
+
+**Steps (Given / When / Then):**
+
+1. Given the doc-type registry
+2. When the seven Zachman codes are looked up
+3. Then each is present in `DOC_TYPES` with category `Architecture`, absent from `MULTI_INSTANCE_TYPES`, and present in the `/arckit:pages` allow-list
+
+**Expected result:** 7 codes registered, 0 multi-instance, 7 pages rows; `python3 scripts/check-doc-type-registry.py` and `python3 scripts/check-multi-instance-parity.py` both pass.
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` — `test_all_codes_registered_in_doc_types`, `test_no_code_is_multi_instance`, `test_all_codes_in_pages_allow_list`; registry scripts run 2027-01-02.
+
+**Status:** Pass
+
+---
+
+## TC-US8-04: More than 12 elements in a layer splits, never drops
+
+**User story:** US-8
+
+**Traces to:** FR-16 (US-8), AC-8.1
+
+**Type:** inspection
+
+**Priority:** Should
+
+**Preconditions:** Any interrogative command and the reference gate table are readable.
+
+**Steps (Given / When / Then):**
+
+1. Given a generated view whose layer would hold more than 12 elements
+2. When gate Z4 is applied
+3. Then the view is split at a natural boundary and the sibling view is cross-linked, with no element dropped
+
+**Expected result:** Z4 wording ("≤ 12 elements per layer", "split-never-drop") appears in every command and in the reference.
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` — `test_command_intake_and_svg_clauses` (asserts "12 elements per layer" in all 7 commands); reference gate Z4.
+
+**Status:** Pass
+
+---
+
+## TC-US9-01: Recipe contains exactly the seven targets
+
+**User story:** US-9
+
+**Traces to:** FR-19 (US-9), AC-9.1
+
+**Type:** unit
+
+**Priority:** Must
+
+**Preconditions:** `plugins/arckit-zachman/recipes/zachman-full.yaml` exists.
+
+**Steps (Given / When / Then):**
+
+1. Given the recipe
+2. When its targets are listed
+3. Then there are exactly seven targets — ZACH plus ZWHA, ZHOW, ZWHR, ZWHO, ZWHEN, ZWHY — each with `skill: arckit-zachman:<command>` and `output.type` equal to its doc-type
+
+**Expected result:** 7 targets, 7 distinct commands, 7 distinct doc-types.
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` — `test_recipe_covers_all_commands`
+
+**Status:** Pass
+
+---
+
+## TC-US9-02: Recipe order is a suggestion, not a dependency chain
+
+**User story:** US-9
+
+**Traces to:** FR-20 (US-9), AC-9.2
+
+**Type:** inspection
+
+**Priority:** Should
+
+**Preconditions:** `recipes/zachman-full.yaml` is readable.
+
+**Steps (Given / When / Then):**
+
+1. Given the recipe header and dependency lists
+2. When they are read
+3. Then the header states the order is suggested (What before How), only ZHOW depends on ZWHA, and every other interrogative depends only on PRIN
+
+**Expected result:** No chain ZWHA → ZHOW → ZWHR → …; ZACH and the five other interrogatives are independent of each other.
+
+**Evidence:** `plugins/arckit-zachman/recipes/zachman-full.yaml` (manual read, 2027-01-02).
+
+**Status:** Pass
+
+---
+
+## Coverage summary
+
+| Story | TCs | Must | Status at draft |
+|-------|-----|------|-----------------|
+| US-1 | TC-US1-01 … TC-US1-03 | 3 | 2 Pass, 1 Not run (runtime) |
+| US-2 | TC-US2-01 … TC-US2-02 | 2 | 2 Pass |
+| US-3 | TC-US3-01 … TC-US3-02 | 2 | 2 Pass |
+| US-4 | TC-US4-01 … TC-US4-02 | 2 | 2 Pass |
+| US-5 | TC-US5-01 … TC-US5-02 | 2 | 2 Pass |
+| US-6 | TC-US6-01 … TC-US6-02 | 2 | 2 Pass |
+| US-7 | TC-US7-01 … TC-US7-02 | 2 | 2 Pass |
+| US-8 | TC-US8-01 … TC-US8-04 | 3 + 1 Should | 4 Pass |
+| US-9 | TC-US9-01 … TC-US9-02 | 1 + 1 Should | 2 Pass |
+| **Total** | **21** | | **20 Pass, 1 Not run** |
+
+The one Not run TC (TC-US1-02, runtime classification of an empty
+project) needs a live command run; it is the first thing to execute at
+the verify step. All Must TCs are therefore not yet finally verified —
+which is exactly why this step stays in `specify_plan` until Terry
+approves the SRS and design review confirms the runtime behaviour.

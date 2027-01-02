@@ -1,0 +1,65 @@
+# zachman Delta — EYWA-451
+
+US/FR/AC IDs are identical to `docs/sdlc/EYWA-451-srs.md` (the SRS is
+authoritative; this delta is the OpenSpec projection). Test cases:
+`docs/sdlc/EYWA-451-test-cases.md` (`AC-x.y → TC-USx-nn`).
+
+## ADDED Requirements
+
+### Requirement: Umbrella coverage matrix (US-1)
+The umbrella command (`/arckit:zachman`, doc-type `ZACH`) SHALL report
+all 36 cells (6 perspectives × 6 interrogatives), each classified
+Populated, Deferred, TBD, or Not started and linked to its source
+artefact where one exists (FR-1). A cell with no evidence SHALL be Not
+started, evidence-assisted classifications marked provisional (FR-2).
+The umbrella SHALL emit one PlantUML-ArchiMate layer-map view with
+exactly one element per interrogative (six total), stereotyped to its
+primary ArchiMate family, with realization edges down the stack (FR-3).
+
+#### Scenario: no interrogative artefacts exist
+- **WHEN** the umbrella command runs on an empty project
+- **THEN** all 36 cells classify as Not started, with no invented source (AC-1.2)
+
+#### Scenario: layer map is a framework map
+- **WHEN** the umbrella view is inspected
+- **THEN** it contains exactly six elements, one per interrogative, with Motivation above Function/People above Data above Network above Time (AC-1.3)
+
+### Requirement: Interrogative artefacts cover all six perspectives (US-2 … US-7)
+Each interrogative command SHALL cover all six perspectives for its
+column — What/data (ZWHA, FR-4/FR-5), How/function (ZHOW, FR-6/FR-7),
+Where/network (ZWHR, FR-8/FR-9), Who/people (ZWHO, FR-10/FR-11),
+When/time (ZWHEN, FR-12/FR-13), Why/motivation (ZWHY, FR-14/FR-15) —
+each perspective dispositioned Populated, Deferred, or TBD, with the
+view stereotyped only into the interrogative's primary ArchiMate family
+(secondary families only via realization/serving edges).
+
+#### Scenario: six perspectives, no silent rows
+- **WHEN** any interrogative template is inspected
+- **THEN** it has exactly six Perspective Coverage rows and six
+  model-detail sections, each with a `{coverage_<i>_status}` token (AC-x.1)
+
+#### Scenario: single primary family
+- **WHEN** any interrogative view is inspected
+- **THEN** its elements use only the interrogative's primary ArchiMate
+  family (AC-x.2)
+
+### Requirement: Quality gates and single-instance artefacts (US-8)
+Every artefact SHALL record gates Z1–Z6 (FR-16), every diagram element
+SHALL trace to at least one perspective row and one source artefact or
+intake answer (FR-17), and all seven doc-types SHALL be single-instance
+at the project root (FR-18): re-running a command bumps the version.
+
+#### Scenario: registry is single-instance
+- **WHEN** the seven codes are looked up
+- **THEN** each is in `DOC_TYPES` (category Architecture) and the pages
+  allow-list, and none is in `MULTI_INSTANCE_TYPES` (AC-8.3)
+
+### Requirement: Full-framework recipe (US-9)
+`recipes/zachman-full.yaml` SHALL contain exactly seven targets — ZACH
+plus ZWHA, ZHOW, ZWHR, ZWHO, ZWHEN, ZWHY — each bound to its command
+and doc-type (FR-19), in a suggested order only (FR-20): ZHOW depends
+on ZWHA, all other interrogatives depend only on PRIN.
+
+#### Scenario: recipe covers all seven
+- **WHEN** the recipe targets are listed
+- **THEN** exactly seven targets exist, one per command/doc-type (AC-9.1)
