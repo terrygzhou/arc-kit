@@ -76,6 +76,7 @@ CLAUDE_PLUGIN_LAYOUT=(
   "plugins/arckit-oaa:plugins/oaa"
   "plugins/arckit-it4it:plugins/it4it"
   "plugins/arckit-agent-architecture:plugins/agent/architecture"
+  "plugins/arckit-zachman:plugins/zachman"
   "plugins/arckit-repo:plugins/repo"
 )
 
