@@ -106,6 +106,17 @@ export const DOC_TYPES = {
   'ITDT':      { name: 'IT4IT Develop and Test',             category: 'Architecture' },
   'ITCF':      { name: 'IT4IT Consume and Fulfil',           category: 'Architecture' },
   'ITOA':      { name: 'IT4IT Operate and Assure',           category: 'Architecture' },
+  // Zachman Framework overlay (arckit-zachman) — 6 × 6 interrogative ×
+  // perspective taxonomy; one single-instance artefact per interrogative
+  // (plus the ZACH umbrella coverage matrix), each rendered as a
+  // PlantUML-ArchiMate view
+  'ZACH':      { name: 'Zachman Framework Overview',        category: 'Architecture' },
+  'ZWHA':      { name: 'Zachman What (Data)',               category: 'Architecture' },
+  'ZHOW':      { name: 'Zachman How (Function)',            category: 'Architecture' },
+  'ZWHR':      { name: 'Zachman Where (Network)',           category: 'Architecture' },
+  'ZWHO':      { name: 'Zachman Who (People)',              category: 'Architecture' },
+  'ZWHEN':     { name: 'Zachman When (Time)',               category: 'Architecture' },
+  'ZWHY':      { name: 'Zachman Why (Motivation)',          category: 'Architecture' },
   // AI Agent Architecture overlay (community)
   'AAGI':      { name: 'Agent Inventory',                  category: 'Architecture' },
   'AAGR':      { name: 'Agent Architecture Specification', category: 'Architecture' },

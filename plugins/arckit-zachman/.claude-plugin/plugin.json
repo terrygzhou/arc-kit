@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "arckit-zachman",
+  "version": "6.12.0",
+  "description": "Zachman Framework — 7 commands: the 6 × 6 interrogative × perspective taxonomy (What / How / Where / Who / When / Why), each perspective rendered as a PlantUML ArchiMate view. Requires arckit core.",
+  "author": {
+    "name": "ArcKit Contributors",
+    "url": "https://github.com/terrygzhou"
+  },
+  "repository": "https://github.com/terrygzhou/arc-kit",
+  "license": "MIT",
+  "defaultEnabled": false,
+  "userConfig": {
+    "default_classification": {
+      "title": "Default Classification",
+      "type": "string",
+      "default": "PUBLIC",
+      "description": "Default document classification (e.g. PUBLIC, OFFICIAL, OFFICIAL-SENSITIVE)"
+    },
+    "organisation_name": {
+      "title": "Organisation Name",
+      "type": "string",
+      "default": "",
+      "description": "Organisation or client name substituted into rendered artefacts"
+    }
+  },
+  "dependencies": [
+    {
+      "name": "arckit",
+      "version": "=6.12.0"
+    }
+  ]
+}

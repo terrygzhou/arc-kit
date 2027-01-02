@@ -250,6 +250,14 @@ Only include these known artifact types. Match by type code pattern `ARC-{PID}-{
 | | ITDT | `ARC-*-ITDT-*.md` | IT4IT Develop and Test |
 | | ITCF | `ARC-*-ITCF-*.md` | IT4IT Consume and Fulfil |
 | | ITOA | `ARC-*-ITOA-*.md` | IT4IT Operate and Assure |
+| **Architecture (Community-contributed — Zachman Framework Overlay)** | | | |
+| | ZACH | `ARC-*-ZACH-*.md` | Zachman Framework Overview |
+| | ZWHA | `ARC-*-ZWHA-*.md` | Zachman What (Data) |
+| | ZHOW | `ARC-*-ZHOW-*.md` | Zachman How (Function) |
+| | ZWHR | `ARC-*-ZWHR-*.md` | Zachman Where (Network) |
+| | ZWHO | `ARC-*-ZWHO-*.md` | Zachman Who (People) |
+| | ZWHEN | `ARC-*-ZWHEN-*.md` | Zachman When (Time) |
+| | ZWHY | `ARC-*-ZWHY-*.md` | Zachman Why (Motivation) |
 | **Governance** | | | |
 | | RISK | `ARC-*-RISK-*.md` | Risk Register |
 | | TRAC | `ARC-*-TRAC-*.md` | Traceability Matrix |
