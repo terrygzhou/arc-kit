@@ -7,6 +7,10 @@
 #   --filename           Return ID with .md extension (e.g., ARC-001-REQ-v1.0.md)
 #   --next-num DIR       For multi-instance types, find next sequence number
 #                        by scanning DIR for existing files
+#   --next-version DIR   Resolve VERSION from DIR: 1.0 when no
+#                        ARC-{PID}-{TYPE}-v*.md file exists there, otherwise
+#                        the highest numeric MAJOR.MINOR found, plus one minor.
+#                        An explicit VERSION positional argument always wins.
 #
 # Examples:
 #   ./generate-document-id.sh 001 REQ          → ARC-001-REQ-v1.0
@@ -14,6 +18,9 @@
 #   ./generate-document-id.sh 003 ATRS         → ARC-003-ATRS-v1.0
 #   ./generate-document-id.sh 001 REQ 1.0 --filename → ARC-001-REQ-v1.0.md
 #   ./generate-document-id.sh 001 ADR 1.0 --filename --next-num ./decisions → ARC-001-ADR-001-v1.0.md
+#   ./generate-document-id.sh 001 ZWHA --next-version ./projects/001-x → ARC-001-ZWHA-v1.0 (first run)
+#   ./generate-document-id.sh 001 ZWHA --next-version ./projects/001-x → ARC-001-ZWHA-v1.1 (v1.0 exists)
+#   ./generate-document-id.sh 001 ZWHA 2.0 --next-version ./projects/001-x → ARC-001-ZWHA-v2.0 (explicit wins)
 #
 # Multi-instance types (require --next-num for sequence numbering):
 #   ADR, DIAG, DFD, WARD, DMC, RSCH, AWRS, AZRS, GCRS, DSCT, TNDR, CMPT, WGAM, WCLM, WVCH
@@ -24,8 +31,10 @@ set -euo pipefail
 PROJECT_ID=""
 DOC_TYPE=""
 VERSION="1.0"
+VERSION_EXPLICIT=false
 ADD_EXTENSION=false
 NEXT_NUM_DIR=""
+NEXT_VERSION_DIR=""
 
 # Process positional and optional arguments
 while [[ $# -gt 0 ]]; do
@@ -37,10 +46,19 @@ while [[ $# -gt 0 ]]; do
         --next-num)
             if [[ $# -lt 2 || "$2" == --* ]]; then
                 echo "Error: --next-num requires a directory argument" >&2
-                echo "Usage: $0 PROJECT_ID DOC_TYPE [VERSION] [--filename] [--next-num DIR]" >&2
+                echo "Usage: $0 PROJECT_ID DOC_TYPE [VERSION] [--filename] [--next-num DIR] [--next-version DIR]" >&2
                 exit 1
             fi
             NEXT_NUM_DIR="$2"
+            shift 2
+            ;;
+        --next-version)
+            if [[ $# -lt 2 || "$2" == --* ]]; then
+                echo "Error: --next-version requires a directory argument" >&2
+                echo "Usage: $0 PROJECT_ID DOC_TYPE [VERSION] [--filename] [--next-num DIR] [--next-version DIR]" >&2
+                exit 1
+            fi
+            NEXT_VERSION_DIR="$2"
             shift 2
             ;;
         -*)
@@ -55,6 +73,7 @@ while [[ $# -gt 0 ]]; do
                 DOC_TYPE="$1"
             else
                 VERSION="$1"
+                VERSION_EXPLICIT=true
             fi
             shift
             ;;
@@ -64,13 +83,13 @@ done
 # Validate inputs
 if [ -z "$PROJECT_ID" ]; then
     echo "Error: PROJECT_ID required" >&2
-    echo "Usage: $0 PROJECT_ID DOC_TYPE [VERSION] [--filename] [--next-num DIR]" >&2
+    echo "Usage: $0 PROJECT_ID DOC_TYPE [VERSION] [--filename] [--next-num DIR] [--next-version DIR]" >&2
     exit 1
 fi
 
 if [ -z "$DOC_TYPE" ]; then
     echo "Error: DOC_TYPE required" >&2
-    echo "Usage: $0 PROJECT_ID DOC_TYPE [VERSION] [--filename] [--next-num DIR]" >&2
+    echo "Usage: $0 PROJECT_ID DOC_TYPE [VERSION] [--filename] [--next-num DIR] [--next-version DIR]" >&2
     exit 1
 fi
 
@@ -94,6 +113,44 @@ is_multi_instance() {
     done
     return 1
 }
+
+# --next-version resolution (FR-18 re-run contract): an explicit VERSION
+# positional argument always wins; otherwise scan DIR for existing
+# ARC-{PID}-{TYPE}-v{MAJOR}.{MINOR}.md files (multi-instance
+# ARC-{PID}-{TYPE}-{NNN}-v{MAJOR}.{MINOR}.md files count too, since they
+# share the same project/doc-type) and return 1.0 when none exist, else
+# the highest numeric MAJOR.MINOR plus one minor. Non-numeric versions
+# and other projects/doc-types are ignored.
+resolve_next_version() {
+    local dir="$1"
+    local best_major=0 best_minor=-1 found=0
+    local file base major minor
+    if [[ -d "$dir" ]]; then
+        shopt -s nullglob
+        for file in "$dir"/ARC-"${PROJECT_ID_PADDED}"-"${DOC_TYPE}"-*.md; do
+            [[ -f "$file" ]] || continue
+            base=$(basename "$file")
+            if [[ "$base" =~ ^ARC-${PROJECT_ID_PADDED}-${DOC_TYPE}(-[0-9]+)?-v([0-9]+)\.([0-9]+)\.md$ ]]; then
+                major=$((10#${BASH_REMATCH[2]}))
+                minor=$((10#${BASH_REMATCH[3]}))
+                if (( found == 0 || major > best_major || (major == best_major && minor > best_minor) )); then
+                    best_major=$major
+                    best_minor=$minor
+                    found=1
+                fi
+            fi
+        done
+    fi
+    if (( found )); then
+        echo "${best_major}.$((best_minor + 1))"
+    else
+        echo "1.0"
+    fi
+}
+
+if [[ "$VERSION_EXPLICIT" != true && -n "$NEXT_VERSION_DIR" ]]; then
+    VERSION=$(resolve_next_version "$NEXT_VERSION_DIR")
+fi
 
 # Generate document ID
 if is_multi_instance "$DOC_TYPE"; then

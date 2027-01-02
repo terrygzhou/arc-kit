@@ -120,11 +120,14 @@ exists and the arguments do not name one; if no project exists, create one
 with `create-project.sh --json`).
 
 **Generate the document ID** — `ZACH` is single-instance, so the helper
-returns `ARC-{P}-ZACH-v1.0` at the project root (no `-NNN-` sequence, no
-subdirectory):
+returns `ARC-{P}-ZACH-v{VERSION}` at the project root (no `-NNN-` sequence,
+no subdirectory). Resolve the version with `--next-version "{project_path}"`: the first
+run returns `v1.0` and each re-run bumps the highest existing numeric
+`MAJOR.MINOR` by one minor (FR-18) — do not pass an explicit version, as an
+explicit version overrides `--next-version`:
 
 ```bash
-bash "${CLAUDE_PLUGIN_ROOT}/scripts/bash/generate-document-id.sh" {P} ZACH
+bash "${CLAUDE_PLUGIN_ROOT}/scripts/bash/generate-document-id.sh" {P} ZACH --next-version "{project_path}"
 ```
 
 **Run the intake interview**:

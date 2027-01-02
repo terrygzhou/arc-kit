@@ -38,8 +38,8 @@ commit `f8d7e27e`; this change ratifies it with the SRS
   column cross-check, self-contained SVG) defined in
   `references/zachman-reference.md` with the canonical 6×6 cell catalogue.
 - **Recipe** `zachman-full.yaml`: overview first, then the six
-  interrogatives in a suggested (not mandatory) order; only ZHOW
-  depends on ZWHA.
+  interrogatives in a suggested (not mandatory) order; every target has
+  empty `deps` (no ZHOW ← ZWHA, no PRIN).
 - **Tests:** `tests/plugin/test_zachman_conformance.py` (44 static
   conformance tests) and a rendered `tests/fixtures/archimate/zachman/`
   fixture proving the layer stack.

@@ -3,9 +3,9 @@
 - **Spec:** `docs/sdlc/EYWA-451-srs.md` (US / FR / AC IDs)
 - **Design:** `docs/sdlc/EYWA-451-design.md`
 - **Status:** Draft — statuses recorded from the 2027-01-02 run of
-  `tests/plugin/test_zachman_conformance.py` (66 passed: 58 before this
-  revision + 8 official-source tests) plus inspection of the shipped
-  commands/reference. Re-run at the verify step (T-5) and update Status
+  `tests/plugin/test_zachman_conformance.py` (90 passed: 66 before the CE
+  rework + 24 for FR-18 `--next-version` and FR-19/FR-20 recipe guards)
+  plus inspection of the shipped commands/reference. Re-run at the verify step (T-5) and update Status
   from that run only. US-10 (FR-21…FR-25) was added 2027-01-02 per
   Terry's "diagraming requirement for each cell" comment; US-11
   (FR-26, AC-11.1) was added 2027-01-02 per Terry's "cross check and
@@ -509,6 +509,58 @@
 
 ---
 
+## TC-US8-05: --next-version resolves 1.0 first, then bumps the minor
+
+**User story:** US-8
+
+**Traces to:** FR-18 (US-8), AC-8.4
+
+**Type:** unit
+
+**Priority:** Must
+
+**Preconditions:** All four helper copies exist: `scripts/bash/generate-document-id.sh`, `plugins/arckit-claude/scripts/bash/generate-document-id.sh`, `scripts/python/generate-document-id.py`, `plugins/arckit-claude/scripts/python/generate-document-id.py`.
+
+**Steps (Given / When / Then):**
+
+1. Given an empty directory, when `--next-version DIR` is run for `001 ZWHA` (Bash and Python, all copies), then the result is `ARC-001-ZWHA-v1.0`
+2. Given `ARC-001-ZWHA-v1.0.md` in `DIR`, when `--next-version DIR` runs again, then the result is `ARC-001-ZWHA-v1.1` (no sequenced copy, no overwrite at `v1.0`)
+3. Given `ARC-001-ZWHA-v1.9.md`, `ARC-001-ZWHA-v2.0.md`, plus decoys `ARC-002-ZWHA-v9.9.md` and `ARC-001-ZACH-v9.9.md`, then the result is `ARC-001-ZWHA-v2.1` — highest numeric `MAJOR.MINOR` for the exact project/doc-type only
+4. Given an explicit version `3.2` with `--next-version DIR`, then the result is `ARC-001-ZWHA-v3.2` unchanged
+
+**Expected result:** First run `v1.0`, subsequent runs bump the minor only; explicit versions win; other projects/doc-types are ignored.
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` — `test_next_version_bash_first_run_is_1_0`, `test_next_version_bash_rerun_bumps_minor`, `test_next_version_bash_ignores_other_projects_and_types`, `test_next_version_bash_explicit_version_wins`, and the Python twins `test_next_version_python_*` (parametrised over all four copies)
+
+**Status:** Pass
+
+---
+
+## TC-US8-06: All seven commands resolve the version via --next-version
+
+**User story:** US-8
+
+**Traces to:** FR-18 (US-8), AC-8.4
+
+**Type:** unit
+
+**Priority:** Must
+
+**Preconditions:** All seven commands in `plugins/arckit-zachman/commands/` are readable; the packaged core plugin exists at `plugins/arckit-claude/`.
+
+**Steps (Given / When / Then):**
+
+1. Given any of the seven commands, when its Step 4 is read, then it invokes `generate-document-id.sh {P} {CODE} --next-version "{project_path}"` with no explicit version positional argument
+2. Given the helper path referenced by the commands, then `plugins/arckit-claude/scripts/bash/generate-document-id.sh` (and its Python twin) exist in the packaged plugin
+
+**Expected result:** 7/7 commands use `--next-version "{project_path}"`; the helper path exists in the packaged core plugin the Zachman overlay depends on.
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` — `test_commands_use_next_version`, `test_helper_path_exists_in_packaged_plugin`
+
+**Status:** Pass
+
+---
+
 ## TC-US9-01: Recipe contains exactly the seven targets
 
 **User story:** US-9
@@ -525,9 +577,9 @@
 
 1. Given the recipe
 2. When its targets are listed
-3. Then there are exactly seven targets — ZACH plus ZWHA, ZHOW, ZWHR, ZWHO, ZWHEN, ZWHY — each with `skill: arckit-zachman:<command>` and `output.type` equal to its doc-type
+3. Then there are exactly seven targets — ZACH plus ZWHA, ZHOW, ZWHR, ZWHO, ZWHEN, ZWHY — each with `skill: arckit-zachman:<command>` and `output.type` equal to its doc-type, and no eighth target (in particular no `PRIN`)
 
-**Expected result:** 7 targets, 7 distinct commands, 7 distinct doc-types.
+**Expected result:** 7 targets, 7 distinct commands, 7 distinct doc-types, exact set `{ZACH, ZWHA, ZHOW, ZWHR, ZWHO, ZWHEN, ZWHY}`.
 
 **Evidence:** `tests/plugin/test_zachman_conformance.py` — `test_recipe_covers_all_commands`
 
@@ -551,9 +603,9 @@
 
 1. Given the recipe header and dependency lists
 2. When they are read
-3. Then the header states the order is suggested (What before How), only ZHOW depends on ZWHA, and every other interrogative depends only on PRIN
+3. Then the header states the order is a suggested display order only, and every target — including `ZHOW` — has empty `deps: []`, with no `PRIN` target or dependency anywhere
 
-**Expected result:** No chain ZWHA → ZHOW → ZWHR → …; ZACH and the five other interrogatives are independent of each other.
+**Expected result:** No chain ZWHA → ZHOW → ZWHR → … and no `ZHOW ← ZWHA` edge; all seven targets are independent of each other.
 
 **Evidence:** `plugins/arckit-zachman/recipes/zachman-full.yaml` (manual read, 2027-01-02).
 

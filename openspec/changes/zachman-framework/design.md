@@ -14,8 +14,13 @@ pattern) is retained.
 ## Decisions
 
 - **D-1 Separate plugin** `arckit-zachman`, not core commands.
-- **D-2 Single-instance, project-root** artefacts (`ARC-{P}-{CODE}-v1.0.md`,
+- **D-2 Single-instance, project-root** artefacts (`ARC-{P}-{CODE}-v{VERSION}.md`,
   version bump on re-run); codes absent from `MULTI_INSTANCE_TYPES`.
+  `--next-version DIR` in both helpers (all four copies) returns `1.0`
+  when no exact `ARC-{P}-{CODE}-v*.md` exists in `DIR`, else the highest
+  numeric `MAJOR.MINOR` for that exact project/doc-type plus one minor;
+  an explicit version wins. All seven commands pass
+  `--next-version "{project_path}"` with no explicit version (AC-8.4).
 - **D-3 Umbrella = 36-cell table + 6-element layer map**, never a
   36-cell diagram (the 36 cell diagrams live in the interrogative
   artefacts, D-9).
@@ -27,8 +32,9 @@ pattern) is retained.
 - **D-6 Pinned PlantUML API:** `!include <archimate/Archimate>`,
   PlantUML 1.2026.8, `java -jar plantuml-1.2026.8.jar -tsvg`,
   `LAYOUT_TOP_DOWN()`.
-- **D-7 Recipe order is suggested**, not a dependency chain (only
-  ZHOW ← ZWHA).
+- **D-7 Recipe order is suggested**, not a dependency chain: exactly
+  seven targets (ZACH + six interrogatives, no `PRIN`), every target
+  with empty `deps: []` (including `ZHOW` — no `ZWHA` dependency).
 - **D-8 Ask-always, answer-optional intake**, one question at a time;
   skipped → TBD, so no perspective is ever silent.
 - **D-9 One cell diagram per cell** (FR-21…FR-25): six cell-diagram

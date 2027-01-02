@@ -24,6 +24,8 @@ point that fails silently when missed gets a guard here):
 
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -296,12 +298,119 @@ def test_command_cites_sowa_and_zachman_2008(cmd):
 
 def test_recipe_covers_all_commands():
     targets = yaml.safe_load(read(RECIPE))["targets"]
+    # FR-19 / AC-9.1: exactly seven targets — the umbrella plus the six
+    # interrogatives, no eighth target (in particular no PRIN).
+    assert len(targets) == 7, f"recipe must have exactly 7 targets, got {len(targets)}"
     by_id = {t["id"]: t for t in targets}
+    assert set(by_id) == set(CODES), f"recipe target ids must be exactly {sorted(CODES)}, got {sorted(by_id)}"
+    assert "PRIN" not in by_id, "recipe must not carry a PRIN target"
     for cmd, (code, _name) in COMMANDS.items():
         assert code in by_id, f"recipe missing target {code}"
         assert by_id[code]["skill"] == f"arckit-zachman:{cmd}", \
             f"recipe {code}: skill must be arckit-zachman:{cmd}"
         assert by_id[code]["output"]["type"] == code
+    # FR-20 / AC-9.2: every target is independent — empty deps everywhere,
+    # including ZHOW (no ZWHA dependency) and no PRIN dependency.
+    for code, target in by_id.items():
+        assert target.get("deps") == [], \
+            f"recipe {code}: deps must be empty [], got {target.get('deps')!r}"
+        assert "PRIN" not in str(target), f"recipe {code}: must not mention PRIN"
+
+
+# --- --next-version (FR-18 / AC-8.4) ----------------------------------------
+
+BASH_HELPERS = (
+    REPO_ROOT / "scripts" / "bash" / "generate-document-id.sh",
+    REPO_ROOT / "plugins" / "arckit-claude" / "scripts" / "bash" / "generate-document-id.sh",
+)
+PYTHON_HELPERS = (
+    REPO_ROOT / "scripts" / "python" / "generate-document-id.py",
+    REPO_ROOT / "plugins" / "arckit-claude" / "scripts" / "python" / "generate-document-id.py",
+)
+
+
+def _run(helper: Path, *args: str) -> str:
+    cmd = ["bash", str(helper), *args] if helper.suffix == ".sh" else [sys.executable, str(helper), *args]
+    result = subprocess.run(cmd, capture_output=True, text=True, check=True)
+    return result.stdout.strip()
+
+
+@pytest.mark.parametrize("helper", BASH_HELPERS, ids=lambda p: str(p.relative_to(REPO_ROOT)))
+def test_next_version_bash_first_run_is_1_0(helper, tmp_path):
+    assert _run(helper, "001", "ZWHA", "--next-version", str(tmp_path)) == "ARC-001-ZWHA-v1.0"
+
+
+@pytest.mark.parametrize("helper", BASH_HELPERS, ids=lambda p: str(p.relative_to(REPO_ROOT)))
+def test_next_version_bash_rerun_bumps_minor(helper, tmp_path):
+    (tmp_path / "ARC-001-ZWHA-v1.0.md").touch()
+    assert _run(helper, "001", "ZWHA", "--next-version", str(tmp_path)) == "ARC-001-ZWHA-v1.1"
+    (tmp_path / "ARC-001-ZWHA-v1.1.md").touch()
+    assert _run(helper, "001", "ZWHA", "--next-version", str(tmp_path)) == "ARC-001-ZWHA-v1.2"
+
+
+@pytest.mark.parametrize("helper", BASH_HELPERS, ids=lambda p: str(p.relative_to(REPO_ROOT)))
+def test_next_version_bash_ignores_other_projects_and_types(helper, tmp_path):
+    for name in ("ARC-001-ZWHA-v1.9.md", "ARC-001-ZWHA-v2.0.md",
+                 "ARC-002-ZWHA-v9.9.md", "ARC-001-ZACH-v9.9.md",
+                 "ARC-001-ZWHA-v1.x.md"):
+        (tmp_path / name).touch()
+    assert _run(helper, "001", "ZWHA", "--next-version", str(tmp_path)) == "ARC-001-ZWHA-v2.1"
+
+
+@pytest.mark.parametrize("helper", BASH_HELPERS, ids=lambda p: str(p.relative_to(REPO_ROOT)))
+def test_next_version_bash_explicit_version_wins(helper, tmp_path):
+    (tmp_path / "ARC-001-ZWHA-v2.0.md").touch()
+    assert _run(helper, "001", "ZWHA", "3.2", "--next-version", str(tmp_path)) == "ARC-001-ZWHA-v3.2"
+    assert _run(helper, "001", "ZWHA", "1.0", "--next-version", str(tmp_path)) == "ARC-001-ZWHA-v1.0"
+
+
+@pytest.mark.parametrize("helper", PYTHON_HELPERS, ids=lambda p: str(p.relative_to(REPO_ROOT)))
+def test_next_version_python_first_run_is_1_0(helper, tmp_path):
+    assert _run(helper, "001", "ZWHA", "--next-version", str(tmp_path)) == "ARC-001-ZWHA-v1.0"
+
+
+@pytest.mark.parametrize("helper", PYTHON_HELPERS, ids=lambda p: str(p.relative_to(REPO_ROOT)))
+def test_next_version_python_rerun_bumps_minor(helper, tmp_path):
+    (tmp_path / "ARC-001-ZWHA-v1.0.md").touch()
+    assert _run(helper, "001", "ZWHA", "--next-version", str(tmp_path)) == "ARC-001-ZWHA-v1.1"
+    (tmp_path / "ARC-001-ZWHA-v1.1.md").touch()
+    assert _run(helper, "001", "ZWHA", "--next-version", str(tmp_path)) == "ARC-001-ZWHA-v1.2"
+
+
+@pytest.mark.parametrize("helper", PYTHON_HELPERS, ids=lambda p: str(p.relative_to(REPO_ROOT)))
+def test_next_version_python_ignores_other_projects_and_types(helper, tmp_path):
+    for name in ("ARC-001-ZWHA-v1.9.md", "ARC-001-ZWHA-v2.0.md",
+                 "ARC-002-ZWHA-v9.9.md", "ARC-001-ZACH-v9.9.md",
+                 "ARC-001-ZWHA-v1.x.md"):
+        (tmp_path / name).touch()
+    assert _run(helper, "001", "ZWHA", "--next-version", str(tmp_path)) == "ARC-001-ZWHA-v2.1"
+
+
+@pytest.mark.parametrize("helper", PYTHON_HELPERS, ids=lambda p: str(p.relative_to(REPO_ROOT)))
+def test_next_version_python_explicit_version_wins(helper, tmp_path):
+    (tmp_path / "ARC-001-ZWHA-v2.0.md").touch()
+    assert _run(helper, "001", "ZWHA", "3.2", "--next-version", str(tmp_path)) == "ARC-001-ZWHA-v3.2"
+    assert _run(helper, "001", "ZWHA", "1.0", "--next-version", str(tmp_path)) == "ARC-001-ZWHA-v1.0"
+
+
+@pytest.mark.parametrize("cmd", list(COMMANDS))
+def test_commands_use_next_version(cmd):
+    code, _name = COMMANDS[cmd]
+    text = read(PLUGIN_ROOT / "commands" / f"{cmd}.md")
+    # No explicit version positional argument: {CODE} is followed directly
+    # by --next-version "{project_path}", so re-runs bump instead of
+    # overwriting v1.0.
+    assert f'generate-document-id.sh" {{P}} {code} --next-version "{{project_path}}"' in text, \
+        f"{cmd}: must call generate-document-id.sh {{P}} {code} --next-version \"{{project_path}}\" with no explicit version"
+
+
+def test_helper_path_exists_in_packaged_plugin():
+    # The commands reference ${CLAUDE_PLUGIN_ROOT}/scripts/... — that is
+    # the packaged core plugin the Zachman overlay depends on, plus the
+    # scripts/ mirror. All four copies must exist and carry --next-version.
+    for helper in (*BASH_HELPERS, *PYTHON_HELPERS):
+        assert helper.is_file(), f"helper missing: {helper.relative_to(REPO_ROOT)}"
+        assert "--next-version" in read(helper), f"{helper.relative_to(REPO_ROOT)}: missing --next-version"
 
 
 # --- fixture ----------------------------------------------------------------

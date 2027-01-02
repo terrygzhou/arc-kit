@@ -99,11 +99,19 @@ at the project root (FR-18): re-running a command bumps the version.
 - **THEN** each is in `DOC_TYPES` (category Architecture) and the pages
   allow-list, and none is in `MULTI_INSTANCE_TYPES` (AC-8.3)
 
+#### Scenario: re-run bumps the version, first run is 1.0
+- **WHEN** `--next-version DIR` runs with no exact
+  `ARC-{PID}-{CODE}-v*.md` artefact in `DIR`
+- **THEN** it returns `v1.0`; with existing artefacts it returns the
+  highest numeric `MAJOR.MINOR` for that exact project/doc-type plus
+  one minor, and an explicit version is used unchanged (AC-8.4)
+
 ### Requirement: Full-framework recipe (US-9)
 `recipes/zachman-full.yaml` SHALL contain exactly seven targets — ZACH
 plus ZWHA, ZHOW, ZWHR, ZWHO, ZWHEN, ZWHY — each bound to its command
-and doc-type (FR-19), in a suggested order only (FR-20): ZHOW depends
-on ZWHA, all other interrogatives depend only on PRIN.
+and doc-type (FR-19), in a suggested order only (FR-20): every target,
+including ZHOW, has empty `deps: []` — no ZWHA dependency, no PRIN
+target or dependency.
 
 #### Scenario: recipe covers all seven
 - **WHEN** the recipe targets are listed

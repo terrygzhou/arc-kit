@@ -381,7 +381,9 @@ split before delivery.
    - Given an interrogative artefact already exists for a project
    - When the same command runs again
    - Then it bumps the existing artefact's version instead of creating a
-     second, sequenced copy
+     second, sequenced copy: the first run returns `v1.0`, a re-run returns
+     the highest existing numeric `MAJOR.MINOR` for that exact project and
+     doc-type plus one minor, and an explicit version is used unchanged
 
 **Acceptance criteria:** AC-8.1, AC-8.2, AC-8.3
 
@@ -415,8 +417,9 @@ overview-first order, each producing its own doc-type.
    - Given any interrogative is run outside the recipe
    - When it executes
    - Then it succeeds on its own evidence; the recipe's order (overview,
-     then interrogatives, What before How where a dependency exists)
-     constrains nothing
+     then interrogatives) constrains nothing, and every recipe target —
+     including `ZHOW` — has empty `deps` (no `ZWHA` dependency, no `PRIN`
+     target or dependency)
 
 **Acceptance criteria:** AC-9.1, AC-9.2
 
@@ -563,9 +566,9 @@ them; the reification names are added alongside, not substituted.
 | FR-15 | Each Why cell diagram SHALL use only the Motivation/Strategy primary family, with drivers influencing goals through influence edges. | US-7 |
 | FR-16 | Every artefact SHALL record the disposition of quality gates Z1–Z6 (perspective coverage, single-interrogative focus, perspective traceability, realization discipline, column cross-check, self-contained rendering). | US-8 |
 | FR-17 | Every diagram element SHALL trace to at least one perspective row and one source artefact or intake answer. | US-8 |
-| FR-18 | All seven doc-types (ZACH, ZWHA, ZHOW, ZWHR, ZWHO, ZWHEN, ZWHY) SHALL be single-instance at the project root: re-running a command SHALL bump the version, not create a sequenced copy. | US-8 |
-| FR-19 | A full-framework recipe SHALL contain exactly the umbrella target plus the six interrogative targets, each bound to its command and doc-type. | US-9 |
-| FR-20 | The recipe order SHALL be a suggestion only; each interrogative SHALL run independently. | US-9 |
+| FR-18 | All seven doc-types (ZACH, ZWHA, ZHOW, ZWHR, ZWHO, ZWHEN, ZWHY) SHALL be single-instance at the project root: re-running a command SHALL bump the version, not create a sequenced copy. `--next-version DIR` SHALL return `1.0` when no exact `ARC-{P}-{CODE}-v*.md` artefact exists in `DIR`, otherwise the highest numeric `MAJOR.MINOR` found for that exact project/doc-type plus one minor; an explicit version SHALL be used unchanged. | US-8 |
+| FR-19 | A full-framework recipe SHALL contain exactly the umbrella target plus the six interrogative targets (seven total, no `PRIN` target), each bound to its command and doc-type. | US-9 |
+| FR-20 | The recipe order SHALL be a suggestion only; every target SHALL have empty `deps` and each interrogative SHALL run independently. | US-9 |
 | FR-21 | Each interrogative artefact SHALL contain exactly six cell-diagram sections — one per perspective (1–6), 36 across the six interrogative artefacts — each titled with its interrogative, perspective, and canonical cell model from the 6 × 6 catalogue. No diagram SHALL merge two or more perspectives. | US-10 |
 | FR-22 | A Populated cell diagram SHALL model only that cell's canonical model. A Deferred or TBD cell diagram SHALL carry no model elements, only its disposition (status, owner for Deferred, skip recorded for TBD). | US-10 |
 | FR-23 | Each cell diagram SHALL use only its interrogative's primary ArchiMate family (secondary families only via realization/serving edges), hold at most 12 elements, and trace every element to that perspective row and a source artefact or intake answer. | US-10 |
@@ -598,8 +601,9 @@ Each AC states its verification method. IDs are the contract with
 | AC-8.1 | Every command and template records gates Z1–Z6. | FR-16 | Test |
 | AC-8.2 | Every template's coverage rows require a status token, forcing a disposition per perspective. | FR-17 | Test |
 | AC-8.3 | No Zachman doc-type is registered as multi-instance; filenames carry no sequence number. | FR-18 | Test |
+| AC-8.4 | Both helpers' `--next-version DIR` returns `1.0` with no exact project/doc-type artefact and highest numeric `MAJOR.MINOR` + one minor otherwise; an explicit version is unchanged; all seven commands resolve via `--next-version "{project_path}"` and the helper path exists in the packaged core plugin. | FR-18 | Test |
 | AC-9.1 | The recipe contains exactly seven targets, one per command/doc-type. | FR-19 | Test |
-| AC-9.2 | The recipe is described as a suggested order, not a dependency chain (the How target's only interrogative dependency is What). | FR-20 | Inspection |
+| AC-9.2 | The recipe is described as a suggested order, not a dependency chain; every target (including `ZHOW`) has empty `deps` and there is no `PRIN` target or dependency. | FR-20 | Test |
 | AC-10.1 | Each interrogative template has exactly six cell-diagram sections, one per perspective (1–6), each with the pinned ArchiMate include and cell-specific element/relationship/layout tokens; 36 in total across the six templates. | FR-21 | Test |
 | AC-10.2 | A Populated cell diagram models only its cell's canonical model; Deferred/TBD cell diagrams carry no model elements, only their disposition. | FR-22 | Test / Inspection |
 | AC-10.3 | Each cell diagram uses only its interrogative's primary family, holds at most 12 elements, is identified by interrogative + perspective + canonical cell model, and traces every element to that perspective row and a source. | FR-23 | Inspection |
