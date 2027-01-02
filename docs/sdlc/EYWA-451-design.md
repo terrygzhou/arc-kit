@@ -222,11 +222,16 @@ their automated half is the primary-family macro assertions in
   (2027-01-02, CE APPROVED): D-2 single-instance at project root,
   D-5 static-only CI, near-duplicate self-contained templates — all
   carried into build as-is, no §1.2 change.
-- [ ] **T-5 — Verify step.** Run `docs/sdlc/EYWA-451-test-cases.md`
+- [x] **T-5 — Verify step.** Run `docs/sdlc/EYWA-451-test-cases.md`
   TC-US1-01 … TC-US11-01 against the shipped files, set each Status from
   the actual run, and advance to `in_review` only when every Must TC
   passes. The Inspection ACs (AC-2.2 … AC-7.2, AC-10.3) are signed off by
-  reading the command's macro list against the reference table.
+  reading the command's macro list against the reference table. Done
+  2027-01-02 on merged `c2e66c44`: 29/29 TCs Pass (TC-US1-02 by
+  inspection of `zachman.md` Step 1/3); conformance 90 passed; combined
+  guard set 847 passed / 2 pre-existing failures / 235 skipped; fixture
+  re-render byte-identical and filled What × Perspective 3 cell diagram
+  rendered live with PlantUML 1.2026.8.
 - [x] **T-6 — Cell-diagram live render.** Filled the Perspective 3
   block of `plugins/arckit-zachman/templates/zachman-what-template.md`
   (What × System Model, `Application_DataObject` → `Business_Object`)

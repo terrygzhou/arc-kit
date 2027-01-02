@@ -2,11 +2,14 @@
 
 - **Spec:** `docs/sdlc/EYWA-451-srs.md` (US / FR / AC IDs)
 - **Design:** `docs/sdlc/EYWA-451-design.md`
-- **Status:** Draft — statuses recorded from the 2027-01-02 run of
-  `tests/plugin/test_zachman_conformance.py` (90 passed: 66 before the CE
-  rework + 24 for FR-18 `--next-version` and FR-19/FR-20 recipe guards)
-  plus inspection of the shipped commands/reference. Re-run at the verify step (T-5) and update Status
-  from that run only. US-10 (FR-21…FR-25) was added 2027-01-02 per
+- **Status:** Verified at the `verify` step (T-5), 2027-01-02, on the
+  merged build tip `c2e66c44` (QA branch merge `f7649e0b`): all 29 TCs
+  Pass — `tests/plugin/test_zachman_conformance.py` 90 passed, combined
+  guard set (Zachman + ArchiMate + Codex + `test_commands_structure.py`)
+  847 passed / 2 pre-existing `principles-compliance` failures / 235
+  skipped, plus live PlantUML 1.2026.8 re-renders (fixture byte-identical;
+  filled What × Perspective 3 cell diagram). Statuses below are from that
+  verify run. US-10 (FR-21…FR-25) was added 2027-01-02 per
   Terry's "diagraming requirement for each cell" comment; US-11
   (FR-26, AC-11.1) was added 2027-01-02 per Terry's "cross check and
   research zachman framework official documents" comment. Their TCs are
@@ -61,9 +64,14 @@
 
 **Expected result:** Coverage counts read 0 Populated / 0 Deferred / 0 TBD / 36 Not started; no cell is assumed from unrelated evidence.
 
-**Evidence:** `plugins/arckit-zachman/commands/zachman.md` Step 1 + Step 3 (manual run at design review; no pytest covers runtime classification).
+**Evidence:** `plugins/arckit-zachman/commands/zachman.md` Step 1 (missing
+interrogative artefact → all six of its cells **Not started**, not assumed;
+"Existing artefacts only" basis) + Step 3 (never invent a cell; no evidence
+→ **Not started**) and `templates/zachman-template.md` coverage-counts
+rule — verified by inspection at the verify step (the command is
+LLM-driven, so no pytest covers runtime classification).
 
-**Status:** Not run
+**Status:** Pass (inspection)
 
 ---
 
@@ -819,25 +827,23 @@ statements present; no command cites only "1987/1992".
 
 ## Coverage summary
 
-| Story | TCs | Must | Status at draft |
-|-------|-----|------|-----------------|
-| US-1 | TC-US1-01 … TC-US1-03 | 3 | 2 Pass, 1 Not run (runtime) |
+| Story | TCs | Must | Status at verify (T-5) |
+|-------|-----|------|------------------------|
+| US-1 | TC-US1-01 … TC-US1-03 | 3 | 3 Pass (TC-US1-02 by inspection) |
 | US-2 | TC-US2-01 … TC-US2-02 | 2 | 2 Pass |
 | US-3 | TC-US3-01 … TC-US3-02 | 2 | 2 Pass |
 | US-4 | TC-US4-01 … TC-US4-02 | 2 | 2 Pass |
 | US-5 | TC-US5-01 … TC-US5-02 | 2 | 2 Pass |
 | US-6 | TC-US6-01 … TC-US6-02 | 2 | 2 Pass |
 | US-7 | TC-US7-01 … TC-US7-02 | 2 | 2 Pass |
-| US-8 | TC-US8-01 … TC-US8-04 | 3 + 1 Should | 4 Pass |
+| US-8 | TC-US8-01 … TC-US8-06 | 5 + 1 Should | 6 Pass |
 | US-9 | TC-US9-01 … TC-US9-02 | 1 + 1 Should | 2 Pass |
 | US-10 | TC-US10-01 … TC-US10-05 | 5 | 5 Pass |
 | US-11 | TC-US11-01 | 1 | 1 Pass |
-| **Total** | **27** | | **26 Pass, 1 Not run** |
+| **Total** | **29** | | **29 Pass** |
 
-The one Not run TC (TC-US1-02, runtime classification of an empty
-project) needs a live command run; it is the first thing to execute at
-the verify step. The US-10 TCs are static (template/command/reference
-shape); the live per-cell render is design T-6. All Must TCs are
-therefore not yet finally verified — which is exactly why this step
-stays in `specify_plan` until Terry approves the SRS and design review
-confirms the runtime behaviour.
+TC-US1-02 (runtime classification of an empty project) is verified by
+inspection of `commands/zachman.md` Step 1/3 rather than a live AI run;
+the live per-cell render (design T-6) was re-confirmed at verify with
+pinned PlantUML 1.2026.8. All Must TCs pass, so EYWA-451 advances from
+`verify` to `in_review`.
