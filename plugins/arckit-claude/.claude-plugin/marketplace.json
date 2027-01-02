@@ -400,6 +400,27 @@
         "agent-architecture"
       ],
       "category": "productivity"
+    },
+    {
+      "name": "arckit-zachman",
+      "source": "./plugins/zachman",
+      "description": "Zachman Framework — 7 commands for the 6 × 6 interrogative × perspective taxonomy (What / How / Where / Who / When / Why), each perspective rendered as a PlantUML ArchiMate view. [COMMUNITY]",
+      "version": "6.12.0",
+      "author": {
+        "name": "ArcKit Contributors"
+      },
+      "homepage": "https://github.com/terrygzhou/arc-kit",
+      "repository": "https://github.com/terrygzhou/arc-kit",
+      "license": "MIT",
+      "keywords": [
+        "architecture",
+        "governance",
+        "zachman",
+        "enterprise-architecture",
+        "archimate",
+        "plantuml"
+      ],
+      "category": "productivity"
     }
   ]
 }

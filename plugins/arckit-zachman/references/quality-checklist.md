@@ -42,3 +42,13 @@ Run before writing any `arckit-it4it` artefact. Fix failures before writing.
 - [ ] State machines (e.g. proposal states) are explicit.
 - [ ] Quality gates (Develop & Test) name entry/exit criteria per gate.
 - [ ] Runbooks (Operate & Assure) name their remediation boundary.
+
+### SPLN -- Strategy Plan
+
+- Vision and mission are explicit and traceable to stakeholder goals
+- Strategic pillars / objectives are defined with measurable outcomes
+- Portfolio alignment: each pillar maps to a product or capability
+- Prioritization: pillars/objectives carry priority and rationale
+- Roadmap linkage: each pillar traces to a roadmap phase or milestone
+- Risks and dependencies called out with mitigation
+- Governance: owner, review cadence, and decision rights defined
