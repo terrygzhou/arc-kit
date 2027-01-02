@@ -44,9 +44,9 @@ $ARGUMENTS
 Read existing artifacts from the project context:
 
 - **All six Zachman interrogative artefacts** (`ZWHA`, `ZHOW`, `ZWHR`, `ZWHO`,
-  `ZWHEN`, `ZWHY`) — extract their Perspective Coverage tables. A missing
-  interrogative artefact means all six of its cells are **Not started**, not
-  assumed.
+  `ZWHEN`, `ZWHY`) — extract their Perspective Coverage tables and their
+  six cell-diagram sections each. A missing interrogative artefact means
+  all six of its cells are **Not started**, not assumed.
 - **REQ, STKE, DATA, ARCH, ADR, ROAD, SOBC, STRAT** — only as evidence for
   cells whose interrogative artefact does not yet exist; record the source so
   a later interrogative run can promote the cell to Populated.
@@ -95,16 +95,19 @@ cheat-sheet, realization direction rules, and the Diagram Production Policy.
 
 Produce the full 6 × 6 matrix: one row per perspective (1–6), one column per
 interrogative (What, How, Where, Who, When, Why). Each cell is **Populated**,
-**Deferred**, **TBD**, or **Not started**, with a link to the interrogative
-artefact when one exists. Never invent a cell: a cell with no evidence is
-**Not started**, which is the framework doing its job.
+**Deferred**, **TBD**, or **Not started**. A **Populated** cell links to its
+cell-diagram section in the interrogative artefact (FR-24); Deferred, TBD,
+and Not started cells show their disposition with no diagram link. Never
+invent a cell: a cell with no evidence is **Not started**, which is the
+framework doing its job.
 
 ### Interrogative → ArchiMate layer map
 
-Emit one PlantUML-ArchiMate view projecting each interrogative onto its
+Emit one PlantUML-ArchiMate layer map projecting each interrogative onto its
 primary ArchiMate family (Motivation = Why, Business = How/Who, Application =
 What, Technology = Where, Implementation = When), with `Rel_Realization`
-edges down the stack. Use at most one element per interrogative — this is a
+edges down the stack. This is a framework map, not a cell diagram: the 36
+cell diagrams live in the interrogative artefacts (FR-21), one per cell. Use at most one element per interrogative — this is a
 map of the framework, not a model of the project. Keep the element count at
 6 elements total (one per interrogative, well under the 12 elements per layer ceiling) so gate Z4 holds trivially. Use
 `LAYOUT_TOP_DOWN()` with the Motivation layer at the top and Implementation
@@ -159,7 +162,7 @@ section.
 
 ## Success Criteria
 
-- All 36 cells present, each Populated, Deferred, TBD, or Not started.
+- All 36 cells present, each Populated, Deferred, TBD, or Not started; each Populated cell links to its cell-diagram section.
 - No cell classified without a cited source.
 - The layer-map view uses the pinned include, one element per interrogative, realization edges down the stack.
 - The `.svg` is self-contained and renders offline with the pinned jar.

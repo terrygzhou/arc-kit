@@ -12,7 +12,9 @@ point that fails silently when missed gets a guard here):
   - 7 templates: docType header, DOC-CONTROL marker, pinned include, SVG
     delivery clause, quality gates Z1-Z6
   - interrogative templates: exactly 6 perspective coverage rows + 6 model
-    detail sections, one per perspective; umbrella template: 36-cell matrix
+    detail sections, one per perspective; exactly 6 cell-diagram sections
+    (one per perspective, 36 in total) with cell-specific PlantUML tokens;
+    umbrella template: 36-cell matrix linking Populated cells to cell diagrams
   - references/zachman-reference.md: all 6 perspectives, all 6
     interrogatives, all 7 codes, gates Z1-Z6, interrogative->ArchiMate map
   - recipe targets match the 7 commands/codes
@@ -150,7 +152,9 @@ def test_command_intake_and_svg_clauses(cmd):
     assert "intake interview" in text, f"{cmd}: missing intake interview"
     assert "plantuml-1.2026.8.jar -tsvg" in text, f"{cmd}: missing SVG render clause"
     assert "LAYOUT_TOP_DOWN" in text, f"{cmd}: missing LAYOUT_TOP_DOWN discipline"
-    assert "12 elements per layer" in text, f"{cmd}: missing <=12 element rule"
+    assert "12 elements per" in text, f"{cmd}: missing <=12 element rule"
+    assert "12 elements per cell diagram" in text or "12 elements per layer" in text, \
+        f"{cmd}: element ceiling must be per cell diagram (or per layer for the umbrella)"
     assert "references/zachman-reference.md" in text, f"{cmd}: must load zachman-reference.md"
 
 
@@ -184,6 +188,56 @@ def test_interrogative_template_has_six_perspectives(cmd):
         assert f"{{{{coverage_{i}_status}}}}" in text or f"{{coverage_{i}_status}}" in text, \
             f"{cmd}: missing coverage token for perspective {i}"
     assert "Perspective Coverage" in text
+
+
+@pytest.mark.parametrize("cmd", ["zachman-what", "zachman-how", "zachman-where",
+                                 "zachman-who", "zachman-when", "zachman-why"])
+def test_interrogative_template_has_six_cell_diagrams(cmd):
+    text = read(PLUGIN_ROOT / "templates" / f"{cmd}-template.md")
+    # exactly one cell-diagram section per perspective (FR-21)
+    headings = re.findall(r"^### Cell Diagram — Perspective (\d+):", text, re.MULTILINE)
+    assert headings == ["1", "2", "3", "4", "5", "6"], \
+        f"{cmd}: expected six cell-diagram sections (1-6), found {headings}"
+    # one pinned PlantUML block per cell diagram, with cell-specific tokens
+    assert text.count("```plantuml") == 6, f"{cmd}: expected six plantuml blocks"
+    assert text.count(PINNED_INCLUDE) >= 6, f"{cmd}: every cell diagram needs the pinned include"
+    for i, perspective in enumerate(PERSPECTIVES, start=1):
+        assert f"### Cell Diagram — Perspective {i}: {perspective}" in text, \
+            f"{cmd}: missing cell diagram for perspective {i} ({perspective})"
+        assert f"{{cell_diagram_{i}_status}}" in text, f"{cmd}: missing cell_diagram_{i}_status token"
+        for kind in ("elements", "relationships", "layout"):
+            assert f"{{{{plantuml_cell_{i}_{kind}}}}}" in text, \
+                f"{cmd}: missing plantuml_cell_{i}_{kind} token"
+        # the cell-diagram title names the perspective and its canonical model
+        title = re.search(rf"^### Cell Diagram — Perspective {i}: .+ — (.+)$", text, re.MULTILINE)
+        assert title and title.group(1).strip(), f"{cmd}: cell diagram {i} must name its canonical model"
+    # Deferred/TBD carry no model elements; Populated render to their own .svg
+    assert "Deferred/TBD" in text and "no model elements" in text, \
+        f"{cmd}: cell diagrams must state the Deferred/TBD no-elements rule"
+    assert "-cell-" in text and "self-contained" in text, \
+        f"{cmd}: cell diagrams must render to per-cell self-contained .svg files (FR-25)"
+
+
+@pytest.mark.parametrize("cmd", ["zachman-what", "zachman-how", "zachman-where",
+                                 "zachman-who", "zachman-when", "zachman-why"])
+def test_interrogative_command_has_six_cell_diagrams(cmd):
+    text = read(PLUGIN_ROOT / "commands" / f"{cmd}.md")
+    assert "six cell-diagram sections" in text, f"{cmd}: must require six cell-diagram sections"
+    assert "12 elements per cell diagram" in text, f"{cmd}: ceiling is per cell diagram"
+    assert "-cell-{row}.svg" in text or "<artefact-base>-cell-" in text, \
+        f"{cmd}: must name per-cell .svg files (FR-25)"
+
+
+def test_umbrella_template_links_populated_cells_to_cell_diagrams():
+    text = read(PLUGIN_ROOT / "templates" / "zachman-template.md")
+    assert "cell-diagram section" in text, "umbrella must link Populated cells to cell diagrams (FR-24)"
+    assert "no diagram link" in text, "umbrella non-Populated cells must show disposition only"
+
+
+def test_reference_has_cell_diagram_section():
+    text = read(REFERENCE)
+    assert "## Cell diagrams" in text, "reference must define the per-cell diagram rules"
+    assert "-cell-<row>.svg" in text, "reference must name the per-cell .svg convention"
 
 
 def test_umbrella_template_has_36_cell_matrix():

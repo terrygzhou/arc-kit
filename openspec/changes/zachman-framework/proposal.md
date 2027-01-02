@@ -22,9 +22,10 @@ commit `f8d7e27e`; this change ratifies it with the SRS
   publishes the full 36-cell coverage matrix plus an interrogative →
   ArchiMate layer map (one element per interrogative); the six
   interrogative commands (ZWHA, ZHOW, ZWHR, ZWHO, ZWHEN, ZWHY) each
-  cover all six perspectives for that interrogative and render one
-  PlantUML-ArchiMate view stereotyped to the interrogative's primary
-  ArchiMate family.
+  cover all six perspectives for that interrogative and render **one
+  PlantUML-ArchiMate cell diagram per cell** — six per artefact, 36 in
+  total — stereotyped to the interrogative's primary ArchiMate family
+  (US-10, FR-21…FR-25).
 - **New doc-types** ZACH, ZWHA, ZHOW, ZWHR, ZWHO, ZWHEN, ZWHY —
   single-instance, project-root artefacts, registered in
   `config/doc-types.mjs` and the `/arckit:pages` allow-list.
@@ -50,7 +51,7 @@ commit `f8d7e27e`; this change ratifies it with the SRS
 ## Non-goals
 
 - No prescribed Zachman method, lifecycle, or phase order.
-- No 36-cell diagram; no replacement for DATA, BMM, or ARCH.
+- No single diagram combining all 36 cells; no replacement for DATA, BMM, or ARCH.
 - No Mermaid/D2 primary rendering; no new hooks.
 - No multi-instance sequencing for Zachman doc-types.
 

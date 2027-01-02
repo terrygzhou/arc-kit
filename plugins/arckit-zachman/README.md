@@ -3,9 +3,10 @@
 7 slash commands for the **Zachman Framework** (John A. Zachman, 1987/1992):
 the 6 × 6 taxonomy that classifies architecture descriptions by six
 interrogatives crossed with six perspectives. Each interrogative artefact
-covers **all six perspectives** for that interrogative and renders the model
-as a **PlantUML-ArchiMate view** (pinned `!include <archimate/Archimate>`,
-PlantUML 1.2026.8, delivered as a self-contained `.svg`).
+covers **all six perspectives** for that interrogative and renders **one
+PlantUML-ArchiMate cell diagram per cell** — six per artefact, 36 in total
+(pinned `!include <archimate/Archimate>`, PlantUML 1.2026.8, each Populated
+cell diagram delivered as its own self-contained `.svg`).
 
 Zachman is a taxonomy, not a method: there is no prescribed order. The
 framework's value is making the undescribed visible — every artefact carries

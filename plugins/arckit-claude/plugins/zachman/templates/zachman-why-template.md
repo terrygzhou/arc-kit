@@ -106,38 +106,169 @@ Measures as experienced. Incentive conflicts with stated goals are the highest-v
 
 {model_detail_6}
 
-## PlantUML ArchiMate View
-
+## Cell Diagrams (one per perspective — FR-21)
+>
 > Notation: PlantUML ArchiMate standard library (`!include <archimate/Archimate>`).
 > Pinned API — see `skills/plantuml-syntax/references/archimate.md`.
-> Primary family only: **Motivation / Strategy** (gate Z2). Realization edges concrete → abstract.
+> Primary family only: **Motivation / Strategy** (gate Z2). Exactly **six** cell-diagram
+> sections follow — one per perspective, modelling **only that cell's**
+> canonical model. No diagram merges two perspectives; a sibling
+> perspective's element stays in its own cell diagram (cross-perspective
+> relationships are recorded in Realization Traceability / Column
+> Cross-Check, not drawn here). A Populated cell diagram models its
+> cell; a Deferred/TBD cell diagram carries no model elements, only
+> its disposition (FR-22).
+
+### Cell Diagram — Perspective 1: Scope (Enterprise Planner) — List of enterprise goals and constraints
+>
+> Governing question: What do we mean by the enterprise?
+**Cell:** Why (Motivation) (`ZWHY`) × Perspective 1 — Scope (Enterprise Planner) — List of enterprise goals and constraints
+**Disposition:** `{cell_diagram_1_status}` — Populated diagrams carry model
+elements; Deferred/TBD diagrams carry none (owner / skip recorded in
+Perspective Coverage).
 
 ```plantuml
 @startuml
 !include <archimate/Archimate>
-
-title Zachman Why (Motivation) — {{diagram_title}}
-
+title Zachman Why (Motivation) — Perspective 1: Scope (Enterprise Planner) — List of enterprise goals and constraints — {{diagram_title}}
 LAYOUT_TOP_DOWN()
-
-' Elements — Motivation / Strategy family only
-{{plantuml_elements}}
-
+' Elements — Motivation / Strategy family only, this cell only
+{{plantuml_cell_1_elements}}
 ' Relationships — `Rel_Influence` (driver → goal), `Rel_Realization` (capability → goal), `Rel_Association`
-{{plantuml_relationships}}
-
+{{plantuml_cell_1_relationships}}
 ' Layout constraints (hidden placement edges)
-{{plantuml_layout}}
-
+{{plantuml_cell_1_layout}}
 @enduml
 ```
 
-**Render the view to a self-contained `.svg`** (PlantUML does NOT render in GitHub markdown):
+### Cell Diagram — Perspective 2: Business Model (Business Owner / Manager) — Business goals and strategy model
+>
+> Governing question: What must the business do?
+**Cell:** Why (Motivation) (`ZWHY`) × Perspective 2 — Business Model (Business Owner / Manager) — Business goals and strategy model
+**Disposition:** `{cell_diagram_2_status}` — Populated diagrams carry model
+elements; Deferred/TBD diagrams carry none (owner / skip recorded in
+Perspective Coverage).
 
-1. Render offline with the pinned build: `java -jar plantuml-1.2026.8.jar -tsvg <view>.puml` (no public server, no URL-include path).
-2. The rendered `.svg` is the **only new rendered file** for the view; the inline PlantUML source above stays the source of truth and is retained.
-3. Verify self-containment before delivery: no `http(s)` URL other than the W3C `2000/svg` / `1999/xlink` namespace declarations, `xlink:href` limited to local `#anchors`, fully offline-openable.
-4. Notation + rendering reference: § Diagram Production Policy + § Offline Self-Contained SVG Rendering in `skills/plantuml-syntax/references/archimate.md`.
+```plantuml
+@startuml
+!include <archimate/Archimate>
+title Zachman Why (Motivation) — Perspective 2: Business Model (Business Owner / Manager) — Business goals and strategy model — {{diagram_title}}
+LAYOUT_TOP_DOWN()
+' Elements — Motivation / Strategy family only, this cell only
+{{plantuml_cell_2_elements}}
+' Relationships — `Rel_Influence` (driver → goal), `Rel_Realization` (capability → goal), `Rel_Association`
+{{plantuml_cell_2_relationships}}
+' Layout constraints (hidden placement edges)
+{{plantuml_cell_2_layout}}
+@enduml
+```
+
+### Cell Diagram — Perspective 3: System Model (System Designer / Architect) — System requirements and rationale model
+>
+> Governing question: What should the system do?
+**Cell:** Why (Motivation) (`ZWHY`) × Perspective 3 — System Model (System Designer / Architect) — System requirements and rationale model
+**Disposition:** `{cell_diagram_3_status}` — Populated diagrams carry model
+elements; Deferred/TBD diagrams carry none (owner / skip recorded in
+Perspective Coverage).
+
+```plantuml
+@startuml
+!include <archimate/Archimate>
+title Zachman Why (Motivation) — Perspective 3: System Model (System Designer / Architect) — System requirements and rationale model — {{diagram_title}}
+LAYOUT_TOP_DOWN()
+' Elements — Motivation / Strategy family only, this cell only
+{{plantuml_cell_3_elements}}
+' Relationships — `Rel_Influence` (driver → goal), `Rel_Realization` (capability → goal), `Rel_Association`
+{{plantuml_cell_3_relationships}}
+' Layout constraints (hidden placement edges)
+{{plantuml_cell_3_layout}}
+@enduml
+```
+
+### Cell Diagram — Perspective 4: Technology Model (System Builder / Constructor) — Technology standards and rationale model
+>
+> Governing question: How should the technology be built?
+**Cell:** Why (Motivation) (`ZWHY`) × Perspective 4 — Technology Model (System Builder / Constructor) — Technology standards and rationale model
+**Disposition:** `{cell_diagram_4_status}` — Populated diagrams carry model
+elements; Deferred/TBD diagrams carry none (owner / skip recorded in
+Perspective Coverage).
+
+```plantuml
+@startuml
+!include <archimate/Archimate>
+title Zachman Why (Motivation) — Perspective 4: Technology Model (System Builder / Constructor) — Technology standards and rationale model — {{diagram_title}}
+LAYOUT_TOP_DOWN()
+' Elements — Motivation / Strategy family only, this cell only
+{{plantuml_cell_4_elements}}
+' Relationships — `Rel_Influence` (driver → goal), `Rel_Realization` (capability → goal), `Rel_Association`
+{{plantuml_cell_4_relationships}}
+' Layout constraints (hidden placement edges)
+{{plantuml_cell_4_layout}}
+@enduml
+```
+
+### Cell Diagram — Perspective 5: Detailed Representation (System Implementer / Subcontractor) — Detailed design-decision rationale (ADR-linked)
+>
+> Governing question: How will the technology be built?
+**Cell:** Why (Motivation) (`ZWHY`) × Perspective 5 — Detailed Representation (System Implementer / Subcontractor) — Detailed design-decision rationale (ADR-linked)
+**Disposition:** `{cell_diagram_5_status}` — Populated diagrams carry model
+elements; Deferred/TBD diagrams carry none (owner / skip recorded in
+Perspective Coverage).
+
+```plantuml
+@startuml
+!include <archimate/Archimate>
+title Zachman Why (Motivation) — Perspective 5: Detailed Representation (System Implementer / Subcontractor) — Detailed design-decision rationale (ADR-linked) — {{diagram_title}}
+LAYOUT_TOP_DOWN()
+' Elements — Motivation / Strategy family only, this cell only
+{{plantuml_cell_5_elements}}
+' Relationships — `Rel_Influence` (driver → goal), `Rel_Realization` (capability → goal), `Rel_Association`
+{{plantuml_cell_5_relationships}}
+' Layout constraints (hidden placement edges)
+{{plantuml_cell_5_layout}}
+@enduml
+```
+
+### Cell Diagram — Perspective 6: Functional / Operational (Enterprise User) — Operational measures and incentives as experienced
+>
+> Governing question: How do we operate the enterprise?
+**Cell:** Why (Motivation) (`ZWHY`) × Perspective 6 — Functional / Operational (Enterprise User) — Operational measures and incentives as experienced
+**Disposition:** `{cell_diagram_6_status}` — Populated diagrams carry model
+elements; Deferred/TBD diagrams carry none (owner / skip recorded in
+Perspective Coverage).
+
+```plantuml
+@startuml
+!include <archimate/Archimate>
+title Zachman Why (Motivation) — Perspective 6: Functional / Operational (Enterprise User) — Operational measures and incentives as experienced — {{diagram_title}}
+LAYOUT_TOP_DOWN()
+' Elements — Motivation / Strategy family only, this cell only
+{{plantuml_cell_6_elements}}
+' Relationships — `Rel_Influence` (driver → goal), `Rel_Realization` (capability → goal), `Rel_Association`
+{{plantuml_cell_6_relationships}}
+' Layout constraints (hidden placement edges)
+{{plantuml_cell_6_layout}}
+@enduml
+```
+
+#### Render each cell diagram
+>
+> PlantUML does NOT render in GitHub markdown. Render each **Populated**
+> cell diagram to its own self-contained `.svg` named for interrogative
+> and perspective row, next to this artefact (FR-25):
+> `<artefact-base>-cell-<i>.svg` (e.g. `ARC-001-ZWHY-cell-1.svg`).
+> Deferred/TBD disposition diagrams need no separate `.svg` unless they
+> carry elements. The inline PlantUML source above stays the source
+> of truth for every cell.
+
+1. Render offline with the pinned build: `java -jar plantuml-1.2026.8.jar -tsvg <cell>.puml`
+   (no public server, no URL-include path). One `.svg` per Populated
+   cell diagram, named as above — not one shared file for the column.
+2. Verify self-containment before delivery: no `http(s)` URL other than
+   the W3C `2000/svg` / `1999/xlink` namespace declarations, `xlink:href`
+   limited to local `#anchors`, fully offline-openable.
+3. Notation + rendering reference: § Diagram Production Policy + §
+   Offline Self-Contained SVG Rendering in `skills/plantuml-syntax/references/archimate.md`.
 
 **View this diagram**:
 
@@ -147,12 +278,12 @@ LAYOUT_TOP_DOWN()
 
 ## Element Inventory
 
-| Element | Alias | ArchiMate Element | Perspective(s) | Source artefact |
+| Element | Alias | ArchiMate Element | Cell (Perspective) | Source artefact |
 |---------|-------|-------------------|----------------|-----------------|
 | {{Element 1}} | {{alias}} | {{element}} | {{perspective}} | {{source}} |
 | {{Element 2}} | {{alias}} | {{element}} | {{perspective}} | {{source}} |
 
-**Element count check**: {{count}} / 12 elements per layer — above 12 requires a view split (document the split and cross-link the sibling views).
+**Element count check**: {{count}} / 12 elements **per cell diagram** — above 12 requires a cell-diagram split (document the split and cross-link the sibling cell diagrams). Every row belongs to exactly one cell diagram.
 
 ## Realization Traceability
 
@@ -178,9 +309,9 @@ disagreements rather than silently harmonising them (gate Z5).
 | Gate | Criterion | Result | Notes |
 |------|-----------|--------|-------|
 | Z1 | All six perspectives addressed | {{Z1}} |  |
-| Z2 | Single interrogative focus (one primary family) | {{Z2}} |  |
-| Z3 | Perspective traceability (element → row + source) | {{Z3}} |  |
-| Z4 | Realization discipline (concrete → abstract, ≤ 12/layer) | {{Z4}} |  |
+| Z2 | Single interrogative focus (one primary family, per cell diagram) | {{Z2}} |  |
+| Z3 | Perspective traceability (element → its cell row + source) | {{Z3}} |  |
+| Z4 | Realization discipline (concrete → abstract, ≤ 12 per cell diagram) | {{Z4}} |  |
 | Z5 | Column cross-check with sibling artefacts | {{Z5}} |  |
 | Z6 | Self-contained `.svg` delivery (pinned jar) | {{Z6}} |  |
 

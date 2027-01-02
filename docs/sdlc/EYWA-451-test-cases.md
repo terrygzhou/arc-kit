@@ -3,9 +3,13 @@
 - **Spec:** `docs/sdlc/EYWA-451-srs.md` (US / FR / AC IDs)
 - **Design:** `docs/sdlc/EYWA-451-design.md`
 - **Status:** Draft — statuses recorded from the 2027-01-02 run of
-  `tests/plugin/test_zachman_conformance.py` (44 passed) plus inspection
-  of the shipped commands/reference. Re-run at the verify step (T-5) and
-  update Status from that run only.
+  `tests/plugin/test_zachman_conformance.py` (58 passed: 44 baseline +
+  14 per-cell diagram tests) plus inspection of the shipped
+  commands/reference. Re-run at the verify step (T-5) and update Status
+  from that run only. US-10 (FR-21…FR-25) was added 2027-01-02 per
+  Terry's "diagraming requirement for each cell" comment; its TCs are
+  static, so they Pass in this run, while the runtime rendering (T-6)
+  remains to be confirmed live.
 - **Traceability:** `US-x → FR-x (US-x) → AC-x.y → TC-USx-nn`. One TC per
   SRS acceptance scenario, plus edge-case TCs.
 
@@ -493,11 +497,11 @@
 
 1. Given a generated view whose layer would hold more than 12 elements
 2. When gate Z4 is applied
-3. Then the view is split at a natural boundary and the sibling view is cross-linked, with no element dropped
+3. Then the cell diagram is split at a natural boundary and the sibling cell diagram is cross-linked, with no element dropped
 
-**Expected result:** Z4 wording ("≤ 12 elements per layer", "split-never-drop") appears in every command and in the reference.
+**Expected result:** Z4 wording ("≤ 12 elements per cell diagram" in interrogative commands, "≤ 12 elements per layer" in the umbrella, "split-never-drop") appears in every command and in the reference.
 
-**Evidence:** `tests/plugin/test_zachman_conformance.py` — `test_command_intake_and_svg_clauses` (asserts "12 elements per layer" in all 7 commands); reference gate Z4.
+**Evidence:** `tests/plugin/test_zachman_conformance.py` — `test_command_intake_and_svg_clauses` (asserts the per-cell/per-layer ceiling in all 7 commands); reference gate Z4.
 
 **Status:** Pass
 
@@ -555,6 +559,175 @@
 
 ---
 
+## TC-US10-01: Each interrogative template has six cell-diagram sections
+
+**User story:** US-10
+
+**Traces to:** FR-21 (US-10), AC-10.1
+
+**Type:** unit
+
+**Priority:** Must
+
+**Preconditions:** All six interrogative templates exist in
+`plugins/arckit-zachman/templates/`.
+
+**Steps (Given / When / Then):**
+
+1. Given an interrogative template
+2. When its `### Cell Diagram — Perspective i:` headings are extracted
+3. Then there are exactly six, for perspectives 1–6, each naming the
+   perspective and its canonical cell model, and the template contains
+   exactly six `plantuml` blocks, each with the pinned include and
+   cell-specific `{cell_diagram_<i>_status}` / `{{plantuml_cell_<i>_*}}`
+   tokens
+
+**Expected result:** 6 headings, 6 `plantuml` blocks, 6×3 cell tokens
+per template — 36 cell diagrams across the six templates.
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` —
+`test_interrogative_template_has_six_cell_diagrams` (×6)
+
+**Status:** Pass
+
+---
+
+## TC-US10-02: Deferred/TBD cell diagrams carry no model elements
+
+**User story:** US-10
+
+**Traces to:** FR-22 (US-10), AC-10.2
+
+**Type:** inspection
+
+**Priority:** Must
+
+**Preconditions:** An interrogative template and
+`references/zachman-reference.md` § Cell diagrams are readable.
+
+**Steps (Given / When / Then):**
+
+1. Given a Deferred or TBD cell
+2. When its cell-diagram section is inspected
+3. Then the section still appears, states its disposition (owner for
+   Deferred, skip recorded for TBD), and its diagram carries no model
+   elements — only the disposition
+
+**Expected result:** No perspective lacks a section; no Deferred/TBD
+diagram invents elements.
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` —
+`test_interrogative_template_has_six_cell_diagrams` (asserts the
+"no model elements" rule); `references/zachman-reference.md` § Cell
+diagrams (manual read).
+
+**Status:** Pass
+
+---
+
+## TC-US10-03: Each cell diagram stays in its interrogative's family and traces
+
+**User story:** US-10
+
+**Traces to:** FR-23 (US-10), AC-10.3
+
+**Type:** inspection
+
+**Priority:** Must
+
+**Preconditions:** An interrogative command, its template, and the
+reference mapping table are readable.
+
+**Steps (Given / When / Then):**
+
+1. Given any cell diagram is generated
+2. When it is inspected
+3. Then it uses only the interrogative's primary ArchiMate family
+   (secondary families only via realization/serving edges), holds at
+   most 12 elements, is identified by interrogative + perspective +
+   canonical cell model, and every element traces to that perspective
+   row and a source artefact or intake answer
+
+**Expected result:** One primary family per cell diagram, ≤12 elements,
+trace to its own cell row.
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` —
+`test_interrogative_command_has_six_cell_diagrams` (×6),
+`test_reference_covers_full_matrix`; manual read of the command's macro
+list against the reference table.
+
+**Status:** Pass
+
+---
+
+## TC-US10-04: Umbrella links Populated cells to their cell diagrams
+
+**User story:** US-10
+
+**Traces to:** FR-24 (US-10), AC-10.4
+
+**Type:** unit
+
+**Priority:** Must
+
+**Preconditions:** `plugins/arckit-zachman/templates/zachman-template.md`
+and `commands/zachman.md` exist.
+
+**Steps (Given / When / Then):**
+
+1. Given an interrogative artefact with Populated cells
+2. When the umbrella command reports the coverage matrix
+3. Then each Populated cell links to its cell-diagram section in the
+   interrogative artefact, and Deferred, TBD, and Not started cells
+   show their disposition with no diagram link
+
+**Expected result:** Populated → link; all other states → disposition
+only.
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` —
+`test_umbrella_template_links_populated_cells_to_cell_diagrams`; manual
+read of `commands/zachman.md` Step 3.
+
+**Status:** Pass
+
+---
+
+## TC-US10-05: Each Populated cell diagram renders to its own .svg
+
+**User story:** US-10
+
+**Traces to:** FR-25 (US-10), AC-10.5
+
+**Type:** inspection
+
+**Priority:** Must
+
+**Preconditions:** An interrogative template/command and the reference
+§ Cell diagrams are readable.
+
+**Steps (Given / When / Then):**
+
+1. Given a Populated cell diagram is generated
+2. When it is delivered
+3. Then it renders to its own self-contained `.svg` named
+   `<artefact-base>-cell-{row}.svg` next to the artefact (e.g.
+   `ARC-001-ZWHA-cell-1.svg`), with the inline PlantUML source retained
+   as the source of truth
+
+**Expected result:** One `.svg` per Populated cell diagram, named for
+interrogative + perspective row — not one shared file per artefact.
+(Live render confirmation is design T-6; this TC verifies the static
+contract.)
+
+**Evidence:** `tests/plugin/test_zachman_conformance.py` —
+`test_interrogative_template_has_six_cell_diagrams`,
+`test_interrogative_command_has_six_cell_diagrams`,
+`test_reference_has_cell_diagram_section`.
+
+**Status:** Pass
+
+---
+
 ## Coverage summary
 
 | Story | TCs | Must | Status at draft |
@@ -568,10 +741,13 @@
 | US-7 | TC-US7-01 … TC-US7-02 | 2 | 2 Pass |
 | US-8 | TC-US8-01 … TC-US8-04 | 3 + 1 Should | 4 Pass |
 | US-9 | TC-US9-01 … TC-US9-02 | 1 + 1 Should | 2 Pass |
-| **Total** | **21** | | **20 Pass, 1 Not run** |
+| US-10 | TC-US10-01 … TC-US10-05 | 5 | 5 Pass |
+| **Total** | **26** | | **25 Pass, 1 Not run** |
 
 The one Not run TC (TC-US1-02, runtime classification of an empty
 project) needs a live command run; it is the first thing to execute at
-the verify step. All Must TCs are therefore not yet finally verified —
-which is exactly why this step stays in `specify_plan` until Terry
-approves the SRS and design review confirms the runtime behaviour.
+the verify step. The US-10 TCs are static (template/command/reference
+shape); the live per-cell render is design T-6. All Must TCs are
+therefore not yet finally verified — which is exactly why this step
+stays in `specify_plan` until Terry approves the SRS and design review
+confirms the runtime behaviour.

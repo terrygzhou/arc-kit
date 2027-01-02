@@ -1,10 +1,10 @@
 # EYWA-451 — Zachman Framework: Architecture Solution (HLD / LLD / Task Plan)
 
 - **Issue:** EYWA-451 — "Add Zachman enterprise architecture framework with plantUML-based archimate style"
-- **Status:** DRAFT — drafted with the SRS; confirm at `design_review` after Terry approves the SRS
+- **Status:** DRAFT — drafted with the SRS; confirm at `design_review` after Terry approves the SRS. Revised 2027-01-02 for the per-cell diagramming requirement (SRS US-10 / FR-21…FR-25, decision D-9) — templates, commands, reference, and conformance tests updated in the same revision; still awaiting SRS approval.
 - **Spec:** `docs/sdlc/EYWA-451-srs.md` (US / FR / AC IDs below are the SRS IDs — unchanged)
 - **Baseline:** commit `f8d7e27e` already implements the feature; this document records the design decisions that implementation embodies, maps every FR/AC to its files and tests, and plans the remaining verification work. Where the shipped code and this plan differ, the plan wins at design review and the code is adjusted — not the other way round.
-- **Verified on 2027-01-02:** `tests/plugin/test_zachman_conformance.py` — 44 passed; `scripts/check-doc-type-registry.py` — OK (184 codes); `scripts/sync-claude-plugin-layout.py --check` — in sync; `scripts/check-multi-instance-parity.py` — OK. See §7 for the two pre-existing non-Zachman failures and the unregenerated-`extensions/` state.
+- **Verified on 2027-01-02:** `tests/plugin/test_zachman_conformance.py` — 58 passed (44 baseline + 14 per-cell diagram tests); `scripts/check-doc-type-registry.py` — OK (184 codes); `scripts/sync-claude-plugin-layout.py --check` — in sync; `scripts/check-multi-instance-parity.py` — OK. See §7 for the two pre-existing non-Zachman failures and the unregenerated-`extensions/` state.
 
 ## 1. High-level design (HLD)
 
@@ -25,11 +25,11 @@ Covers FR-18, FR-19, NFR-4; AC-8.3, AC-9.1.
 
 ```mermaid title="HLD — Zachman plugin component view"
 flowchart LR
-    CMD[7 commands<br/>zachman + 6 interrogatives] --> TPL[7 templates<br/>one per command]
-    CMD --> REF[references/zachman-reference.md<br/>6x6 catalogue, mapping, gates Z1-Z6]
+    CMD[7 commands<br/>zachman + 6 interrogatives] --> TPL[7 templates<br/>one per command; interrogative templates carry 6 cell-diagram sections]
+    CMD --> REF[references/zachman-reference.md<br/>6x6 catalogue, mapping, gates Z1-Z6, cell diagrams]
     CMD --> SHARED[Core arckit references<br/>intake, archimate pinned API]
     TPL --> OUT[Project artefact<br/>ARC-{P}-{CODE}-v1.0.md]
-    OUT --> SVG[Self-contained .svg<br/>rendered offline]
+    OUT --> SVG[One self-contained .svg<br/>per Populated cell diagram, rendered offline]
     REG[doc-types.mjs + pages allow-list] --> CMD
     REC[recipes/zachman-full.yaml] --> CMD
     TEST[tests/plugin/test_zachman_conformance.py] -.->|static conformance| CMD
@@ -44,12 +44,13 @@ flowchart LR
 |----|----------|----------------------------------|
 | D-1 | **Separate plugin, not core commands.** | Matches every other framework overlay; core stays method-neutral. Rejected: adding 7 commands to `arckit-claude/commands/` (would make Zachman look like a core method). |
 | D-2 | **Single-instance, project-root artefacts** (`ARC-{P}-{CODE}-v1.0.md`, version bump on re-run), not sequenced under a subdir. | One current view per interrogative per project; history lives in versioning. Rejected: `diagrams/` sequencing like `ARCH` — Zachman artefacts are framework positions, not dated views. |
-| D-3 | **Umbrella = 36-cell table + 6-element layer map, never a 36-cell diagram.** | 36 diagram elements would breach the ≤12/layer discipline and bury the coverage signal. The table is the artefact; the diagram is the framework map. |
+| D-3 | **Umbrella = 36-cell table + 6-element layer map, never a 36-cell diagram.** | 36 diagram elements would breach the ≤12/cell discipline and bury the coverage signal. The table is the artefact; the layer map is the framework map. The 36 cell diagrams live in the interrogative artefacts (D-9), not the umbrella. |
 | D-4 | **One primary ArchiMate family per interrogative; secondary families only via realization/serving edges.** | Prevents "layer soup"; each view is readable as one question. The mapping is pinned in `references/zachman-reference.md` § Interrogative → ArchiMate mapping. |
 | D-5 | **Static conformance tests, no renderer in CI.** | CI has no Java/network guarantee; the guard asserts registry parity, frontmatter, template shape, coverage rows, and the pinned include. One rendered fixture (`.puml` + `.svg` + `.png`) proves the layer stack for humans. Rejected: live PlantUML render in CI. |
 | D-6 | **Pinned PlantUML ArchiMate API:** `!include <archimate/Archimate>`, PlantUML 1.2026.8, `java -jar plantuml-1.2026.8.jar -tsvg`, top-down layout, `LAYOUT_TOP_DOWN()`. | One known-good surface (from `skills/plantuml-syntax/references/archimate.md` § Pinned API); the version appears in every command, template, and the fixture so drift is greppable. |
 | D-7 | **Recipe order is suggested, not a dependency chain.** Only `ZHOW` depends on `ZWHA` (How reads What); everything else depends only on `PRIN`. | Zachman is a taxonomy (NFR-3). Rejected: a full chain ZACH → ZWHA → … → ZWHY, which would imply a method. |
 | D-8 | **Intake is ask-always, answer-optional, one question at a time; skipped questions render TBD.** | This is how NFR-5 ("no silent gaps") is enforced at runtime rather than by convention. A saved/prefilled answer never waives re-asking. |
+| D-9 | **One cell diagram per cell, replacing the single merged column view.** Each interrogative template carries exactly six cell-diagram sections (one per perspective), titled with interrogative + perspective + canonical cell model; Populated cells model only their cell, Deferred/TBD cells carry no model elements, only their disposition. Each Populated cell diagram renders to its own `<artefact-base>-cell-{row}.svg`; the umbrella links each Populated cell to its cell-diagram section. | A merged column view hides the abstraction differences Zachman exists to expose (the reference's "one cell, six perspectives merged" anti-pattern). Per-cell diagrams make FR-21…FR-25 statically testable (six `plantuml` blocks, cell-specific tokens) without a renderer. Rejected: one view per interrogative (previous shape) and one shared `.svg` per artefact. |
 
 ### 1.3 Data / artefact flow
 
@@ -69,7 +70,7 @@ sequenceDiagram
     INT-->>CMD: answers or skip (TBD)
     CMD->>TPL: fill template, Perspective Coverage per row
     TPL->>OUT: write ARC-{P}-ZWHA-v1.0.md
-    CMD->>OUT: render inline PlantUML to self-contained .svg
+    CMD->>OUT: render each Populated cell diagram to its own self-contained .svg (<artefact-base>-cell-{row}.svg)
     CMD->>EA: path + coverage counts only
 ```
 
@@ -86,7 +87,8 @@ evidence-assisted basis was chosen) and reports the 36 cells.
 | Nested mirror drifts from the standalone plugin. | `sync-claude-plugin-layout.py --check` in CI flow; verified in sync on 2027-01-02. |
 | `extensions/` (Codex/Gemini/…) are gitignored and regenerated by `scripts/converter.py`; a stale local checkout makes Codex tests fail for unrelated reasons. | Regenerate before running the Codex suite (T-2). Not a Zachman defect. |
 | Two pre-existing failures in `test_commands_structure.py` (`principles-compliance.md`: handoff `review`, missing `$ARGUMENTS`) come from baseline `982f53d4`, not `f8d7e27e`. | Left untouched here; fix in its own issue. |
-| Interrogative commands are near-identical templates (six × ~200 lines). | Deliberate: per-command self-containment is the repo pattern; the shared reference carries the catalogue. A future refactor may factor common text, but not before the gates prove stable. |
+| Interrogative commands are near-identical templates (six × ~320 lines after D-9). | Deliberate: per-command self-containment is the repo pattern; the shared reference carries the catalogue. A future refactor may factor common text, but not before the gates prove stable. |
+| Six cell diagrams per artefact can drift (one cell modelled, a sibling invented). | Static guard counts six sections / six `plantuml` blocks with cell-specific tokens; Z3 traces each element to its own cell row; T-6 renders one cell per interrogative live. |
 
 ## 2. Low-level design (LLD)
 
@@ -97,15 +99,15 @@ evidence-assisted basis was chosen) and reports the 36 cells.
 | `plugins/arckit-zachman/commands/zachman.md` | Umbrella: coverage matrix + layer map. Frontmatter `doc-type: ZACH`, `effort: high`, handoffs to all six interrogatives. |
 | `plugins/arckit-zachman/commands/zachman-{what,how,where,who,when,why}.md` | One interrogative each: `ZWHA`/`ZHOW`/`ZWHR`/`ZWHO`/`ZWHEN`/`ZWHY`, `effort: high`, handoffs to sibling interrogative + deepening commands (e.g. What → `data-model`; Why → `bmm`). Each names its primary family, macros, and relationships, then follows the common 5-step shape (context → intake config → load references → generate → gates). |
 | `plugins/arckit-zachman/templates/zachman-template.md` | Umbrella template: 36 `{cell_<row>_<interrogative>}` tokens, Document Control marker, generation footer. |
-| `plugins/arckit-zachman/templates/zachman-{…}-template.md` (×6) | Interrogative templates: exactly six Perspective Coverage rows + six model-detail sections, `{coverage_<i>_status}` tokens, Z1–Z6 gate table, pinned include, SVG clause. |
-| `plugins/arckit-zachman/references/zachman-reference.md` | Canonical 6×6 cell catalogue (perspective × interrogative), interrogative → ArchiMate family/macro/relationship map, Perspective Coverage rule, gates Z1–Z6, anti-patterns. |
+| `plugins/arckit-zachman/templates/zachman-{…}-template.md` (×6) | Interrogative templates: exactly six Perspective Coverage rows + six model-detail sections + **six cell-diagram sections** (one `plantuml` block per perspective, `{cell_diagram_<i>_status}` and `{{plantuml_cell_<i>_*}}` tokens), Z1–Z6 gate table, pinned include, per-cell SVG clause. |
+| `plugins/arckit-zachman/references/zachman-reference.md` | Canonical 6×6 cell catalogue (perspective × interrogative), interrogative → ArchiMate family/macro/relationship map, § Cell diagrams (FR-21…FR-25, per-cell `.svg` naming), Perspective Coverage rule, gates Z1–Z6, anti-patterns. |
 | `plugins/arckit-zachman/references/{intake-instructions,quality-checklist,bmm-reference,citation-instructions}.md` | Shared reference copies (lockstep with core, per overlay convention). |
 | `plugins/arckit-zachman/recipes/zachman-full.yaml` | `zachman-full`: PRIN → ZACH, then ZWHA/ZHOW/ZWHR/ZWHO/ZWHEN/ZWHY; only ZHOW depends on ZWHA. Post-build hooks: health, traceability, pages. |
 | `plugins/arckit-zachman/.claude-plugin/plugin.json` + `VERSION` | Manifest: `arckit-zachman` 6.12.0, `defaultEnabled: false`, depends on `arckit =6.12.0`. |
 | `plugins/arckit-claude/config/doc-types.mjs` | Seven codes registered, category `Architecture`, deliberately **absent** from `MULTI_INSTANCE_TYPES` and `SUBDIR_MAP`. |
 | `plugins/arckit-claude/commands/pages.md` | Seven rows in the known-artifact-types allow-list (dual registration with `doc-types.mjs`). |
 | `.claude-plugin/marketplace.json`, `scripts/converter.py`, `scripts/sync-claude-plugin-layout.py`, `scripts/push-extensions.sh`, `tests/codex/test_codex_extension.py` | One-line registrations in each distribution list. |
-| `tests/plugin/test_zachman_conformance.py` | 44 static tests (see §3 mapping). |
+| `tests/plugin/test_zachman_conformance.py` | 58 static tests (see §3 mapping). |
 | `tests/fixtures/archimate/zachman/zachman-layer-map.{puml,svg,png}` | Rendered proof of the layer stack: one element per interrogative, `Rel_Realization`/`Rel_Triggering`, `Lay_D` ordering. |
 
 ### 2.2 Gate → requirement mapping
@@ -113,9 +115,9 @@ evidence-assisted basis was chosen) and reports the 36 cells.
 | Gate | Criterion (short) | SRS |
 |------|-------------------|-----|
 | Z1 | Perspective Coverage has exactly six rows (1–6), each Populated / Deferred / TBD | FR-1, FR-4, FR-6, FR-8, FR-10, FR-12, FR-14; NFR-5 |
-| Z2 | Single interrogative focus; one primary ArchiMate family | FR-5, FR-7, FR-9, FR-11, FR-13, FR-15 |
-| Z3 | Every element traces to ≥1 perspective row and ≥1 source artefact or intake answer | FR-17 |
-| Z4 | Realization concrete → abstract; ≤12 elements per layer; split-never-drop; top-down layout | NFR-2 |
+| Z2 | Single interrogative focus; one primary ArchiMate family, per cell diagram | FR-5, FR-7, FR-9, FR-11, FR-13, FR-15, FR-23 |
+| Z3 | Every element traces to its own cell's perspective row and ≥1 source artefact or intake answer | FR-17, FR-23 |
+| Z4 | Realization concrete → abstract; ≤12 elements per cell diagram; split-never-drop; top-down layout | NFR-2, FR-23 |
 | Z5 | Sibling interrogatives agree on shared names/IDs; disagreements recorded | NFR-6 |
 | Z6 | Self-contained offline `.svg`; no non-W3C URLs; inline source is the truth | NFR-1 |
 
@@ -130,16 +132,18 @@ evidence-assisted basis was chosen) and reports the 36 cells.
    single-instance, project root, no sequence, no subdirectory.
 6. Read the template (`.arckit/templates/` override first, plugin default
    second); write with the Write tool (never emit the full artefact in chat).
-7. Render the inline PlantUML block to a self-contained `.svg` next to the
-   artefact with the pinned jar; verify self-containment (Z6).
+7. Render each Populated cell diagram's inline PlantUML block to its own
+   self-contained `.svg` (`<artefact-base>-cell-{row}.svg`) next to the
+   artefact with the pinned jar; verify self-containment (Z6) for each.
 8. Run gates Z1–Z6, remediate up to 3 iterations; report only path +
    coverage counts (+ recommended next interrogative for the umbrella).
 
 ## 3. FR / AC → implementation → test mapping
 
-All 44 conformance tests live in `tests/plugin/test_zachman_conformance.py`
-and passed on 2027-01-02. ACs verified by *Inspection* (AC-x.2 for the
-interrogative views) are structural statements in the command + reference;
+All 58 conformance tests live in `tests/plugin/test_zachman_conformance.py`
+and passed on 2027-01-02 (44 baseline + 14 per-cell diagram tests). ACs
+verified by *Inspection* (AC-x.2 for the interrogative cell diagrams) are
+structural statements in the command + reference;
 their automated half is the primary-family macro assertions in
 `test_reference_covers_full_matrix` and `test_fixture_puml_one_element_per_interrogative`.
 
@@ -155,7 +159,12 @@ their automated half is the primary-family macro assertions in
 | FR-18, AC-8.3 | `doc-types.mjs` (in `DOC_TYPES`, not in `MULTI_INSTANCE_TYPES`), `pages.md` rows | `test_all_codes_registered_in_doc_types`, `test_no_code_is_multi_instance`, `test_all_codes_in_pages_allow_list` |
 | FR-19, AC-9.1 | `recipes/zachman-full.yaml` | `test_recipe_covers_all_commands` |
 | FR-20, AC-9.2 | Recipe header + dependency list (only ZHOW ← ZWHA) | `test_recipe_covers_all_commands` + inspection |
-| NFR-1, NFR-2 | Pinned include + `-tsvg` + `LAYOUT_TOP_DOWN` + ≤12 rule in every command/template | `test_command_intake_and_svg_clauses`, `test_template_shell`, `test_fixture_svg_self_contained_and_stacked` |
+| FR-21, AC-10.1 | Six cell-diagram sections per interrogative template (`{cell_diagram_<i>_status}`, `{{plantuml_cell_<i>_*}}` tokens) | `test_interrogative_template_has_six_cell_diagrams` (×6) |
+| FR-22, AC-10.2 | Cell-diagram disposition rule in every template + reference § Cell diagrams | `test_interrogative_template_has_six_cell_diagrams` + inspection |
+| FR-23, AC-10.3 | Primary-family table + per-cell ≤12/trace rules in commands, reference gates Z2–Z4 | `test_reference_covers_full_matrix`, `test_interrogative_command_has_six_cell_diagrams` (×6) + inspection |
+| FR-24, AC-10.4 | Umbrella template + `commands/zachman.md` Step 3 (Populated → cell-diagram link) | `test_umbrella_template_links_populated_cells_to_cell_diagrams` |
+| FR-25, AC-10.5 | Per-cell render clause in every interrogative template/command; `-cell-{row}.svg` naming in reference | `test_interrogative_template_has_six_cell_diagrams`, `test_reference_has_cell_diagram_section` |
+| NFR-1, NFR-2 | Pinned include + `-tsvg` + `LAYOUT_TOP_DOWN` + ≤12-per-cell-diagram rule in every command/template | `test_command_intake_and_svg_clauses`, `test_template_shell`, `test_fixture_svg_self_contained_and_stacked` |
 | NFR-4 | Marketplace entry, manifest, converter/sync/push lists | `test_marketplace_entry`, `test_manifest_shape` |
 
 ## 4. Task plan
@@ -167,6 +176,11 @@ their automated half is the primary-family macro assertions in
 - [x] Nested mirror generated under `plugins/arckit-claude/plugins/zachman/`.
 - [x] Conformance suite (44 tests) + rendered `zachman-layer-map` fixture.
 - [x] README / CHANGELOG entries.
+- [x] **Per-cell diagrams (this revision, D-9):** six cell-diagram sections
+  in each interrogative template (single merged view replaced), commands
+  Step 3 / render / Success Criteria, reference § Cell diagrams, umbrella
+  FR-24 link rule, 14 new conformance tests (58 total). Awaiting SRS
+  approval, like the rest of the plan.
 
 ### 4.2 Remaining tasks (design_review → build → verify)
 
@@ -192,13 +206,20 @@ their automated half is the primary-family macro assertions in
   near-duplicate interrogative templates stay self-contained.
   Record any change as a one-line edit to §1.2, not a rewrite.
 - [ ] **T-5 — Verify step.** Run `docs/sdlc/EYWA-451-test-cases.md`
-  TC-US1-01 … TC-US9-02 against the shipped files, set each Status from
+  TC-US1-01 … TC-US10-05 against the shipped files, set each Status from
   the actual run, and advance to `in_review` only when every Must TC
-  passes. The two Inspection ACs (AC-2.2 … AC-7.2) are signed off by
+  passes. The Inspection ACs (AC-2.2 … AC-7.2, AC-10.3) are signed off by
   reading the command's macro list against the reference table.
+- [ ] **T-6 — Cell-diagram live render.** Render one Populated cell
+  diagram per interrogative (e.g. What × Perspective 3) with the pinned
+  jar and confirm the `<artefact-base>-cell-{row}.svg` naming and
+  self-containment; record "render deferred" if no jar is available, as
+  in T-3.
 
 ## 5. Non-goals (restated from the SRS)
 
-No Zachman method/lifecycle; no 36-cell diagram; no replacement for DATA,
-BMM, or ARCH; no Mermaid/D2 primary rendering; no new hooks; no
-multi-instance sequencing for Zachman codes.
+No Zachman method/lifecycle; no single diagram combining all 36 cells
+(the umbrella diagram is the layer map; cell diagrams live one-per-cell
+in the interrogative artefacts); no replacement for DATA, BMM, or ARCH;
+no Mermaid/D2 primary rendering; no new hooks; no multi-instance
+sequencing for Zachman codes.

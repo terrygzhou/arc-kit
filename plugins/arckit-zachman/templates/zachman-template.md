@@ -27,8 +27,10 @@ described; it implies no order between interrogatives or perspectives.
 ## Coverage Matrix (6 × 6)
 
 All 36 cells must appear. A cell is **Populated**, **Deferred**, **TBD**, or
-**Not started**, with the interrogative artefact linked where one exists.
-Never invent a cell: no evidence means **Not started**.
+**Not started**. A **Populated** cell links to its cell-diagram section in
+the interrogative artefact (FR-24); Deferred, TBD, and Not started cells
+show their disposition with no diagram link. Never invent a cell: no
+evidence means **Not started**.
 
 | Perspective \ Interrogative | What (Data) | How (Function) | Where (Network) | Who (People) | When (Time) | Why (Motivation) |
 |------------------------------|-------------|----------------|-----------------|--------------|-------------|------------------|

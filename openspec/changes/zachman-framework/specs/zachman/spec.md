@@ -29,9 +29,10 @@ Each interrogative command SHALL cover all six perspectives for its
 column — What/data (ZWHA, FR-4/FR-5), How/function (ZHOW, FR-6/FR-7),
 Where/network (ZWHR, FR-8/FR-9), Who/people (ZWHO, FR-10/FR-11),
 When/time (ZWHEN, FR-12/FR-13), Why/motivation (ZWHY, FR-14/FR-15) —
-each perspective dispositioned Populated, Deferred, or TBD, with the
-view stereotyped only into the interrogative's primary ArchiMate family
-(secondary families only via realization/serving edges).
+each perspective dispositioned Populated, Deferred, or TBD, with each
+cell diagram stereotyped only into the interrogative's primary
+ArchiMate family (secondary families only via realization/serving
+edges).
 
 #### Scenario: six perspectives, no silent rows
 - **WHEN** any interrogative template is inspected
@@ -39,9 +40,35 @@ view stereotyped only into the interrogative's primary ArchiMate family
   model-detail sections, each with a `{coverage_<i>_status}` token (AC-x.1)
 
 #### Scenario: single primary family
-- **WHEN** any interrogative view is inspected
+- **WHEN** any interrogative cell diagram is inspected
 - **THEN** its elements use only the interrogative's primary ArchiMate
   family (AC-x.2)
+
+### Requirement: A diagram for each cell of the Zachman matrix (US-10)
+Each interrogative artefact SHALL contain exactly six cell-diagram
+sections — one per perspective (1–6), 36 across the six interrogative
+artefacts — each titled with its interrogative, perspective, and
+canonical cell model (FR-21). A Populated cell diagram SHALL model only
+that cell's canonical model; a Deferred/TBD cell diagram SHALL carry no
+model elements, only its disposition (FR-22). Each cell diagram SHALL
+use only its interrogative's primary ArchiMate family, hold at most 12
+elements, and trace every element to that perspective row and a source
+(FR-23). The umbrella matrix SHALL link each Populated cell to its
+cell-diagram section; Deferred, TBD, and Not started cells show
+disposition only (FR-24). Each Populated cell diagram SHALL render to
+its own self-contained `.svg` named `<artefact-base>-cell-{row}.svg`,
+inline PlantUML retained as source of truth (FR-25).
+
+#### Scenario: six cell diagrams per interrogative
+- **WHEN** any interrogative template is inspected
+- **THEN** it has exactly six `### Cell Diagram — Perspective i:`
+  sections with six `plantuml` blocks and cell-specific tokens
+  (AC-10.1)
+
+#### Scenario: umbrella reaches each Populated cell diagram
+- **WHEN** the umbrella matrix is inspected
+- **THEN** each Populated cell links to its cell-diagram section and
+  Deferred/TBD/Not started cells show disposition only (AC-10.4)
 
 ### Requirement: Quality gates and single-instance artefacts (US-8)
 Every artefact SHALL record gates Z1–Z6 (FR-16), every diagram element

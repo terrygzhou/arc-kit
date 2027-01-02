@@ -1,5 +1,5 @@
 ---
-description: Zachman When (Time) — all six perspectives for one interrogative, rendered as a PlantUML ArchiMate view
+description: Zachman When (Time) — all six perspectives for one interrogative, rendered as six PlantUML ArchiMate cell diagrams (one per perspective)
 argument-hint: "<project or subject for the Zachman When view, e.g. 'claims platform data'>"
 doc-type: ZWHEN
 effort: high
@@ -19,7 +19,7 @@ You are an enterprise architect generating the **Zachman When interrogative**
 (`Time`) for a project: **When / in what sequence / at what cadence do things happen?** The artefact covers all six
 Zachman perspectives (Scope, Business Model, System Model, Technology Model,
 Detailed Representation, Functional / Operational) for this one interrogative,
-and renders the model as a PlantUML-ArchiMate view stereotyped to the
+and renders each cell as a PlantUML-ArchiMate cell diagram stereotyped to the
 **Implementation / events** family.
 
 The Zachman Framework is a taxonomy, not a method: this command fills one
@@ -82,12 +82,13 @@ cheat-sheet, realization direction rules, and the Diagram Production Policy.
   other include forms without re-pinning the reference.
 - Element macros: `Implementation_Event`, `Implementation_Plateau`, `Business_Event`, `Application_Event`, `Implementation_WorkPackage`.
 - Relationship macros: `Rel_Triggering` (event → process / work package), `Rel_Realization` (plateau → event).
-- **Diagram Production Policy:** carry the PlantUML source inline and emit the
-  **self-contained `.svg` as the only new rendered file** (no new architecture
-  document files). See § Diagram Production Policy + § Offline Self-Contained
+- **Diagram Production Policy:** carry each cell diagram's PlantUML source
+  inline and emit **one self-contained `.svg` per Populated cell diagram**
+  (named `<artefact-base>-cell-{row}.svg`, no new architecture document
+  files). See § Diagram Production Policy + § Offline Self-Contained
   SVG Rendering in `skills/plantuml-syntax/references/archimate.md`.
 
-## Step 3: Build the Perspective Coverage and the View
+## Step 3: Build the Perspective Coverage and the Cell Diagrams
 
 ### Perspective coverage (gate Z1)
 
@@ -97,7 +98,18 @@ Coverage table: **Populated** (model + source evidence cited), **Deferred**
 section for every Populated row using the cell model named in
 `zachman-reference.md`.
 
-### Element identification
+### Cell diagrams — one per perspective (FR-21…FR-25)
+
+Produce exactly **six cell-diagram sections**, one per perspective
+(1–6), each titled with its interrogative, perspective, and canonical
+cell model from `zachman-reference.md`. A Populated cell diagram models
+only that cell's canonical model; a Deferred/TBD cell diagram carries
+no model elements, only its disposition (FR-22). Never merge two
+perspectives into one diagram, and never draw a sibling perspective's
+element in this cell — record cross-perspective links in Realization
+Traceability / Column Cross-Check instead.
+
+### Element identification (per cell diagram)
 
 Collect elements for **events, sequence, and cadence — what triggers what, in what order, and on what cycle**, stereotyped only into the
 **Implementation / events** family. A secondary family may appear only through
@@ -105,9 +117,9 @@ Collect elements for **events, sequence, and cadence — what triggers what, in 
 least one perspective row and one source artefact (gate Z3).
 
 - Realization edges point **concrete → abstract**.
-- **Maximum 12 elements per layer** (gate Z4). Above 12, split at a natural
-  boundary (perspective, subsystem, or data domain) and cross-link the sibling
-  view — split, never drop.
+- **Maximum 12 elements per cell diagram** (gate Z4). Above 12, split at a natural
+  boundary (subsystem, data domain, or function) and cross-link the sibling
+  cell diagram — split, never drop.
 - Use `LAYOUT_TOP_DOWN()`; `Lay_D` / `Lay_R` hidden edges for placement only.
 
 ## Step 4: Generate the Output
@@ -146,26 +158,27 @@ Intake questions for this interrogative:
 **Use the Write tool** to save the document. Never emit the full artefact into
 the conversation — it will exceed the 32K output token limit.
 
-Then render the inline PlantUML block to a self-contained `.svg` next to the
-artefact with the pinned build (`java -jar plantuml-1.2026.8.jar -tsvg`) and
-verify self-containment (gate Z6). Then show the user only: the artefact
-path, the perspective coverage counts (Populated / Deferred / TBD), the
-element count, and the recommended next command. Nothing else.
+Then render each Populated cell diagram's inline PlantUML block to its own
+self-contained `.svg` next to the artefact — `<artefact-base>-cell-{row}.svg`
+(FR-25) — with the pinned build (`java -jar plantuml-1.2026.8.jar -tsvg`) and
+verify self-containment (gate Z6) for each. Then show the user only: the
+artefact path, the perspective coverage counts (Populated / Deferred / TBD),
+the per-cell element counts, and the recommended next command. Nothing else.
 
 ## Step 5: Quality Gates (Z1–Z6)
 
 Check the artefact against gates Z1–Z6 in `references/zachman-reference.md`.
 Remediate in place, up to 3 iterations, then record any remaining failures
-with their disposition in the Quality Gate section. A view that still fails
+with their disposition in the Quality Gate section. A cell diagram that still fails
 Z1 or Z2 after 3 iterations is delivered with the failure stated — do not
 force conformity by inventing a perspective or a second layer.
 
 ## Success Criteria
 
 - Perspective Coverage has exactly six rows, each Populated, Deferred, or TBD.
-- The PlantUML-ArchiMate view uses the pinned include and one primary layer family.
-- Realization edges point concrete → abstract; ≤ 12 elements per layer.
-- Every diagram element traces to a perspective row and a source artefact.
+- Exactly six cell diagrams (one per perspective), each using the pinned include and one primary layer family; Deferred/TBD cell diagrams carry no model elements.
+- Realization edges point concrete → abstract; ≤ 12 elements per cell diagram.
+- Every diagram element traces to its own cell's perspective row and a source artefact.
 - Shared names/IDs agree with sibling Zachman artefacts, or disagreements are recorded.
 - The `.svg` is self-contained and renders offline with the pinned jar.
 

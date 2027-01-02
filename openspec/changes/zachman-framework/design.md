@@ -17,7 +17,8 @@ pattern) is retained.
 - **D-2 Single-instance, project-root** artefacts (`ARC-{P}-{CODE}-v1.0.md`,
   version bump on re-run); codes absent from `MULTI_INSTANCE_TYPES`.
 - **D-3 Umbrella = 36-cell table + 6-element layer map**, never a
-  36-cell diagram.
+  36-cell diagram (the 36 cell diagrams live in the interrogative
+  artefacts, D-9).
 - **D-4 One primary ArchiMate family per interrogative**; secondary
   families only via realization/serving edges (mapping pinned in
   `references/zachman-reference.md`).
@@ -30,6 +31,12 @@ pattern) is retained.
   ZHOW ← ZWHA).
 - **D-8 Ask-always, answer-optional intake**, one question at a time;
   skipped → TBD, so no perspective is ever silent.
+- **D-9 One cell diagram per cell** (FR-21…FR-25): six cell-diagram
+  sections per interrogative template, titled by interrogative +
+  perspective + canonical cell model; Populated cells model only their
+  cell, Deferred/TBD cells carry no model elements; each Populated cell
+  diagram renders to its own `<artefact-base>-cell-{row}.svg`; the
+  umbrella links each Populated cell to its cell-diagram section.
 
 ## Risks / Trade-offs
 

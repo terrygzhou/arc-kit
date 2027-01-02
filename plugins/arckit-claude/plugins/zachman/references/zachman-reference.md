@@ -54,12 +54,14 @@ interrogatives; ArcKit treats all six columns as first-class.
 
 ## Interrogative → ArchiMate mapping (PlantUML style)
 
-Every interrogative command emits **one** PlantUML-ArchiMate view using the
+Every interrogative command emits **six PlantUML-ArchiMate cell diagrams —
+one per perspective, 36 across the six interrogative artefacts** — using the
 pinned include `!include <archimate/Archimate>` (PlantUML 1.2026.8 — see
-`skills/plantuml-syntax/references/archimate.md`, § Pinned API). The view is
-stereotyped to the interrogative's **primary** ArchiMate layer family; a
-secondary family appears only through `Rel_Realization` / `Rel_Serving` edges
-(concrete → abstract), never as a second co-equal layer.
+`skills/plantuml-syntax/references/archimate.md`, § Pinned API). Each cell
+diagram is stereotyped to the interrogative's **primary** ArchiMate layer
+family and models only that cell's canonical model; a secondary family
+appears only through `Rel_Realization` / `Rel_Serving` edges (concrete →
+abstract), never as a second co-equal layer. See § Cell diagrams below.
 
 | Interrogative | Primary ArchiMate family | Preferred element macros | Preferred relationships | ArcKit doc-type |
 |---|---|---|---|---|
@@ -72,8 +74,33 @@ secondary family appears only through `Rel_Realization` / `Rel_Serving` edges
 
 The umbrella `/arckit-zachman:zachman` command (`ZACH`) does **not** draw a 36-cell
 diagram. It publishes the 6 × 6 coverage matrix as a table, one
-PlantUML-ArchiMate view mapping the six interrogatives onto the ArchiMate
-layer stack, and status links to the six interrogative artefacts.
+PlantUML-ArchiMate layer map mapping the six interrogatives onto the
+ArchiMate layer stack, and a link from each Populated cell to its
+cell-diagram section in the interrogative artefact (FR-24).
+
+## Cell diagrams (one per cell — FR-21…FR-25)
+
+A cell is a model, so a cell gets a diagram — not a share of a merged
+column view. Each interrogative template carries exactly **six
+cell-diagram sections**, one per perspective (1–6), each titled
+`Zachman <Interrogative> — Perspective <i>: <Perspective> — <canonical
+cell model>` (the canonical model is the § Cells table row for that
+perspective × interrogative).
+
+- **Populated cell:** the diagram models only that cell's canonical model,
+  in the interrogative's primary ArchiMate family only (FR-23), at most
+  12 elements (split-never-drop, gate Z4), every element traced to that
+  perspective row and a source artefact or intake answer (gate Z3).
+- **Deferred / TBD cell:** the section still appears, with no model
+  elements — only its disposition (owner for Deferred, skip recorded for
+  TBD). An empty diagram is a disposition, not a missing section (FR-22).
+- **Rendering (FR-25):** each Populated cell diagram renders to its own
+  self-contained `.svg` next to the artefact, named
+  `<artefact-base>-cell-<row>.svg` (e.g. `ARC-001-ZWHA-cell-1.svg`);
+  the inline PlantUML source stays the source of truth.
+- Cross-perspective relationships are recorded in Realization
+  Traceability / Column Cross-Check, not drawn as a second perspective
+  inside the cell diagram.
 
 ## Perspective coverage rule
 
@@ -89,9 +116,9 @@ the Zachman value is exactly the visibility of what is not yet described.
 | Gate | Criterion |
 |---|---|
 | **Z1 — All six perspectives addressed** | Perspective Coverage table has exactly six rows (1–6), each Populated, Deferred, or TBD. No silent gaps. |
-| **Z2 — Single interrogative focus** | The ArchiMate view uses one primary layer family (per the mapping table); any secondary family appears only via `Rel_Realization` / `Rel_Serving`. |
-| **Z3 — Perspective traceability** | Every diagram element traces to at least one perspective row and one source artefact (REQ / DATA / ARCH / ADR / STKE / …) or an intake answer. |
-| **Z4 — Realization discipline** | Realization edges point concrete → abstract; **≤ 12 elements per layer** — above 12, split at a natural boundary and cross-link the sibling view (split-never-drop); `LAYOUT_TOP_DOWN()`. |
+| **Z2 — Single interrogative focus** | Every cell diagram uses one primary layer family (per the mapping table); any secondary family appears only via `Rel_Realization` / `Rel_Serving`. |
+| **Z3 — Perspective traceability** | Every diagram element traces to its own cell's perspective row and one source artefact (REQ / DATA / ARCH / ADR / STKE / …) or an intake answer. |
+| **Z4 — Realization discipline** | Realization edges point concrete → abstract; **≤ 12 elements per cell diagram** — above 12, split at a natural boundary and cross-link the sibling cell diagram (split-never-drop); `LAYOUT_TOP_DOWN()`. |
 | **Z5 — Column cross-check** | Where a sibling interrogative artefact exists, shared names/IDs agree (e.g. a `ZWHA` data object and a `ZHOW` process that reads it use the same name). Disagreements are recorded, not silently harmonised. |
 | **Z6 — Self-contained SVG delivery** | Render offline with the pinned build: `java -jar plantuml-1.2026.8.jar -tsvg` (no public server, no URL-include). Inline PlantUML source stays the source of truth; the `.svg` is the only new rendered file; self-containment verified (no non-W3C `http(s)` URLs, local `#anchor` `xlink:href` only). |
 
@@ -106,7 +133,9 @@ section with their disposition.
   order evidence exists.
 - **One cell, six perspectives merged** — a single "data model" that mixes
   the planner's inventory with the implementer's DDL hides exactly the
-  differences the framework exists to expose. Keep perspective rows distinct.
+  differences the framework exists to expose. Keep perspective rows
+  distinct, and give each cell its own diagram (FR-21) instead of one
+  merged column-level view.
 - **Layer soup in the diagram** — stereotyping half the elements
   `#Application` and half `#Technology` because both are "real". Pick the
   interrogative's primary family; realize into the other.
