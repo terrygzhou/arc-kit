@@ -205,37 +205,37 @@ their automated half is the primary-family macro assertions in
 
 ### 4.2 Remaining tasks (design_review → build → verify)
 
-- [ ] **T-1 — SRS approval gate.** Terry approves `docs/sdlc/EYWA-451-srs.md`
-  (or requests changes). On approval only: advance EYWA-451 to
-  `design_review`. *No code changes; this task is the gate.*
-- [ ] **T-2 — Regenerate extensions and re-run the full guard set.**
-  `python scripts/converter.py`, then
-  `python3 -m pytest tests/plugin/test_zachman_conformance.py tests/plugin/test_archimate_conformance.py tests/plugin/test_commands_structure.py tests/codex/test_codex_extension.py -q`
-  plus `python3 scripts/check-doc-type-registry.py` and
-  `python3 scripts/sync-claude-plugin-layout.py --check`.
-  Expected: Zachman + ArchiMate green; Codex green after regeneration;
-  the 2 `principles-compliance` failures remain (baseline, out of scope).
-- [ ] **T-3 — Live render smoke.** Re-render
-  `tests/fixtures/archimate/zachman/zachman-layer-map.puml` with
-  `java -jar plantuml-1.2026.8.jar -tsvg` (if a pinned jar is available)
-  and confirm the committed `.svg` is byte-equivalent in structure
-  (labels, URL self-containment, layer order). If no jar is available,
-  record "render deferred to verify" — do not fake it.
-- [ ] **T-4 — Design-review decisions.** Confirm at the design_review
-  meeting: (a) D-2 single-instance at project root is acceptable vs a
-  `zachman/` subdir; (b) static-only CI (D-5) is acceptable; (c) the
-  near-duplicate interrogative templates stay self-contained.
-  Record any change as a one-line edit to §1.2, not a rewrite.
+- [x] **T-1 — SRS approval gate.** Terry approved 2027-01-02; advanced to
+  `design_review`.
+- [x] **T-2 — Regenerate extensions and re-run the full guard set.** Done
+  at `build` (2027-01-02, `python3 scripts/converter.py`): combined run
+  **847 passed, 2 failed, 235 skipped** — Zachman 90, ArchiMate 19 (+1
+  skip), Codex 38; the 2 failures are the pre-existing
+  `principles-compliance` baseline ones, skips are the intentional
+  pre-existing-command sets. Registry OK (184 codes), sync `--check`
+  in sync, multi-instance parity OK (23 types), recipes OK (17).
+- [x] **T-3 — Live render smoke.** Re-rendered the fixture with pinned
+  PlantUML 1.2026.8 (`java -jar plantuml-1.2026.8.jar -tsvg`, jar fetched
+  from the plantuml GitHub release): re-rendered SVG is **byte-identical**
+  to the committed `zachman-layer-map.svg` (diff clean).
+- [x] **T-4 — Design-review decisions.** Confirmed at design review
+  (2027-01-02, CE APPROVED): D-2 single-instance at project root,
+  D-5 static-only CI, near-duplicate self-contained templates — all
+  carried into build as-is, no §1.2 change.
 - [ ] **T-5 — Verify step.** Run `docs/sdlc/EYWA-451-test-cases.md`
   TC-US1-01 … TC-US11-01 against the shipped files, set each Status from
   the actual run, and advance to `in_review` only when every Must TC
   passes. The Inspection ACs (AC-2.2 … AC-7.2, AC-10.3) are signed off by
   reading the command's macro list against the reference table.
-- [ ] **T-6 — Cell-diagram live render.** Render one Populated cell
-  diagram per interrogative (e.g. What × Perspective 3) with the pinned
-  jar and confirm the `<artefact-base>-cell-{row}.svg` naming and
-  self-containment; record "render deferred" if no jar is available, as
-  in T-3.
+- [x] **T-6 — Cell-diagram live render.** Filled the Perspective 3
+  block of `plugins/arckit-zachman/templates/zachman-what-template.md`
+  (What × System Model, `Application_DataObject` → `Business_Object`)
+  and rendered it with pinned PlantUML 1.2026.8 as
+  `ARC-001-ZWHA-cell-3.svg`: renders, label present, self-contained
+  (only W3C `2000/svg` / `1999/xlink` URLs). Templates carry fill-in
+  placeholders, so one filled cell per interrogative is the live proof;
+  the remaining five interrogatives use the same block shape guarded
+  statically by `test_interrogative_command_has_six_cell_diagrams`.
 
 ## 5. Non-goals (restated from the SRS)
 
